@@ -56,7 +56,7 @@ nav.crumb a:hover{text-decoration-thickness:2px}
 .code{display:inline-block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem;
   background:#fff;border:1.5px dashed var(--c,var(--accent));border-radius:8px;padding:1px 8px;max-width:100%;overflow-wrap:anywhere}
 pre.codeblock{--c:var(--c2);display:block;width:100%;max-width:100%;box-sizing:border-box;position:relative;
-  margin:32px 0 8px;padding:32px 28px 24px;background:#fff;min-height:6.5rem;
+  margin:36px 0 8px;padding:32px 28px 24px;background:#fff;min-height:6.5rem;
   border:2px dashed var(--c);border-radius:var(--radius);overflow:visible;
   font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem;line-height:1.6;
   white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere}
@@ -95,6 +95,10 @@ hr{border:0;border-top:2px dashed var(--accent);opacity:.5;margin:18px 0 4px}
   border:2px solid var(--accent);font-family:var(--font-title);text-transform:uppercase;letter-spacing:.04em}
 .pageno{position:absolute;bottom:16px;left:0;right:0;text-align:center;
   font-family:var(--font-hand);font-size:1.1rem;color:color-mix(in srgb,var(--ink) 72%,white)}
+/* ---- Glossar ---- */
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px 18px;margin-top:14px}
+.gloss div{padding:8px 12px;border-left:5px solid var(--c);border-radius:6px;background:color-mix(in srgb,var(--c) 5%,white);font-size:1rem}
+.gloss b{font-family:var(--font-title);font-size:.95rem}
 .lead{margin:14px 0 0}
 .cap{font-family:var(--font-hand);font-size:1.15rem;margin:4px 0 0}
 .demo{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-top:12px;
@@ -122,7 +126,7 @@ a.link{color:var(--link);font-weight:700;text-decoration:underline wavy var(--li
   body{background:#fff;padding:0}
   .sheet{box-shadow:none;margin:0;min-height:auto;break-after:page;border-radius:0}
   .sheet:last-of-type{break-after:auto}
-  .card,.note,.tip,.flow,pre{break-inside:avoid}
+  .card,.note,.tip,.flow,pre,.gloss div{break-inside:avoid}
   pre.codeblock .copy-btn{display:none}
 }
 
@@ -235,7 +239,7 @@ a:focus:not(:focus-visible){outline:none}
 
   <pre class="codeblock" data-lang="Terminal" style="--c:var(--c4)">node -v</pre>
 
-  <div class="pageno">Seite 1 / 5</div>
+  <div class="pageno">Seite 1 / 6</div>
 </main>
 
 <!-- ============ SEITE 2 ============ -->
@@ -257,7 +261,7 @@ a:focus:not(:focus-visible){outline:none}
       <ol>
         <li>Öffne <a class="link" href="https://git-scm.com" target="_blank" rel="noopener noreferrer">git-scm.com<span class="sr-only"> (öffnet in neuem Tab)</span></a>.</li>
         <li>Lade den <span lang="en">Windows</span>-Installer herunter.</li>
-        <li>Klicke immer auf <span class="hl">Next</span>. Die Standardeinstellungen passen.</li>
+        <li>Klicke immer auf <span class="hl" lang="en">Next</span>. Die Standardeinstellungen passen.</li>
         <li>Prüfen in <span lang="en">PowerShell</span>: <span class="code">git --version</span></li>
       </ol>
     </article>
@@ -298,7 +302,7 @@ a:focus:not(:focus-visible){outline:none}
     <strong>Tipp:</strong> Merke dir deine <span lang="en">GitHub</span>-Anmeldedaten und deinen Benutzernamen – beides brauchen wir zu Beginn der Projektwoche.
   </div>
 
-  <div class="pageno">Seite 2 / 5</div>
+  <div class="pageno">Seite 2 / 6</div>
 </section>
 
 <!-- ============ SEITE 3 ============ -->
@@ -354,7 +358,7 @@ a:focus:not(:focus-visible){outline:none}
     <strong>Tipp:</strong> Öffne den heruntergeladenen Ordner anschließend in <span lang="en">VS Code</span> (<span class="code">File → Open Folder…</span> oder <span class="code">code .</span> im Terminal).
   </div>
 
-  <div class="pageno">Seite 3 / 5</div>
+  <div class="pageno">Seite 3 / 6</div>
 </section>
 
 <!-- ============ SEITE 4 ============ -->
@@ -407,7 +411,7 @@ a:focus:not(:focus-visible){outline:none}
     <span class="code">git config --global user.email "deine@email.at"</span> aus und wiederhole danach <span class="code">git commit</span>.
   </div>
 
-  <div class="pageno">Seite 4 / 5</div>
+  <div class="pageno">Seite 4 / 6</div>
 </section>
 
 <!-- ============ SEITE 5 ============ -->
@@ -439,6 +443,26 @@ a:focus:not(:focus-visible){outline:none}
     <strong>Tipp:</strong> <span lang="en">VS Code</span> merkt sich deine Anmeldung – bei den nächsten <span class="code">git push</span>-Befehlen musst du dich nicht erneut im Browser einloggen.
   </div>
 
+  <div class="pageno">Seite 5 / 6</div>
+</section>
+
+<!-- ============ SEITE 6 ============ -->
+<section class="sheet" aria-label="Seite 6">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <h2>Zusammenfassung</h2>
+  <p class="cap">Die neun Schritte auf einen Blick</p>
+
+  <span class="cloud"><span lang="en">VS Code</span> + <span lang="en">Node.js</span> + <span lang="en">Git</span></span>
+  <span class="cloud"><span lang="en">GitHub</span>-Account &amp; <span lang="en">Template</span></span>
+  <span class="cloud"><span lang="en">git clone</span> → lokal starten</span>
+  <span class="cloud">Ändern → <span lang="en">Commit</span> → <span lang="en">Push</span></span>
+
   <div class="note">
     <strong>Checkliste vor dem Start:</strong>
     <ul class="check">
@@ -449,8 +473,23 @@ a:focus:not(:focus-visible){outline:none}
     </ul>
   </div>
 
+  <hr>
+  <h2>Glossar</h2>
+  <div class="gloss">
+    <div style="--c:var(--c1)"><b><span lang="en">VS Code</span>:</b> Kostenloser Editor zum Schreiben und Bearbeiten von Code.</div>
+    <div style="--c:var(--c4)"><b><span lang="en">Node.js</span>:</b> Laufzeitumgebung, mit der du <span lang="en">JavaScript</span>-Tools wie <span lang="en">npm</span> nutzen kannst.</div>
+    <div style="--c:var(--c3)"><b><span lang="en">Git</span>:</b> Tool, das Änderungen an Dateien speichert und Versionen vergleicht.</div>
+    <div style="--c:var(--c2)"><b><span lang="en">GitHub</span>:</b> Online-Plattform, auf der <span lang="en">Git</span>-Projekte liegen und geteilt werden.</div>
+    <div style="--c:var(--c6)"><b><span lang="en">Repository</span>:</b> Projektordner mit Code und <span lang="en">Git</span>-Verlauf (kurz: <span lang="en">Repo</span>).</div>
+    <div style="--c:var(--c5)"><b><span lang="en">Template</span>:</b> Fertige Vorlage, aus der du dein eigenes <span lang="en">Repository</span> erstellst.</div>
+    <div style="--c:var(--c1)"><b><span lang="en">git clone</span>:</b> Lädt ein <span lang="en">Repository</span> von <span lang="en">GitHub</span> auf deinen Computer.</div>
+    <div style="--c:var(--c4)"><b><span lang="en">Commit</span>:</b> Gespeicherter Zwischenstand deiner Änderungen mit kurzer Nachricht.</div>
+    <div style="--c:var(--c3)"><b><span lang="en">git push</span>:</b> Lädt deine lokalen <span lang="en">Commits</span> zu <span lang="en">GitHub</span> hoch.</div>
+    <div style="--c:var(--c2)"><b><span lang="en">npm</span>:</b> Paketmanager von <span lang="en">Node.js</span> – installiert z.&nbsp;B. Projektabhängigkeiten.</div>
+  </div>
+
   <div class="banner">Installieren · Klonen · Starten · Committen · Pushen</div>
-  <div class="pageno">Seite 5 / 5</div>
+  <div class="pageno">Seite 6 / 6</div>
 </section>
 
 <script>
