@@ -256,10 +256,10 @@ a:focus:not(:focus-visible){outline:none}
     </article>
     <article class="card" style="--c:var(--c3)">
       <h2><span class="num">2</span><span lang="en">Staging</span></h2>
-      <p class="sub">Auch <span lang="en">Index</span> genannt</p>
+      <p class="sub">Auch <span lang="en">Index</span> genannt · wie ein Inhaltsverzeichnis</p>
       <ul>
         <li><span class="code">git add</span> wählt aus, was mitkommt</li>
-        <li>Warteschlange für den <span class="hl">nächsten</span> <span lang="en">Commit</span></li>
+        <li>Liste der Dateien für den <span class="hl">nächsten</span> <span lang="en">Commit</span></li>
       </ul>
     </article>
     <article class="card" style="--c:var(--c2)">
@@ -341,7 +341,7 @@ a:focus:not(:focus-visible){outline:none}
       <h2><span class="num">2</span>Herunterladen</h2>
       <p class="sub"><span class="code">git clone</span></p>
       <ul>
-        <li>Holt ein bestehendes <span lang="en">Remote</span>-Projekt</li>
+        <li>Erstellt eine lokale Kopie eines bestehenden <span lang="en">Remote</span>-Projekts</li>
         <li>Die Adresse steht in spitzen Klammern als Platzhalter</li>
       </ul>
     </article>
@@ -400,21 +400,40 @@ a:focus:not(:focus-visible){outline:none}
   <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
 
   <h2><span lang="en">Branches</span> verwalten</h2>
-  <p class="lead">Der aktive <span lang="en">Branch</span> ist in der Liste markiert.</p>
-  <pre class="codeblock" data-lang="Git"><span class="k">git</span> <span class="fn">branch</span>
-<span class="k">git</span> <span class="fn">branch</span> neues-feature
-<span class="k">git</span> <span class="fn">switch</span> neues-feature
+  <p class="lead"><span class="code">git branch</span> allein <span class="hl">listet</span> nur lokale <span lang="en">Branches</span> auf – der aktive Zweig ist markiert. Zum Anlegen gibt es zwei Wege:</p>
+
+  <section class="grid">
+    <article class="card" style="--c:var(--c3)">
+      <h3><span class="num">A</span>Zwei Schritte</h3>
+      <p class="sub">Zuerst anlegen, dann wechseln</p>
+      <ul>
+        <li><span class="code">git branch</span> mit Namen legt den Zweig an</li>
+        <li>Du bleibst noch auf dem alten Zweig</li>
+        <li><span class="code">git switch</span> wechselt danach</li>
+      </ul>
+      <pre class="codeblock" data-lang="Git" style="--c:var(--c3)"><span class="k">git</span> <span class="fn">branch</span> neues-feature
+<span class="k">git</span> <span class="fn">switch</span> neues-feature</pre>
+    </article>
+    <article class="card" style="--c:var(--c2)">
+      <h3><span class="num">B</span>Ein Schritt</h3>
+      <p class="sub">Anlegen und sofort wechseln</p>
+      <ul>
+        <li>Eine einzige Kommandozeile reicht</li>
+        <li>Modern: <span class="code">git switch -c</span></li>
+        <li>Klassisch: <span class="code">git checkout -b</span></li>
+      </ul>
+      <pre class="codeblock" data-lang="Git" style="--c:var(--c2)"><span class="k">git</span> <span class="fn">switch</span> -c neues-feature
 <span class="cm"># oder klassisch:</span>
-<span class="k">git</span> <span class="fn">checkout</span> neues-feature
-<span class="cm"># anlegen und direkt wechseln:</span>
 <span class="k">git</span> <span class="fn">checkout</span> -b neues-feature</pre>
+    </article>
+  </section>
 
   <div class="note">
     <strong>Merke dir:</strong> Änderungen, <span lang="en">Commits</span>, <span class="code">reset</span> und Co. wirken immer nur auf den <span class="hl">aktuellen</span> <span lang="en">Branch</span>. Andere Zweige bleiben unberührt.
   </div>
 
   <div class="tip">
-    <strong>Tipp:</strong> <span class="code">git switch</span> wechselt den <span lang="en">Branch</span>. <span class="code">checkout -b</span> legt ihn an und wechselt sofort.
+    <strong>Tipp:</strong> Im Alltag reicht meist Variante <span class="hl">B</span>. Variante A hilft zu verstehen, dass Anlegen und Wechseln zwei getrennte Schritte sind.
   </div>
 
   <hr>
@@ -646,7 +665,7 @@ Der fremde Code
     <div style="--c:var(--c1)"><b><span lang="en">Git</span>:</b> Werkzeug am Computer. Speichert jeden Stand.</div>
     <div style="--c:var(--c4)"><b><span lang="en">GitHub</span> / <span lang="en">GitLab</span>:</b> Websites, auf denen das Projekt liegt.</div>
     <div style="--c:var(--c2)"><b><span lang="en">Commit</span>:</b> Schnappschuss mit einer eindeutigen Kennung.</div>
-    <div style="--c:var(--c3)"><b><span lang="en">Staging</span>:</b> Änderungen, die für den nächsten <span lang="en">Commit</span> bereitliegen.</div>
+    <div style="--c:var(--c3)"><b><span lang="en">Staging</span> / <span lang="en">Index</span>:</b> Liste der Dateien für den nächsten <span lang="en">Commit</span> – wie ein Inhaltsverzeichnis.</div>
     <div style="--c:var(--c5)"><b><span lang="en">Branch</span>:</b> Ein paralleler Strang. Der Hauptstrang heißt meist <span class="code">main</span>.</div>
     <div style="--c:var(--c6)"><b><span lang="en">HEAD</span>:</b> Zeiger auf den aktiven <span lang="en">Commit</span> oder <span lang="en">Branch</span>.</div>
     <div style="--c:var(--c1)"><b><span lang="en">Remote</span> / <span lang="en">Origin</span>:</b> Die Kopie auf dem Server. <span class="code">origin</span> ist der übliche Name.</div>
