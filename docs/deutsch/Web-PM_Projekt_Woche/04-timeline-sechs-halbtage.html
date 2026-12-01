@@ -160,7 +160,7 @@ a:focus:not(:focus-visible){outline:none}
 </svg></div>
 
   <h1>Ablaufplan · 6 Halbtage</h1>
-  <p style="text-align:center"><span class="tag">6 × 3h · Lehrer:in · nicht online</span></p>
+  <p style="text-align:center"><span class="tag">9.–14.12 · Prep Lehrer:in · nicht deployen</span></p>
   <nav class="crumb" aria-label="Brotkrumen">
     <a href="../../">Home</a> <span aria-hidden="true">›</span>
     <a href="../">Deutsch</a> <span aria-hidden="true">›</span>
@@ -168,67 +168,41 @@ a:focus:not(:focus-visible){outline:none}
     <span aria-current="page">Ablaufplan</span>
   </nav>
 
-  <div class="demo">
-    <span class="cloud">1 Setup</span>
-    <span class="arrow">→</span>
-    <span class="cloud">2 Backlog + Schätzung</span>
-    <span class="arrow">→</span>
-    <span class="cloud">3–4 Dev</span>
-    <span class="arrow">→</span>
-    <span class="cloud">5 Deploy</span>
-    <span class="arrow">→</span>
-    <span class="cloud">6 Demos + Retro</span>
-  </div>
-
   <hr>
-  <h2>Halbtag 1 · Kick-off, Setup &amp; Code-Einführung</h2>
-  <p class="cap">3 Stunden</p>
+  <h2>Halbtag 1 · Kick-off, Setup &amp; erstes Git</h2>
+  <p class="cap">Di 9.12 · 8:30 – 12:30 · ~3h20 netto</p>
 
   <div class="slots">
     <div class="slot" style="--c:var(--c1)">
-      <div class="t">00:00 – 00:45</div>
+      <div class="t">8:30 – 9:00</div>
       <div class="b">
         <strong>Start der Project Week</strong>
         <ul>
-          <li>Pitch, <span lang="en">Epic</span>, <span lang="en">SMART</span>-Ziele</li>
-          <li>Spielregeln: gegenseitige Hilfe, Fehlerkultur</li>
+          <li>Pitch, <span lang="en">Epic</span>, <span lang="en">SMART</span>-Ziele · Spielregeln</li>
+          <li><span class="hl">Gruppenbildung</span>: 3 Gruppen à 4 Personen</li>
         </ul>
       </div>
     </div>
     <div class="slot" style="--c:var(--c2)">
-      <div class="t">00:45 – 01:45</div>
+      <div class="t">9:00 – 12:30</div>
       <div class="b">
-        <strong>Technisches Setup</strong>
+        <strong>Technisches Setup (inkl. erster <span class="code">commit</span>)</strong>
         <ul>
-          <li><span lang="en">Astro</span>-Template-Repository klonen</li>
-          <li><span class="code">npm install</span> + <span class="code">npm run dev</span> — alle auf <span class="code">localhost:4321</span></li>
-          <li><span lang="en">GitHub Project</span> (Kanban): <span lang="en">Todo</span> / <span lang="en">In Progress</span> / <span lang="en">In Review</span> / <span lang="en">Done</span></li>
-        </ul>
-      </div>
-    </div>
-    <div class="slot" style="--c:var(--c3)">
-      <div class="t">01:45 – 02:45</div>
-      <div class="b">
-        <strong>Code-Rundgang (<span lang="en">Code Tour</span>)</strong>
-        <ul>
-          <li>Struktur in <span lang="en">Astro</span>: <span class="code">src/pages/index.astro</span>, <span class="code">src/data/cv.json</span>, <span class="code">public/</span>, <span class="code">src/components/</span></li>
-        </ul>
-      </div>
-    </div>
-    <div class="slot" style="--c:var(--c4)">
-      <div class="t">02:45 – 03:00</div>
-      <div class="b">
-        <strong>Check-out</strong>
-        <ul>
-          <li>Kurze Runde: läuft die lokale Entwicklungsumgebung bei allen?</li>
+          <li>Starter-Guide öffnen und Schritt für Schritt folgen</li>
+          <li><span lang="en">GitHub</span>-Account erstellen (falls noch keiner)</li>
+          <li><span class="hl">Username + E-Mail</span> in den Moodle-Gruppenchat posten</li>
+          <li>Auth: <span lang="en">SSH</span>-Key oder <span lang="en">Personal Access Token</span></li>
+          <li>Node, Editor, Clone, Install, Dev-Server</li>
+          <li>Auf <span class="code">localhost</span> sehen</li>
+          <li>Erster <span class="code">commit</span></li>
         </ul>
       </div>
     </div>
   </div>
-  <div class="pageno">Seite 1 / 4</div>
+  <div class="pageno">Seite 1 / 6</div>
 </main>
 
-<!-- ============ SEITE 2 ============ -->
+<!-- ============ SEITE 2 · Halbtag 2 ============ -->
 <section class="sheet" aria-label="Seite 2">
   <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
   <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
@@ -237,48 +211,41 @@ a:focus:not(:focus-visible){outline:none}
 </svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
   <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
 
-  <h2>Halbtag 2 · Gruppenbildung, Backlog &amp; Schätzung</h2>
-  <p class="cap">3 Stunden</p>
+  <h2>Halbtag 2 · Board, Schätzung &amp; Code-Rundgang</h2>
+  <p class="cap">Di 9.12 · 13:00 – 16:00 · ~2h30 netto</p>
 
   <div class="slots">
     <div class="slot" style="--c:var(--c1)">
-      <div class="t">00:00 – 00:15</div>
+      <div class="t">13:00 – 14:15</div>
       <div class="b">
-        <strong>Gruppenbildung</strong>
+        <strong>Eigenes Board + <span lang="en">User Stories</span></strong>
         <ul>
-          <li>Arbeitsgruppen 3–4 Personen</li>
-          <li>Kurzes Briefing zum Session-Ziel</li>
-        </ul>
-      </div>
-    </div>
-    <div class="slot" style="--c:var(--c2)">
-      <div class="t">00:15 – 01:30</div>
-      <div class="b">
-        <strong><span lang="en">Epic</span>-Splitting</strong>
-        <ul>
-          <li>In der Gruppe: <span lang="en">Epic</span> → <span class="hl">6 User Stories</span></li>
-          <li><span lang="en">JSON</span>-Daten · Nav-Tab · <span lang="en">PDF</span>-Button · <span lang="en">Free Task CSS</span> · Foto (<span lang="en">TinyPNG</span> + <span class="code">alt</span>) · Analyse dynamische Nav</li>
-          <li>Du gehst herum — hilfst, wenn eine Story fehlt</li>
+          <li>Jede Gruppe erstellt ihr <span lang="en">GitHub Project</span> (Spalten: <span lang="en">Todo</span> / <span lang="en">In Progress</span> / <span lang="en">In Review</span> / <span lang="en">Done</span>)</li>
+          <li>Issues <span class="hl">direkt</span> anlegen: Text + <span lang="en">DoD</span> — noch nicht nach <span lang="en">Todo</span></li>
         </ul>
       </div>
     </div>
     <div class="slot" style="--c:var(--c3)">
-      <div class="t">01:30 – 02:15</div>
+      <div class="t">14:15 – 15:00</div>
       <div class="b">
         <strong>Schätzung (T-Shirt-Größen)</strong>
         <ul>
-          <li>Jede Story: <span class="hl">XS · S · M · L</span></li>
-          <li>Referenz: gesamte Sprint-Dev-Zeit = <span class="hl">1 voller Arbeitstag</span> (Halbtage 3 + 4)</li>
+          <li>Jede Story: <span class="hl">XS · S · M · L</span> — Größe ins Ticket schreiben</li>
+          <li>Referenz: Dev-Zeit ≈ Halbtage 3 + 4 (~6&nbsp;h netto)</li>
+          <li>Danach in die Spalte <span lang="en">Todo</span> schieben · Reihenfolge der ersten Tickets wählen</li>
         </ul>
       </div>
     </div>
-    <div class="slot" style="--c:var(--c4)">
-      <div class="t">02:15 – 03:00</div>
+    <div class="slot" style="--c:var(--c6)">
+      <div class="t">15:00 – 16:00</div>
       <div class="b">
-        <strong><span lang="en">GitHub Board</span> befüllen</strong>
+        <strong>Lösungs-Board + Code-Rundgang</strong>
         <ul>
-          <li>Alle 6 Tickets inkl. T-Shirt-Größe + Akzeptanzkriterien</li>
-          <li>In Spalte <span lang="en">Todo</span> legen</li>
+          <li>Lösungs-Board:
+            <a class="link" href="https://github.com/orgs/kremstaler-digitalhilfe/projects/3/views/1" target="_blank" rel="noopener noreferrer">github.com/orgs/kremstaler-digitalhilfe/projects/3<span class="sr-only"> (öffnet in neuem Tab)</span></a>
+          </li>
+          <li>Code-Tour: Ordner = Schubladen · <span class="code">src/pages/index.astro</span>, <span class="code">src/data/cv.json</span>, <span class="code">public/</span>, <span class="code">src/components/</span></li>
+          <li>Bezug zu den Tickets · welche 1–2 Tickets starten morgen?</li>
         </ul>
       </div>
     </div>
@@ -290,45 +257,10 @@ a:focus:not(:focus-visible){outline:none}
     <div style="--c:var(--c3);width:72px;height:60px;font-size:1.05rem">M</div>
     <div style="--c:var(--c4);width:88px;height:72px;font-size:1.15rem">L</div>
   </div>
-
-  <hr>
-  <h2>Halbtag 3 · Sprint Dev 1</h2>
-  <p class="cap">3 Stunden</p>
-
-  <div class="slots">
-    <div class="slot" style="--c:var(--c5)">
-      <div class="t">00:00 – 00:15</div>
-      <div class="b">
-        <strong>Daily Stand-up in der Gruppe</strong>
-        <ul>
-          <li>Womit starte ich? Ticket → <span lang="en">In Progress</span></li>
-        </ul>
-      </div>
-    </div>
-    <div class="slot" style="--c:var(--c6)">
-      <div class="t">00:15 – 02:45</div>
-      <div class="b">
-        <strong>Entwicklung (betreutes Arbeiten)</strong>
-        <ul>
-          <li>Erste Tickets: z.&nbsp;B. <span lang="en">JSON</span>, Foto + <span class="code">alt</span>, <span lang="en">PDF</span>-Button</li>
-          <li>Nach <span class="hl">jedem</span> fertigen Ticket sofort aussagekräftiger <span class="code">git commit</span> + <span class="code">git push</span> — dann erst das nächste Ticket</li>
-        </ul>
-      </div>
-    </div>
-    <div class="slot" style="--c:var(--c1)">
-      <div class="t">02:45 – 03:00</div>
-      <div class="b">
-        <strong>Tagesabschluss / Sync</strong>
-        <ul>
-          <li>Board aktuell? Alles auf GitHub gepusht?</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-  <div class="pageno">Seite 2 / 4</div>
+  <div class="pageno">Seite 2 / 6</div>
 </section>
 
-<!-- ============ SEITE 3 ============ -->
+<!-- ============ SEITE 3 · Halbtag 3 ============ -->
 <section class="sheet" aria-label="Seite 3">
   <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
   <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
@@ -337,88 +269,45 @@ a:focus:not(:focus-visible){outline:none}
 </svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
   <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
 
-  <h2>Halbtag 4 · Sprint Dev 2 &amp; Code-Analyse</h2>
-  <p class="cap">3 Stunden</p>
-
-  <div class="slots">
-    <div class="slot" style="--c:var(--c2)">
-      <div class="t">00:00 – 00:15</div>
-      <div class="b">
-        <strong>Daily Stand-up in der Gruppe</strong>
-        <ul>
-          <li>Erledigt? Heute geplant? Blocker?</li>
-        </ul>
-      </div>
-    </div>
-    <div class="slot" style="--c:var(--c3)">
-      <div class="t">00:15 – 02:45</div>
-      <div class="b">
-        <strong>Restliche Entwicklung &amp; Analyse-Ticket</strong>
-        <ul>
-          <li>Rest: Nav-Link, <span lang="en">Free Task CSS</span></li>
-          <li><span class="hl">Ticket 6</span> (dynamische Navigation): Gruppe prüft gemeinsam den <span lang="en">Astro</span>-Code (<span class="code">.map()</span>, Props) und bereitet eine kurze Erklärung vor</li>
-          <li><span lang="en">Git</span>-Reminder: nach jedem fertigen Ticket <span class="code">commit</span> + <span class="code">push</span></li>
-        </ul>
-      </div>
-    </div>
-    <div class="slot" style="--c:var(--c4)">
-      <div class="t">02:45 – 03:00</div>
-      <div class="b">
-        <strong>Dev-Abschluss</strong>
-        <ul>
-          <li>Fertige Tickets → Spalte <span lang="en">In Review</span></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-
-  <hr>
-  <h2>Halbtag 5 · Code Review, DoD &amp; Deployment</h2>
-  <p class="cap">3 Stunden</p>
+  <h2>Halbtag 3 · Sprint Dev 1</h2>
+  <p class="cap">Mi 10.12 · 8:30 – 12:00 · ~3h netto · mit Daily</p>
 
   <div class="slots">
     <div class="slot" style="--c:var(--c5)">
-      <div class="t">00:00 – 01:00</div>
+      <div class="t">8:30 – 8:50</div>
       <div class="b">
-        <strong>Peer Review (Gruppe / Zweierteam)</strong>
+        <strong><span lang="en">Daily</span> Stand-up (Gruppe)</strong>
         <ul>
-          <li>Gegenseitig Website + Code prüfen</li>
-          <li>Gemeinsames <span lang="en">DoD</span>: <span lang="en">PDF</span> öffnet · Foto &lt;&nbsp;150&nbsp;KB inkl. <span class="code">alt</span> · <span lang="en">JSON</span> vollständig · dynamische Nav verstanden</li>
+          <li>Gestern? Heute? Blocker? — erstes Coding-Mal: ruhig 20&nbsp;Min. einplanen</li>
+          <li>Ein Ticket → Spalte <span lang="en">In Progress</span></li>
         </ul>
       </div>
     </div>
     <div class="slot" style="--c:var(--c6)">
-      <div class="t">01:00 – 01:45</div>
+      <div class="t">8:50 – 11:40</div>
       <div class="b">
-        <strong>Korrekturen nach dem Review</strong>
+        <strong>Entwicklung (betreutes Arbeiten)</strong>
         <ul>
-          <li>Letzte Anpassungen · abgenommene Tickets → <span lang="en">Done</span></li>
+          <li>Leichte Einstiegs-Tickets: z.&nbsp;B. <span lang="en">JSON</span>, Foto + <span class="code">alt</span>, <span lang="en">PDF</span>-Button</li>
+          <li>Nach <span class="hl">jedem</span> fertigen Ticket: <span class="code">commit</span> + <span class="code">push</span> — dann erst das nächste</li>
+          <li>Du gehst herum; Pairing in der Gruppe erwünscht</li>
         </ul>
       </div>
     </div>
     <div class="slot" style="--c:var(--c1)">
-      <div class="t">01:45 – 02:45</div>
+      <div class="t">11:40 – 12:00</div>
       <div class="b">
-        <strong>Deployment (Live-Schaltung)</strong>
+        <strong>Sync / Tagesabschluss</strong>
         <ul>
-          <li><span lang="en">Netlify</span>, <span lang="en">Vercel</span> oder <span lang="en">GitHub Pages</span> — direkt aus dem GitHub-Repo</li>
-        </ul>
-      </div>
-    </div>
-    <div class="slot" style="--c:var(--c2)">
-      <div class="t">02:45 – 03:00</div>
-      <div class="b">
-        <strong>Live-Test</strong>
-        <ul>
-          <li>Öffentliche URL am Laptop und am Smartphone prüfen</li>
+          <li>Board aktuell? Alles auf GitHub?</li>
         </ul>
       </div>
     </div>
   </div>
-  <div class="pageno">Seite 3 / 4</div>
+  <div class="pageno">Seite 3 / 6</div>
 </section>
 
-<!-- ============ SEITE 4 ============ -->
+<!-- ============ SEITE 4 · Halbtag 4 ============ -->
 <section class="sheet" aria-label="Seite 4">
   <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
   <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
@@ -427,42 +316,152 @@ a:focus:not(:focus-visible){outline:none}
 </svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
   <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
 
-  <h2>Halbtag 6 · Präsentationen (Demos) &amp; Retrospektive</h2>
-  <p class="cap">3 Stunden · Abschluss</p>
+  <h2>Halbtag 4 · Sprint Dev 2 &amp; Code-Analyse</h2>
+  <p class="cap">Do 11.12 · 8:30 – 12:00 · ~3h netto · mit Daily</p>
 
   <div class="slots">
-    <div class="slot" style="--c:var(--c3)">
-      <div class="t">00:00 – 01:45</div>
+    <div class="slot" style="--c:var(--c2)">
+      <div class="t">8:30 – 8:45</div>
       <div class="b">
-        <strong>Sprint Review (Demos)</strong>
+        <strong><span lang="en">Daily</span> Stand-up (Gruppe)</strong>
         <ul>
-          <li>Live-Lebenslauf zeigen</li>
-          <li>Fertiges <span lang="en">GitHub Board</span> inkl. T-Shirt-Größen</li>
-          <li><span lang="en">Free Task CSS</span> vorstellen</li>
-          <li>Kurz: dynamische Navigation erklären</li>
+          <li>Erledigt? Heute geplant? Blocker?</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slot" style="--c:var(--c3)">
+      <div class="t">8:45 – 11:40</div>
+      <div class="b">
+        <strong>Restliche Entwicklung &amp; Bonus</strong>
+        <ul>
+          <li>Rest: Nav-Link, <span lang="en">Free Task CSS</span>, offene Tickets von gestern</li>
+          <li><span class="hl">Bonus</span>: dynamische Navigation — <span class="code">for</span>-Schleife besprechen, kurz dem Trainer erklären</li>
+          <li><span lang="en">Git</span>-Reminder: nach jedem Ticket <span class="code">commit</span> + <span class="code">push</span></li>
         </ul>
       </div>
     </div>
     <div class="slot" style="--c:var(--c4)">
-      <div class="t">01:45 – 02:00</div>
+      <div class="t">11:40 – 12:00</div>
       <div class="b">
-        <strong>Pause</strong>
+        <strong>Dev-Abschluss</strong>
+        <ul>
+          <li>Fertige Tickets → <span lang="en">In Review</span> (Peer Review in der eigenen Gruppe)</li>
+          <li>Hinweis: Mo 14.12 = Review + Deploy (Accounts bereit?)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="pageno">Seite 4 / 6</div>
+</section>
+
+<!-- ============ SEITE 5 · Halbtag 5 ============ -->
+<section class="sheet" aria-label="Seite 5">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <h2>Halbtag 5 · Code Review, DoD &amp; Deployment</h2>
+  <p class="cap">Mo 14.12 · 8:30 – 12:30 · ~3h20 netto · mit Daily</p>
+
+  <div class="slots">
+    <div class="slot" style="--c:var(--c5)">
+      <div class="t">8:30 – 8:45</div>
+      <div class="b">
+        <strong><span lang="en">Daily</span> Stand-up (Gruppe)</strong>
+        <ul>
+          <li>Was geht heute live? Was fehlt noch fürs <span lang="en">DoD</span>?</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slot" style="--c:var(--c6)">
+      <div class="t">8:45 – 9:45</div>
+      <div class="b">
+        <strong>Peer Review in der Gruppe (4 Personen)</strong>
+        <ul>
+          <li>Tickets aus <span lang="en">In Review</span> — gegenseitig Website + Code prüfen</li>
+          <li>Nur innerhalb der eigenen Gruppe, nicht gruppenübergreifend</li>
+          <li><span lang="en">DoD</span>: <span lang="en">PDF</span> öffnet · Foto &lt;&nbsp;150&nbsp;KB inkl. <span class="code">alt</span> · <span lang="en">JSON</span> vollständig · dynamische Nav verstanden</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slot" style="--c:var(--c1)">
+      <div class="t">9:45 – 10:30</div>
+      <div class="b">
+        <strong>Korrekturen nach dem Review</strong>
+        <ul>
+          <li>Letzte Fixes · abgenommene Tickets → <span lang="en">Done</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="slot" style="--c:var(--c2)">
+      <div class="t">10:30 – 12:00</div>
+      <div class="b">
+        <strong>Deployment (Live-Schaltung) — Puffer einplanen</strong>
+        <ul>
+          <li>Eine Plattform (im Guide festgelegt): <span lang="en">Netlify</span> <em>oder</em> <span lang="en">Vercel</em> <em>oder</em> <span lang="en">GitHub Pages</span></li>
+          <li>Account + Repo verbinden — 2 Devs + Guide entlasten den Stau</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slot" style="--c:var(--c3)">
+      <div class="t">12:00 – 12:30</div>
+      <div class="b">
+        <strong>Live-Test</strong>
+        <ul>
+          <li>Öffentliche URL am Laptop und am Smartphone</li>
+          <li>URL notieren — braucht ihr für die Demo nachmittags</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="pageno">Seite 5 / 6</div>
+</section>
+
+<!-- ============ SEITE 6 · Halbtag 6 ============ -->
+<section class="sheet" aria-label="Seite 6">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <h2>Halbtag 6 · CV-Präsentationen, dann Retro</h2>
+  <p class="cap">Mo 14.12 · 13:00 – 16:00 · ~2h30 netto · Abschluss</p>
+
+  <div class="slots">
+    <div class="slot" style="--c:var(--c3)">
+      <div class="t">13:00 – 14:50</div>
+      <div class="b">
+        <strong>Präsentationen der CVs (pro Gruppe)</strong>
+        <ul>
+          <li>Live-URL zeigen · Board inkl. T-Shirt-Größen · <span lang="en">Free Task CSS</span></li>
+          <li>Kurz: dynamische Navigation erklären (falls Bonus geschafft)</li>
+          <li>Timebox: <span class="hl">3 Gruppen</span> → ca. 30–35&nbsp;Min. inkl. Wechsel / Fragen</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slot" style="--c:var(--c4)">
+      <div class="t">14:50 – 15:05</div>
+      <div class="b">
+        <strong>Kurze Pause</strong>
       </div>
     </div>
     <div class="slot" style="--c:var(--c5)">
-      <div class="t">02:00 – 03:00</div>
+      <div class="t">15:05 – 16:00</div>
       <div class="b">
         <strong>Retrospektive (Retro)</strong>
         <ul>
-          <li>Format z.&nbsp;B. <span lang="en">Start</span> / <span lang="en">Stop</span> / <span lang="en">Continue</span></li>
-          <li>Oder: Was lief gut / Was war schwierig / Was nehmen wir mit</li>
+          <li>Format: Was lief gut / Was war schwierig / Was nehmen wir mit</li>
           <li>Offizieller Abschluss des Workshops</li>
         </ul>
       </div>
     </div>
   </div>
-
-  <div class="pageno">Seite 4 / 4</div>
+  <div class="pageno">Seite 6 / 6</div>
 </section>
 
 </body>
