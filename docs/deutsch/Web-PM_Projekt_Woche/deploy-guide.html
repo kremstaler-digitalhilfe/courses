@@ -184,12 +184,11 @@ a:focus:not(:focus-visible){outline:none}
     <span aria-current="page">Deploy-Guide</span>
   </nav>
 
-  <p class="lead"><span class="hl" lang="en">GitHub Pages</span> macht aus deinem <span lang="en">Repository</span> eine öffentliche Website – kostenlos. Hier lernst du <span class="hl">2½ Wege</span>:</p>
+  <p class="lead"><span class="hl" lang="en">GitHub Pages</span> macht aus deinem <span lang="en">Repository</span> eine öffentliche Website – kostenlos. Hier lernst du <span class="hl">2 Wege</span>:</p>
 
   <div class="flow" aria-label="Übersicht der Wege">
     <span class="st" style="--c:var(--c2)">1 · <span lang="en">Actions</span> (<span lang="en">Astro</span>)</span><span class="arrow">→</span>
-    <span class="st" style="--c:var(--c3)">2 · Klassisch (<span lang="en">Branch</span>)</span><span class="arrow">→</span>
-    <span class="st" style="--c:var(--c5)">2½ · <span lang="en">root</span> <em>oder</em> <span lang="en">docs</span></span>
+    <span class="st" style="--c:var(--c3)">2 · Klassisch (<span lang="en">Branch</span>)</span>
   </div>
 
   <section class="grid">
@@ -214,7 +213,7 @@ a:focus:not(:focus-visible){outline:none}
   </section>
 
   <div class="rule">
-    <strong>Goldene Regel:</strong> Für das <span lang="en">Astro</span>-CV in der Projektwoche nimm <span class="hl" lang="en">Weg&nbsp;1 · Actions</span>. Der klassische Weg (2 / 2½) passt zu reinen HTML/CSS-Projekten ohne Build.
+    <strong>Goldene Regel:</strong> Für <span lang="en">Astro</span>-CV in der Projektwoche nimm <span class="hl" lang="en">Weg&nbsp;1 · Actions</span>. Der klassische Weg&nbsp;2 passt zu reinen HTML/CSS-Projekten ohne Build.
   </div>
 
   <div class="tip">
@@ -352,7 +351,7 @@ jobs:
   <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
 
   <h2>Weg 1 · <span lang="en">Pages</span>-Quelle auf <span lang="en">Actions</span> stellen</h2>
-  <p class="cap">Ohne diesen Klick baut der <span lang="en">Workflow</span> – veröffentlicht aber nicht.</p>
+  <p class="cap">Ohne diesen Klick baut der <span lang="en">Workflow</span> – veröffentlicht aber nichts.</p>
 
   <section class="grid one">
     <article class="card" style="--c:var(--c6)">
@@ -363,7 +362,7 @@ jobs:
         <li>Gehe zu <span class="hl" lang="en">Settings</span> → links <span class="hl" lang="en">Pages</span>.</li>
         <li>Bei <span lang="en">Build and deployment</span> → <span lang="en">Source</span> wähle
           <span class="hl" lang="en">GitHub Actions</span> (nicht „Deploy from a branch“).</li>
-        <li>Öffne den Tab <span class="hl" lang="en">Actions</span> und prüfe den Lauf
+        <li>Öffne den Tab <span class="hl" lang="en">Actions</span> und prüfe den <span lang="en">Workflow</span>
           <span class="code">Deploy to GitHub Pages</span> – er sollte grün werden.</li>
         <li>Zurück unter <span lang="en">Settings</span> → <span lang="en">Pages</span> findest du den Link zu deiner Live-Seite.</li>
       </ol>
@@ -372,12 +371,12 @@ jobs:
 
   <div class="demo" aria-label="Ablauf Actions">
     <span class="cloud"><span lang="en">Push</span> auf <span class="code">main</span></span><span class="arrow">→</span>
-    <span class="cloud"><span lang="en">Action</span> baut</span><span class="arrow">→</span>
+    <span class="cloud"><span lang="en">Action</span> baut & veröffentlicht</span><span class="arrow">→</span>
     <span class="cloud"><span lang="en">Pages</span> live</span>
   </div>
 
   <div class="tip">
-    <strong>Tipp:</strong> Der erste Lauf kann ein paar Minuten dauern. Rot = Fehler: klicke auf den Lauf und lies die Log-Zeilen (oft falsch gesetztes <span lang="en">base</span> oder fehlende <span class="code">package-lock.json</span>).
+    <strong>Tipp:</strong> Der erste <span lang="en">Workflow</span> kann ein paar Minuten dauern. Rot = Fehler: klicke darauf und lies die Log-Zeilen (oft falsch gesetztes <span lang="en">base</span> Attribut oder eine fehlende <span class="code">package-lock.json</span> Datei).
   </div>
 
   <div class="note">
@@ -386,7 +385,7 @@ jobs:
       <li><span class="code">.github/workflows/deploy.yml</span> mit <span class="code">withastro/action@v6</span></li>
       <li><span lang="en">site</span> + <span lang="en">base</span> in <span class="code">astro.config.mjs</span></li>
       <li><span lang="en">Pages</span>-Quelle = <span lang="en">GitHub Actions</span></li>
-      <li>Grüner <span lang="en">Actions</span>-Lauf und URL erreichbar</li>
+      <li>Grüner <span lang="en">Actions</span>-<span lang="en">Workflow</span> und URL erreichbar</li>
     </ul>
   </div>
 
@@ -413,19 +412,19 @@ jobs:
         <li>Öffne <span class="hl" lang="en">Settings</span> → <span class="hl" lang="en">Pages</span>.</li>
         <li>Bei <span lang="en">Source</span> wähle <span class="hl" lang="en">Deploy from a branch</span>.</li>
         <li>Wähle den Branch (meist <span class="code">main</span>).</li>
-        <li>Wähle den Ordner: <span class="code">/ (root)</span> <em>oder</em> <span class="code">/docs</span> – siehe 2½.</li>
+        <li>Wähle den Ordner: <span class="code">/ (root)</span> <em>oder</em> <span class="code">/docs</span> – siehe unten.</li>
         <li>Speichern (<span lang="en">Save</span>). Nach kurzer Zeit erscheint die Website-URL.</li>
       </ol>
     </article>
   </section>
 
-  <hr>
-  <h2>Weg 2½ · Ordner <span lang="en">root</span> oder <span lang="en">docs</span></h2>
-  <p class="cap">Dieselbe Methode – nur der veröffentlichte Ordner ändert sich.</p>
+  <div class="tip">
+    <strong>Tipp:</strong> Beim klassischen Weg wählst du nur den Ordner – Methode bleibt gleich.
+  </div>
 
   <section class="grid">
     <article class="card" style="--c:var(--c1)">
-      <h3><span class="num">2½a</span><span class="code">/ (root)</span></h3>
+      <h3><span class="num">2a</span><span class="code">/ (root)</span></h3>
       <p class="sub">Alles im Repo-Wurzelverzeichnis</p>
       <ul>
         <li><span class="code">index.html</span> liegt direkt im Root</li>
@@ -434,7 +433,7 @@ jobs:
       </ul>
     </article>
     <article class="card" style="--c:var(--c5)">
-      <h3><span class="num">2½b</span><span class="code">/docs</span></h3>
+      <h3><span class="num">2b</span><span class="code">/docs</span></h3>
       <p class="sub">Nur der Ordner <span class="code">docs/</span> geht online</p>
       <ul>
         <li>Lege <span class="code">docs/index.html</span> an</li>
@@ -461,18 +460,18 @@ jobs:
   <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
 
   <h2>Zusammenfassung</h2>
-  <p class="cap">2½ Wege zu <span lang="en">GitHub Pages</span> – auf einen Blick</p>
+  <p class="cap">2 Wege zu <span lang="en">GitHub Pages</span> – auf einen Blick</p>
 
   <span class="cloud">1 · <span lang="en">Actions</span> + <span class="code">withastro/action</span></span>
   <span class="cloud">Config: <span lang="en">site</span> + <span lang="en">base</span></span>
   <span class="cloud">2 · Branch deployen</span>
-  <span class="cloud">2½ · Ordner <span lang="en">root</span> <em>oder</em> <span lang="en">docs</span></span>
+  <span class="cloud">Ordner: <span lang="en">root</span> <em>oder</em> <span lang="en">docs</span></span>
 
   <div class="note">
     <strong>Merke dir:</strong>
     <ul>
       <li><span lang="en">Astro</span>-Projektwoche → Weg 1 (<span lang="en">Actions</span>)</li>
-      <li>Statisches HTML → Weg 2, Ordner wählen (2½)</li>
+      <li>Statisches HTML → Weg 2, danach Ordner wählen (<span lang="en">root</span> oder <span lang="en">docs</span>)</li>
       <li>URL-Muster: <span class="code">https://user.github.io/repo/</span></li>
     </ul>
   </div>
