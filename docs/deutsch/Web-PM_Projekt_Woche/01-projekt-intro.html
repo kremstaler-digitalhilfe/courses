@@ -79,6 +79,7 @@ hr{border:0;border-top:2px dashed var(--accent);opacity:.5;margin:20px 0 4px}
   font-family:var(--font-hand);font-size:1.15rem}
 .crumb{font-family:var(--font-hand);font-size:1.05rem;margin:10px 0 0;text-align:center}
 .crumb a{color:var(--link);text-decoration:underline;text-underline-offset:2px}
+a.link{color:var(--link);text-decoration:underline;text-underline-offset:2px}
 
 /* ---- SMART ---- */
 .smart{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,88px),1fr));gap:8px;margin-top:16px}
@@ -182,7 +183,7 @@ a:focus:not(:focus-visible){outline:none}
     </article>
   </section>
 
-  <div class="pageno">Seite 1 / 2</div>
+  <div class="pageno">Seite 1 / 3</div>
 </main>
 
 <!-- ============ SEITE 2 ============ -->
@@ -253,7 +254,73 @@ a:focus:not(:focus-visible){outline:none}
     </article>
   </section>
 
-  <div class="pageno">Seite 2 / 2</div>
+  <div class="pageno">Seite 2 / 3</div>
+</section>
+
+<!-- ============ SEITE 3 · Der Plan ============ -->
+<section class="sheet" aria-label="Seite 3">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <h2>Der Plan</h2>
+  <p style="text-align:center"><span class="tag">Überblick · 6 Halbtage</span></p>
+  <p class="cap">So läuft die Projektwoche ab — Schritt für Schritt.</p>
+
+  <section class="grid one">
+    <article class="card" style="--c:var(--c5)">
+      <h3><span class="num">1</span>Setup <span class="sub" style="display:inline;margin:0">(Halbtag 1)</span></h3>
+      <ul class="plain">
+        <li>✓ Repo-Vorlage:
+          <a class="link" href="https://github.com/kremstaler-digitalhilfe/astro-beginner-cv" target="_blank" rel="noopener noreferrer">github.com/kremstaler-digitalhilfe/astro-beginner-cv<span class="sr-only"> (öffnet in neuem Tab)</span></a>
+        </li>
+        <li>✓ Guide:
+          <a class="link" href="setup-guide.html">Schritt-für-Schritt Setup-Guide</a>
+        </li>
+        <li>✓ Ziel: Account, eigenes <span lang="en">Repo</span>, <span class="code">clone</span>, <span class="code">localhost</span>, erster <span class="code">commit</span></li>
+      </ul>
+    </article>
+
+    <article class="card" style="--c:var(--c1)">
+      <h3><span class="num">2</span>Auftrag verstehen <span class="sub" style="display:inline;margin:0">(Halbtag 2)</span></h3>
+      <ul class="plain">
+        <li>✓ <a class="link" href="02-aufgabe.html">Vom <span lang="en">Epic</span> zu den <span lang="en">User Stories</span></a></li>
+        <li>✓ Gruppenboard anlegen (<span lang="en">Todo</span> / <span lang="en">In Progress</span> / <span lang="en">In Review</span> / <span lang="en">Done</span>)</li>
+        <li>✓ Stories schätzen (XS–L) und in <span lang="en">Todo</span> schieben</li>
+      </ul>
+    </article>
+
+    <article class="card" style="--c:var(--c6)">
+      <h3><span class="num">3</span>Bauen / <span lang="en">Sprint</span> <span class="sub" style="display:inline;margin:0">(Halbtag 3–4)</span></h3>
+      <ul class="plain">
+        <li>✓ Board siehe Lösung <em>(wird noch hochgeladen)</em></li>
+        <li>✓ <span lang="en">Daily</span> → Ticket wählen → entwickeln</li>
+        <li>✓ Nach jedem Ticket: <span class="code">commit</span> + <span class="code">push</span></li>
+        <li>✓ Leichte Tickets zuerst, dann Rest / Bonus</li>
+      </ul>
+    </article>
+
+    <article class="card" style="--c:var(--c2)">
+      <h3><span class="num">4</span>Prüfen &amp; live stellen <span class="sub" style="display:inline;margin:0">(Halbtag 5)</span></h3>
+      <ul class="plain">
+        <li>✓ Peer Review in der Gruppe + <span lang="en">DoD</span> checken</li>
+        <li>✓ Deploy: <a class="link" href="deploy-guide.html"><span lang="en">GitHub Pages</span></a> → öffentliche URL testen</li>
+      </ul>
+    </article>
+
+    <article class="card" style="--c:var(--c4)">
+      <h3><span class="num">5</span>Zeigen &amp; abschließen <span class="sub" style="display:inline;margin:0">(Halbtag 6)</span></h3>
+      <ul class="plain">
+        <li>✓ Live-Demo der CV-Seiten</li>
+        <li>✓ Kurze Retro: gut / schwierig / mitnehmen</li>
+      </ul>
+    </article>
+  </section>
+
+  <div class="pageno">Seite 3 / 3</div>
 </section>
 
 </body>
