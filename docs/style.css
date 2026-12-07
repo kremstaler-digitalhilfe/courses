@@ -48,10 +48,9 @@ nav.crumb a:hover{text-decoration-thickness:2px}
 .card p{margin:0;font-size:1rem}
 .card .arrow{color:color-mix(in srgb,var(--c) 35%,#14141f);font-weight:700;margin-left:4px}
 .list{list-style:none;padding:0;margin:14px 0 0}
-.list li{margin:8px 0}
+.list li{margin:8px 0;font-family:var(--font-body);font-size:1.15rem}
 .list a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;
-  background:linear-gradient(transparent 55%,var(--highlight) 55%);
-  font-family:var(--font-body);font-size:1.15rem}
+  background:linear-gradient(transparent 55%,var(--highlight) 55%)}
 .list a:hover{color:var(--link);text-decoration-thickness:2px}
 .list .kind{font-family:var(--font-title);font-size:.72rem;text-transform:uppercase;
   background:color-mix(in srgb,var(--c,var(--c2)) 22%,white);color:var(--ink);
