@@ -48,13 +48,16 @@ nav.crumb a:hover{text-decoration-thickness:2px}
 .card p{margin:0;font-size:1rem}
 .card .arrow{color:color-mix(in srgb,var(--c) 35%,#14141f);font-weight:700;margin-left:4px}
 .list{list-style:none;padding:0;margin:14px 0 0}
-.list li{margin:8px 0;font-family:var(--font-body);font-size:1.15rem}
+.list li{margin:8px 0;font-family:var(--font-body);font-size:1.15rem;white-space:nowrap}
 .list a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;
-  background:linear-gradient(transparent 55%,var(--highlight) 55%)}
+  background:linear-gradient(transparent 55%,var(--highlight) 55%);white-space:nowrap}
 .list a:hover{color:var(--link);text-decoration-thickness:2px}
-.list .kind{font-family:var(--font-title);font-size:.72rem;text-transform:uppercase;
+.list .kind{display:inline-block;font-family:var(--font-title);font-size:.72rem;text-transform:uppercase;
   background:color-mix(in srgb,var(--c,var(--c2)) 22%,white);color:var(--ink);
   border:1px solid var(--c,var(--c2));padding:2px 8px;border-radius:6px;margin-right:8px}
+@media (max-width:640px){
+  .list .kind{display:block;width:fit-content;margin:0 0 4px}
+}
 .note{border:2px solid var(--accent);border-radius:var(--radius);
   background:#fff;padding:12px 16px;margin-top:18px}
 hr{border:0;border-top:2px dashed var(--accent);opacity:.5;margin:18px 0}
