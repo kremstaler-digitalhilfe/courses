@@ -104,6 +104,11 @@ hr{border:0;border-top:2px dashed var(--accent);opacity:.5;margin:18px 0 4px}
 .gloss b{font-family:var(--font-title);font-size:.95rem}
 .lead{margin:14px 0 0}
 .cap{font-family:var(--font-hand);font-size:1.15rem;margin:4px 0 0}
+figure.shot{--c:var(--accent);margin:14px 0 8px;padding:0;max-width:100%;box-sizing:border-box}
+figure.shot img{display:block;width:100%;height:auto;border:2px solid color-mix(in srgb,var(--c) 40%,white);
+  border-radius:var(--radius);background:#fff}
+figure.shot figcaption{font-family:var(--font-hand);font-size:1.1rem;margin-top:6px;text-align:center;
+  color:color-mix(in srgb,var(--ink) 78%,white)}
 .demo{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-top:12px;
   font-family:var(--font-hand);font-size:1.15rem}
 .arrow{font-size:1.3rem;color:color-mix(in srgb,var(--accent) 45%,#14141f);font-weight:700}
@@ -129,7 +134,7 @@ a.link{color:var(--link);font-weight:700;text-decoration:underline wavy var(--li
   body{background:#fff;padding:0}
   .sheet{box-shadow:none;margin:0;min-height:auto;break-after:page;border-radius:0}
   .sheet:last-of-type{break-after:auto}
-  .card,.note,.tip,.rule,.flow,pre,.gloss div{break-inside:avoid}
+  .card,.note,.tip,.rule,.flow,pre,.gloss div,figure.shot{break-inside:avoid}
   pre.codeblock .copy-btn{display:none}
 }
 
@@ -324,6 +329,11 @@ jobs:
   base: <span class="st">'/&lt;dein-repo-name&gt;'</span>,
 })</pre>
 
+  <figure class="shot" style="--c:var(--c4)">
+    <img src="assets/deploy/astro-config-site-base.png" alt="astro.config.mjs in VS Code mit hervorgehobenen site- und base-Werten und TODO-Hinweisen" width="1200" height="680" loading="lazy">
+    <figcaption>Beispiel: <span lang="en">site</span> + <span lang="en">base</span> anpassen (Repo-Name in <span lang="en">base</span>)</figcaption>
+  </figure>
+
   <div class="note">
     <strong>Merke dir:</strong>
     <ul>
@@ -369,14 +379,28 @@ jobs:
     </article>
   </section>
 
-  <div class="demo" aria-label="Ablauf Actions">
-    <span class="cloud"><span lang="en">Push</span> auf <span class="code">main</span></span><span class="arrow">→</span>
-    <span class="cloud"><span lang="en">Action</span> baut & veröffentlicht</span><span class="arrow">→</span>
-    <span class="cloud"><span lang="en">Pages</span> live</span>
-  </div>
+  <figure class="shot" style="--c:var(--c6)">
+    <img src="assets/deploy/pages-source-choose-actions.png" alt="GitHub Pages Einstellungen: Source-Menü mit Option GitHub Actions statt Deploy from a branch" width="1200" height="520" loading="lazy">
+    <figcaption><span lang="en">Source</span>: <span lang="en">GitHub Actions</span> wählen</figcaption>
+  </figure>
+
+  <figure class="shot" style="--c:var(--c2)">
+    <img src="assets/deploy/actions-tab.png" alt="GitHub Repository-Leiste mit aktivem Tab Actions" width="900" height="120" loading="lazy">
+    <figcaption>Tab <span lang="en">Actions</span> öffnen</figcaption>
+  </figure>
+
+  <figure class="shot" style="--c:var(--c1)">
+    <img src="assets/deploy/workflow-green.png" alt="GitHub Actions: Workflow Deploy to GitHub Pages mit grünem Häkchen für erfolgreichen Lauf" width="1200" height="560" loading="lazy">
+    <figcaption>Grünes Häkchen = <span lang="en">Workflow</span> erfolgreich</figcaption>
+  </figure>
+
+  <figure class="shot" style="--c:var(--c5)">
+    <img src="assets/deploy/pages-live.png" alt="GitHub Pages Einstellungen mit Live-URL und Source GitHub Actions" width="1400" height="900" loading="lazy">
+    <figcaption>Live-URL unter <span lang="en">Settings</span> → <span lang="en">Pages</span></figcaption>
+  </figure>
 
   <div class="tip">
-    <strong>Tipp:</strong> Der erste <span lang="en">Workflow</span> kann ein paar Minuten dauern. Rot = Fehler: klicke darauf und lies die Log-Zeilen (oft falsch gesetztes <span lang="en">base</span> Attribut oder eine fehlende <span class="code">package-lock.json</span> Datei).
+    <strong>Tipp:</strong> Der erste <span lang="en">Workflow</span> kann ein paar Minuten dauern. Rot = Fehler: klicke darauf und lies die Log-Zeilen (oft falsch gesetztes <span lang="en">base</span> oder fehlende <span class="code">package-lock.json</span>).
   </div>
 
   <div class="note">

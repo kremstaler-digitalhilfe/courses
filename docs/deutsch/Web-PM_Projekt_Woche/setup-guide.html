@@ -101,6 +101,11 @@ hr{border:0;border-top:2px dashed var(--accent);opacity:.5;margin:18px 0 4px}
 .gloss b{font-family:var(--font-title);font-size:.95rem}
 .lead{margin:14px 0 0}
 .cap{font-family:var(--font-hand);font-size:1.15rem;margin:4px 0 0}
+figure.shot{--c:var(--accent);margin:14px 0 8px;padding:0;max-width:100%;box-sizing:border-box}
+figure.shot img{display:block;width:100%;height:auto;border:2px solid color-mix(in srgb,var(--c) 40%,white);
+  border-radius:var(--radius);background:#fff}
+figure.shot figcaption{font-family:var(--font-hand);font-size:1.1rem;margin-top:6px;text-align:center;
+  color:color-mix(in srgb,var(--ink) 78%,white)}
 .demo{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-top:12px;
   font-family:var(--font-hand);font-size:1.15rem}
 .arrow{font-size:1.3rem;color:color-mix(in srgb,var(--accent) 45%,#14141f);font-weight:700}
@@ -126,7 +131,7 @@ a.link{color:var(--link);font-weight:700;text-decoration:underline wavy var(--li
   body{background:#fff;padding:0}
   .sheet{box-shadow:none;margin:0;min-height:auto;break-after:page;border-radius:0}
   .sheet:last-of-type{break-after:auto}
-  .card,.note,.tip,.flow,pre,.gloss div{break-inside:avoid}
+  .card,.note,.tip,.flow,pre,.gloss div,figure.shot{break-inside:avoid}
   pre.codeblock .copy-btn{display:none}
 }
 
@@ -332,6 +337,11 @@ a:focus:not(:focus-visible){outline:none}
     </article>
   </section>
 
+  <figure class="shot" style="--c:var(--c6)">
+    <img src="assets/setup/create-from-template.png" alt="GitHub: neues Repository aus Template astro-beginner-cv erstellen, Name my-cv, Sichtbarkeit Public" width="1100" height="900" loading="lazy">
+    <figcaption><span lang="en">Use this template</span> → Name + <span lang="en">Public</span> → <span lang="en">Create repository</span></figcaption>
+  </figure>
+
   <div class="tip">
     <strong>Tipp:</strong> Mit <span lang="en">Use this template</span> bekommst du eine saubere eigene Kopie der Vorlage unter deinem eigenen Benutzernamen. Wähle <span lang="en">Public</span>, damit das Klonen im nächsten Schritt ohne Anmeldung klappt und spätere Website-Veröffentlichungen problemlos funktionieren.
   </div>
@@ -353,6 +363,11 @@ a:focus:not(:focus-visible){outline:none}
 
   <pre class="codeblock" data-lang="Terminal" style="--c:var(--c5)"><span class="k">git</span> <span class="fn">clone</span> https://github.com/&lt;dein-benutzername&gt;/mein-cv-portfolio.git
 <span class="k">cd</span> mein-cv-portfolio</pre>
+
+  <figure class="shot" style="--c:var(--c5)">
+    <img src="assets/setup/git-clone.png" alt="Terminal: Ordner wechseln und git clone mit HTTPS-URL ausführen" width="1100" height="420" loading="lazy">
+    <figcaption>Im Terminal: Ordner wählen, dann <span class="code">git clone</span></figcaption>
+  </figure>
 
   <div class="tip">
     <strong>Tipp:</strong> Öffne den heruntergeladenen Ordner anschließend in <span lang="en">VS Code</span> (<span class="code">File → Open Folder…</span> oder <span class="code">code .</span> im Terminal).
