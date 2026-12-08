@@ -31,6 +31,9 @@ scripts/
 !**/powerpoint/index.html
 !**/powerpoint/*.pdf
 **/assets/
+# Screenshots des fiches HTML (nécessaires sur GitHub Pages)
+!docs/deutsch/Web-PM_Projekt_Woche/assets/
+!docs/deutsch/Web-PM_Projekt_Woche/assets/**
 
 # Fiche de référence locale (pas publiée)
 **/technisches-objekt.html
