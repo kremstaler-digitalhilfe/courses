@@ -88,6 +88,16 @@ hr{border:0;border-top:2px dashed var(--accent);opacity:.5;margin:20px 0 4px}
 .badge.story{background:color-mix(in srgb,var(--c1) 28%,white);border-color:var(--c1)}
 .badge.task{background:color-mix(in srgb,var(--c2) 28%,white);border-color:var(--c2)}
 
+.tee{position:relative;display:inline-grid;place-items:center;width:2.15rem;height:2.15rem;margin-right:6px;vertical-align:middle}
+.tee svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tee path{fill:color-mix(in srgb,var(--c,var(--c3)) 32%,white);stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.tee .l{position:relative;z-index:1;margin-top:.35rem;font-family:var(--font-title);font-size:.68rem;line-height:1;color:var(--ink)}
+.tee.xs{width:2.3rem;height:2.2rem}
+.tee.xs .l{font-size:.56rem;letter-spacing:-.02em}
+.epill{display:inline-block;font-family:var(--font-title);font-size:.78rem;line-height:1.2;vertical-align:middle;
+  padding:2px 10px;border-radius:999px;border:1.5px solid var(--c);
+  background:color-mix(in srgb,var(--c) 16%,white);color:var(--ink)}
+
 .navex{margin:10px 0 4px;background:#fff;border:2px solid color-mix(in srgb,var(--c4) 35%,white);border-radius:var(--radius);padding:10px 12px}
 .navex .pills{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0}
 .navex .pills span{font-family:var(--font-title);font-size:.82rem;line-height:1.2;color:color-mix(in srgb,var(--c4) 55%,var(--ink));background:color-mix(in srgb,var(--c4) 16%,white);border:2px solid transparent;border-radius:999px;padding:5px 12px}
@@ -185,7 +195,7 @@ a:focus:not(:focus-visible){outline:none}
       <h2><span class="badge story">US 1</span> Personalisierter Inhalt (<span lang="en">JSON</span>)</h2>
       <p class="sub">Als Bewerber:in möchte ich meine Daten in <span class="code">cv-raw-data.json</span> füllen und im <span lang="en">HTML</span> anzeigen, damit ich meinen echten Werdegang zeige. Die Foto-Datei kommt in US&nbsp;4.</p>
       <ul>
-        <li><b lang="en">Effort</b> <span lang="en">Medium</span></li>
+        <li><span class="tee" style="--c:var(--c3)" role="img" aria-label="T-Shirt M"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 13Q20 17.5 28 13L31 16 39 16.5 38 24 31 22.5V37H9V22.5L2 24 1 16.5 9 16Z"/></svg><span class="l">M</span></span><b lang="en">Effort</b> <span class="epill" lang="en">Medium</span></li>
         <li><b>DoD</b>Die Datei <span class="code">cv-raw-data.json</span> ist gefunden. Die aktualisierten Infos erscheinen auf dem Screen.</li>
       </ul>
     </article>
@@ -203,7 +213,7 @@ a:focus:not(:focus-visible){outline:none}
         </p>
       </div>
       <ul>
-        <li><b lang="en">Effort</b> <span lang="en">Low</span></li>
+        <li><span class="tee xs" style="--c:var(--c1)" role="img" aria-label="T-Shirt XS"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 13Q20 17.5 28 13L31 16 39 16.5 38 24 31 22.5V37H9V22.5L2 24 1 16.5 9 16Z"/></svg><span class="l">XS</span></span><b lang="en">Effort</b> <span class="epill" lang="en">Low</span></li>
         <li><b>DoD</b>Ein Eintrag steht bei den anderen <span lang="en">Pills</span>. Der Wortlaut ist frei (z.&nbsp;B. <span lang="en">CV Download</span>). Ein Klick öffnet die <span lang="en">Download</span>-Sektion.</li>
         <li><b>Bonus</b>Finde heraus, wo du die Art der Konfetti ändern kannst. Wie bekommst du eine <span lang="en">Pill</span> mit Konfetti und eine ohne?</li>
       </ul>
@@ -229,7 +239,7 @@ a:focus:not(:focus-visible){outline:none}
       <h2><span class="badge story">US 3</span> <span lang="en">PDF</span>-Download</h2>
       <p class="sub">Als Recruiter:in möchte ich den CV als <span lang="en">PDF</span> in einem neuen Tab öffnen.</p>
       <ul>
-        <li><b lang="en">Effort</b> <span lang="en">Low</span></li>
+        <li><span class="tee xs" style="--c:var(--c1)" role="img" aria-label="T-Shirt XS"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 13Q20 17.5 28 13L31 16 39 16.5 38 24 31 22.5V37H9V22.5L2 24 1 16.5 9 16Z"/></svg><span class="l">XS</span></span><b lang="en">Effort</b> <span class="epill" lang="en">Low</span></li>
         <li><b>DoD</b>Der CV liegt genau unter <span class="code">public/cv-pdf/cv.pdf</span>. Das Element ist wie ein Button gestylt, ist aber ein <span class="code">&lt;a&gt;</span>, weil es den CV in einem neuen Tab öffnet (<span class="code">target="_blank"</span>).</li>
       </ul>
       <div class="tip blue">
@@ -245,7 +255,7 @@ a:focus:not(:focus-visible){outline:none}
       <h2><span class="badge story">US 4</span> Optimiertes Profilfoto</h2>
       <p class="sub">Als Bewerber:in möchte ich mein komprimiertes Foto mit Textbeschreibung zeigen, damit die Seite schnell lädt und barrierefrei ist.</p>
       <ul>
-        <li><b lang="en">Effort</b> <span lang="en">Low</span></li>
+        <li><span class="tee xs" style="--c:var(--c1)" role="img" aria-label="T-Shirt XS"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 13Q20 17.5 28 13L31 16 39 16.5 38 24 31 22.5V37H9V22.5L2 24 1 16.5 9 16Z"/></svg><span class="l">XS</span></span><b lang="en">Effort</b> <span class="epill" lang="en">Low</span></li>
         <li><b>DoD</b>Die Datei heißt genau <span class="code">images/me.png</span>, komprimiert über <span lang="en">TinyPNG</span> (&lt;&nbsp;150&nbsp;KB). Das passende <span class="code">alt</span> steht in <span class="code">cv-raw-data.json</span> — wichtig für <span lang="en">Screenreader</span>.</li>
       </ul>
       <div class="tip">
@@ -257,7 +267,7 @@ a:focus:not(:focus-visible){outline:none}
       <h2><span class="badge story">US 5</span> <span lang="en">CSS</span>-Personalisierung (<span lang="en">Free Task</span>)</h2>
       <p class="sub">Als Bewerber:in möchte ich ein Element nach Wahl stylen (Farben, Typo, Hover, Karte…), damit mein CV optisch auffällt.</p>
       <ul>
-        <li><b lang="en">Effort</b> <span lang="en">Medium</span></li>
+        <li><span class="tee" style="--c:var(--c2)" role="img" aria-label="T-Shirt S"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 13Q20 17.5 28 13L31 16 39 16.5 38 24 31 22.5V37H9V22.5L2 24 1 16.5 9 16Z"/></svg><span class="l">S</span></span><b lang="en">Effort</b> <span class="epill" lang="en">Medium</span></li>
         <li><b>Beispiel</b><span lang="en">Download</span>-Button, <span lang="en">Pills</span>, Karten oder Hintergrund stylen. Konfetti anpassen oder löschen, usw.</li>
         <li><b>DoD</b>Mindestens eine Komponente/Sektion ist sauber und responsive in <span lang="en">CSS</span> geändert.</li>
       </ul>
@@ -333,7 +343,7 @@ a:focus:not(:focus-visible){outline:none}
       <ul class="plain">
         <li><b>I</b>Ja — braucht nur die eigene <span lang="en">PDF</span>-Datei.</li>
         <li><b>N</b>Ja — das Aussehen ist frei. Es bleibt ein <span class="code">&lt;a&gt;</span> mit <span class="code">target="_blank"</span>.</li>
-        <li><b>V</b>Ja — Recruiter:in öffnet die <span lang="en">PDF</span> in einem neuen Tab.</li>
+        <li><b>V</b>Ja — Recruiter:in öffnet das <span lang="en">PDF</span> in einem neuen Tab.</li>
         <li><b>E</b>Ja — schnell (<span class="code">&lt;a href="..."&gt;</span> mit <span class="code">target="_blank"</span>).</li>
         <li><b>S</b>Ja — klein.</li>
         <li><b>T</b>Ja — die Datei heißt genau <span class="code">public/cv-pdf/cv.pdf</span>. Ein Klick öffnet sie in einem neuen Tab. Das Element sieht aus wie ein Button und ist ein <span class="code">&lt;a&gt;</span>.</li>
