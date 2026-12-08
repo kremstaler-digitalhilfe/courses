@@ -110,9 +110,12 @@ hr{border:0;border-top:2px dashed var(--accent);opacity:.5;margin:20px 0 4px}
 .invest b{display:block;font-family:var(--font-title);font-size:.95rem}
 .invest em{font-style:normal;font-family:var(--font-hand);font-size:1.05rem;color:color-mix(in srgb,var(--ink) 72%,white)}
 
-.tshirts{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:10px;margin-top:12px;max-width:100%}
-.tshirts div{display:grid;place-items:center;border:2px solid var(--ink);border-radius:10px 10px 6px 6px;
-  font-family:var(--font-title);background:color-mix(in srgb,var(--c) 28%,white);box-sizing:border-box;color:var(--ink);padding:6px 4px}
+.effort{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center;gap:10px;margin-top:12px;max-width:100%}
+.effort div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:5.5rem;
+  border:2px solid var(--c);border-radius:12px;padding:10px 12px;box-sizing:border-box;
+  font-family:var(--font-title);background:color-mix(in srgb,var(--c) 22%,white);color:var(--ink)}
+.effort b{font-size:1.05rem;line-height:1.2}
+.effort span{font-family:var(--font-hand);font-size:1.05rem;color:color-mix(in srgb,var(--ink) 72%,white)}
 
 /* === Ornements SVG === */
 .sheet{position:relative}
@@ -136,7 +139,7 @@ hr{border:0;border-top:2px dashed var(--accent);opacity:.5;margin:20px 0 4px}
   body{background:#fff;padding:0}
   .sheet{box-shadow:none;margin:0;min-height:auto;break-after:page;border-radius:0}
   .sheet:last-child{break-after:auto}
-  .card,.note,.tip,.rule,.ticket,.flow .st,.invest div,.tshirts{break-inside:avoid}
+  .card,.note,.tip,.rule,.ticket,.flow .st,.invest div,.effort{break-inside:avoid}
 }
 
 /* === a11y === */
@@ -180,11 +183,11 @@ a:focus:not(:focus-visible){outline:none}
 </svg></div>
 
   <h1>Vom <span lang="en">Epic</span> zu den <span lang="en">User Stories</span></h1>
-  <p style="text-align:center"><span class="tag">Web-PM · Projektwoche · Fiche 2 · Aufgabenstellung</span></p>
+  <p style="text-align:center"><span class="tag">Web-PM · Projektwoche · Aufgabenstellung</span></p>
   <nav class="crumb" aria-label="Brotkrumen">
     <a href="../../">Home</a> <span aria-hidden="true">›</span>
     <a href="../">Deutsch</a> <span aria-hidden="true">›</span>
-    <span>Web-PM Projekt-Woche</span> <span aria-hidden="true">›</span>
+    <a href="index.html">Web-PM Projekt-Woche</a> <span aria-hidden="true">›</span>
     <span aria-current="page">Vom <span lang="en">Epic</span> zu den Stories</span>
   </nav>
 
@@ -217,7 +220,7 @@ a:focus:not(:focus-visible){outline:none}
     </article>
   </section>
 
-  <div class="tip"><strong>Tipp</strong> — Board nicht gefunden? → Fiche <a href="05-tips-github-board.html">Tips · GitHub Board finden &amp; befüllen</a>.</div>
+  <div class="tip"><strong>Tipp</strong> — Board nicht gefunden? → <a href="05-tips-github-board.html">Tips · GitHub Board finden &amp; befüllen</a>.</div>
   <div class="pageno">Seite 1 / 3</div>
 </main>
 
@@ -285,22 +288,22 @@ a:focus:not(:focus-visible){outline:none}
 
     <article class="card" style="--c:var(--c4)">
       <h2><span class="num">4</span>Schätzen — dann erst <span lang="en">Todo</span></h2>
-      <p class="sub">T-Shirt-Größen + <span lang="en">GitHub Project</span></p>
+      <p class="sub">Feld <span lang="en">Effort</span> im <span lang="en">GitHub Project</span></p>
       <ul>
-        <li>Aufwand je Story: <span class="hl">XS · S · M · L</span> — Größe ins Ticket schreiben</li>
+        <li>Auf dem Ticket: Feld <span class="hl" lang="en">Effort</span> setzen — <span lang="en">Low</span> · <span lang="en">Medium</span> · <span lang="en">High</span></li>
+        <li>Merker: <span lang="en">Low</span> ≈ XS · <span lang="en">Medium</span> ≈ S–M · <span lang="en">High</span> ≈ L</li>
         <li>Referenz: alle 5 Stories zusammen ≈ <span class="hl">6&nbsp;Std. Dev-Zeit</span></li>
         <li>Danach in die Spalte <span lang="en">Todo</span> schieben</li>
       </ul>
     </article>
   </section>
 
-  <div class="rule"><strong>Goldene Regel</strong> — Keine Schätzung = noch nicht <span lang="en">Todo</span>. Erst Größe, dann Spalte.</div>
+  <div class="rule"><strong>Goldene Regel</strong> — Kein <span lang="en">Effort</span> = noch nicht <span lang="en">Todo</span>. Erst schätzen, dann Spalte.</div>
 
-  <div class="tshirts" aria-label="T-Shirt Größen">
-    <div style="--c:var(--c1);width:48px;height:42px;font-size:.85rem">XS</div>
-    <div style="--c:var(--c2);width:58px;height:50px;font-size:.95rem">S</div>
-    <div style="--c:var(--c3);width:72px;height:60px;font-size:1.05rem">M</div>
-    <div style="--c:var(--c4);width:88px;height:72px;font-size:1.15rem">L</div>
+  <div class="effort" aria-label="Effort Stufen">
+    <div style="--c:var(--c1)"><b lang="en">Low</b><span>≈ XS</span></div>
+    <div style="--c:var(--c3)"><b lang="en">Medium</b><span>≈ S–M</span></div>
+    <div style="--c:var(--c6)"><b lang="en">High</b><span>≈ L</span></div>
   </div>
   <div class="pageno">Seite 3 / 3</div>
 </section>

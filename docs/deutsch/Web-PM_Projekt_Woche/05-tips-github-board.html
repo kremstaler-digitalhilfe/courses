@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tips · GitHub Board finden &amp; befüllen</title>
+<link rel="icon" href="../../favicon.png" type="image/png" sizes="32x32">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Patrick+Hand&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* === THEME : seul bloc à modifier === */
+  --paper:#fffdfa; --grid:#ebe6ee; --ink:#2b2b3a; --page:#f3eef2;
+  --accent:#d44d86; --link:#0B3D91; --accent-soft:#fce4ef; --highlight:#ffe566;
+  --c1:#5faf64; --c2:#5a96d4; --c3:#e0923f;
+  --c4:#9b6fd0; --c5:#3aa89e; --c6:#e06f90;
+  --font-title:'Fredoka',sans-serif;
+  --font-body:'Patrick Hand',sans-serif;
+  --font-hand:'Caveat',cursive;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:var(--page);color:var(--ink);
+  font-family:var(--font-body);font-size:18px;line-height:1.4;max-width:100%;overflow-x:clip}
+.sheet{position:relative;width:100%;max-width:min(794px,100%);min-height:1050px;margin:0 auto 24px;padding:32px 28px 52px;border-radius:6px;box-sizing:border-box;
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),
+                   linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;box-shadow:0 6px 24px #0002}
+h1{font-family:var(--font-title);font-size:2.1rem;text-align:center;margin:0 0 6px;padding:0 92px}
+h1::after{content:"";display:block;height:6px;width:60%;margin:8px auto 0;
+  background:var(--accent);border-radius:6px;opacity:.7}
+h2{font-family:var(--font-title);font-size:1.25rem;margin:20px 0 4px}
+h3{font-family:var(--font-title);font-size:1.15rem;margin:18px 0 4px;display:inline-block;
+  background:var(--accent-soft);padding:3px 14px;border-radius:8px}
+.tag{display:inline-block;background:var(--accent-soft);padding:4px 14px;
+  border-radius:8px;font-family:var(--font-title);font-size:.95rem}
+nav.crumb{font-family:var(--font-hand);font-size:1.15rem;margin:10px 0 0;text-align:center}
+nav.crumb a{color:var(--link);text-decoration:underline;text-underline-offset:3px}
+nav.crumb a:hover{text-decoration-thickness:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:14px}
+.grid.one{grid-template-columns:1fr}
+.card{--c:var(--c1);position:relative;border:2px solid var(--c);border-radius:var(--radius);
+  padding:14px 16px;background:color-mix(in srgb,var(--c) 5%,white);overflow-wrap:anywhere;max-width:100%;min-width:0}
+.card::before{content:"";position:absolute;top:-9px;right:18px;width:54px;height:16px;
+  background:color-mix(in srgb,var(--c) 45%,white);opacity:.8;transform:rotate(4deg);border-radius:2px}
+.card h2,.card h3{margin:0 0 4px;font-family:var(--font-title);font-size:1.05rem;background:none;padding:0;display:block}
+.card .sub{font-family:var(--font-hand);font-size:1.15rem;color:color-mix(in srgb,var(--c) 38%,#14141f);margin:0 0 8px;overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}
+.num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;padding:0;border-radius:50%;box-sizing:border-box;font-family:var(--font-title);font-size:.82rem;font-weight:700;line-height:1;letter-spacing:0;text-align:center;background:color-mix(in srgb,var(--c) 18%,white);color:var(--ink);border:2px solid var(--c);margin-right:6px}
+.card ul{list-style:none;padding:0;margin:0}
+.card li{margin:6px 0}
+.card li::before{content:"✓ ";color:color-mix(in srgb,var(--c) 38%,#14141f);font-weight:700}
+.card ol{padding-left:22px;margin:0}
+.card ol li{margin:6px 0}
+.card ol li::before{content:none}
+.hl{background:linear-gradient(transparent 55%,var(--highlight) 55%)}
+.code{display:inline-block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem;
+  background:#fff;border:1.5px dashed var(--c,var(--accent));border-radius:8px;padding:1px 8px;max-width:100%;overflow-wrap:anywhere}
+pre.codeblock{--c:var(--c2);display:block;width:100%;max-width:100%;box-sizing:border-box;position:relative;
+  margin:36px 0 8px;padding:32px 28px 24px;background:#fff;min-height:6.5rem;
+  border:2px dashed var(--c);border-radius:var(--radius);overflow:visible;
+  font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem;line-height:1.6;
+  white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere}
+pre.codeblock[data-lang]::after{content:attr(data-lang);position:absolute;top:-14px;left:18px;
+  background:color-mix(in srgb,var(--c) 22%,white);color:var(--ink);border:1.5px solid var(--c);
+  font-family:var(--font-title);font-size:.78rem;letter-spacing:.05em;
+  padding:3px 14px;border-radius:6px;line-height:1.2;white-space:nowrap}
+pre.codeblock .k{color:color-mix(in srgb,var(--c4) 42%,#14141f);font-weight:700}
+pre.codeblock .fn{color:color-mix(in srgb,var(--c2) 38%,#14141f)}
+pre.codeblock .st{color:color-mix(in srgb,var(--c) 42%,#14141f)}
+pre.codeblock .cm{color:var(--ink);font-style:italic}
+.tip{--c:var(--c3);border:2px dashed var(--c);border-radius:var(--radius);
+  background:color-mix(in srgb,var(--c) 6%,white);padding:10px 16px;margin-top:14px;max-width:100%;box-sizing:border-box}
+.tip strong{font-family:var(--font-title);color:color-mix(in srgb,var(--c) 38%,#14141f)}
+.rule{--c:var(--c4);border:3px solid var(--c);border-radius:var(--radius);
+  background:color-mix(in srgb,var(--c) 8%,white);padding:12px 16px;margin-top:14px;max-width:100%;box-sizing:border-box}
+.rule strong{font-family:var(--font-title);color:color-mix(in srgb,var(--c) 38%,#14141f)}
+hr{border:0;border-top:2px dashed var(--accent);opacity:.5;margin:18px 0 4px}
+.pageno{position:absolute;bottom:16px;left:0;right:0;text-align:center;
+  font-family:var(--font-hand);font-size:1.1rem;color:color-mix(in srgb,var(--ink) 72%,white)}
+.lead{margin:14px 0 0}
+.cap{font-family:var(--font-hand);font-size:1.15rem;margin:4px 0 0}
+figure.shot{--c:var(--accent);margin:14px 0 8px;padding:0;max-width:100%;box-sizing:border-box}
+figure.shot img{display:block;width:100%;height:auto;border:2px solid color-mix(in srgb,var(--c) 40%,white);
+  border-radius:var(--radius);background:#fff}
+figure.shot figcaption{font-family:var(--font-hand);font-size:1.1rem;margin-top:6px;text-align:center;
+  color:color-mix(in srgb,var(--ink) 78%,white)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin-top:14px}
+.flow .st{padding:5px 14px;border-radius:20px;border:2px solid var(--c);
+  background:color-mix(in srgb,var(--c) 16%,white);font-family:var(--font-title);font-size:.9rem;color:color-mix(in srgb,var(--c) 38%,#14141f)}
+.arrow{font-size:1.3rem;color:color-mix(in srgb,var(--accent) 45%,#14141f);font-weight:700}
+a.link{color:var(--link);font-weight:700;text-decoration:underline wavy var(--link);text-underline-offset:3px;
+  word-break:break-all}
+.orn{position:absolute;top:16px;display:flex;gap:2px;align-items:flex-start;pointer-events:none}
+.orn.tl{left:18px}.orn.tr{right:18px}
+.orn svg{display:block;overflow:visible}
+.orn .big{width:78px;height:88px}
+.orn .bulb{width:38px;height:46px;margin-top:6px}
+.orn .star{width:26px;height:26px}
+.orn .heart{width:28px;height:28px;margin-top:10px}
+@media (max-width:640px){body{padding:10px}.orn{display:none}.sheet{padding:22px 14px 40px;overflow-x:clip}h1{padding:0}}
+@media print{
+  @page{size:A4;margin:10mm}
+  body{background:#fff;padding:0}
+  .sheet{box-shadow:none;margin:0;min-height:auto;break-after:page;border-radius:0}
+  .sheet:last-of-type{break-after:auto}
+  .card,.tip,.rule,.flow,pre,figure.shot{break-inside:avoid}
+}
+
+/* === a11y === */
+a{color:var(--link)}
+a:hover{color:var(--link);text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+a:focus:not(:focus-visible){outline:none}
+.skip-link{position:absolute;top:0;left:0;transform:translateY(-120%);
+  background:var(--paper);color:var(--link);padding:10px 16px;border:2px solid var(--link);
+  border-radius:8px;font-family:var(--font-title);font-weight:700;text-decoration:underline;z-index:100}
+.skip-link:focus,.skip-link:focus-visible{transform:translateY(0);outline:3px solid var(--link);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0,0,0,0);white-space:nowrap;border:0}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Zum Hauptinhalt springen</a>
+
+<!-- ============ SEITE 1 ============ -->
+<main id="main" class="sheet" tabindex="-1">
+  <div class="orn tl" aria-hidden="true"><svg class="big" viewBox="0 0 80 90" aria-hidden="true">
+  <g transform="rotate(-8 40 48)">
+    <rect x="16" y="10" width="52" height="68" rx="7" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.5"/>
+    <rect x="28" y="24" width="30" height="16" rx="3" style="fill:#fff;stroke:var(--ink);stroke-width:2"/>
+    <path d="M43 36c-4-3-6-5-6-7a3 3 0 0 1 6-.8 3 3 0 0 1 6 .8c0 2-2 4-6 7z" style="fill:var(--accent)"/>
+    <g style="fill:#fff;stroke:var(--ink);stroke-width:2.2">
+      <circle cx="16" cy="22" r="3.6"/><circle cx="16" cy="34" r="3.6"/><circle cx="16" cy="46" r="3.6"/>
+      <circle cx="16" cy="58" r="3.6"/><circle cx="16" cy="70" r="3.6"/>
+    </g>
+  </g>
+  <path d="M70 4l2.2 4.8 5.2.6-3.9 3.5 1.1 5.1L70 15.4l-4.6 2.6 1.1-5.1-3.9-3.5 5.2-.6z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round"/>
+</svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="big" viewBox="0 0 80 90" aria-hidden="true">
+  <g style="stroke:var(--ink);stroke-width:2;stroke-linejoin:round">
+    <g transform="rotate(-16 28 52)"><rect x="23" y="8" width="9" height="44" style="fill:var(--c3)"/><path d="M23 8L27.5-2 32 8z" style="fill:#f6dcc0"/></g>
+    <g transform="rotate(4 42 52)"><rect x="38" y="4" width="9" height="48" style="fill:var(--accent)"/><path d="M38 4L42.5-6 47 4z" style="fill:#f6dcc0"/></g>
+    <g transform="rotate(20 54 52)"><rect x="50" y="10" width="9" height="42" style="fill:var(--c4)"/><path d="M50 10L54.5 0 59 10z" style="fill:#f6dcc0"/></g>
+    <path d="M14 46h52l-5 36a5 5 0 0 1-5 4H24a5 5 0 0 1-5-4z" style="fill:var(--c5)"/>
+  </g>
+  <path d="M40 70c-3-2.4-4.6-4-4.6-5.6a2.3 2.3 0 0 1 4.6-.6 2.3 2.3 0 0 1 4.6.6c0 1.6-1.6 3.2-4.6 5.6z" style="fill:#fff"/>
+</svg></div>
+
+  <h1>Tips · <span lang="en">GitHub Board</span></h1>
+  <p style="text-align:center">
+    <span class="tag">Web-PM Projektwoche · Tipps · Übung</span>
+  </p>
+  <nav class="crumb" aria-label="Brotkrumen">
+    <a href="../../">Home</a> <span aria-hidden="true">›</span>
+    <a href="../">Deutsch</a> <span aria-hidden="true">›</span>
+    <a href="index.html">Web-PM Projekt-Woche</a> <span aria-hidden="true">›</span>
+    <span aria-current="page">Tips · Board</span>
+  </nav>
+
+  <h2>Schritt 1 · Tab <span lang="en">Projects</span></h2>
+  <p class="cap">In deinem Repo (persönlicher Account) — oben in der Leiste</p>
+
+  <section class="grid one">
+    <article class="card" style="--c:var(--c2)">
+      <h3><span class="num">1</span>Zum <span lang="en">Board</span> kommen</h3>
+      <p class="sub">Voraussetzung: du bist angemeldet und in deinem Repo</p>
+      <ol>
+        <li>Oben im Repo: <span lang="en">Code</span> · <span lang="en">Issues</span> · … · <span class="hl" lang="en">Projects</span></li>
+        <li>Klicke auf <span class="hl" lang="en">Projects</span>.</li>
+      </ol>
+    </article>
+  </section>
+
+  <figure class="shot" style="--c:var(--c2)">
+    <img src="assets/board/01-repo-tab-projects.png" alt="GitHub Repository-Leiste mit Tab Projects (Code · Issues · Pull requests · Actions · Projects …)" width="1024" height="186" loading="lazy">
+    <figcaption>Klick auf <span lang="en">Projects</span></figcaption>
+  </figure>
+
+  <div class="tip">
+    <strong>Tipp:</strong> Später wiederfinden: Avatar → <span lang="en">Your projects</span> — oder die Board-URL speichern.
+  </div>
+
+  <hr>
+  <h2>Schritt 2 · Übungs-Board anlegen</h2>
+  <p class="cap">Nur wenn noch keins da ist</p>
+
+  <section class="grid one">
+    <article class="card" style="--c:var(--c3)">
+      <h3><span class="num">2</span>Neues <span lang="en">Project</span> mit Vorlage <span lang="en">Kanban</span></h3>
+      <p class="sub">Name klar als Übung kennzeichnen</p>
+      <ol>
+        <li><span class="hl" lang="en">New project</span>.</li>
+        <li>Vorlage <span class="hl" lang="en">Kanban</span> wählen (nicht <span lang="en">Team planning</span>).</li>
+        <li>Name z.&nbsp;B. <span class="code">Project CV</span> → <span class="hl" lang="en">Create project</span>.</li>
+      </ol>
+    </article>
+  </section>
+
+  <figure class="shot" style="--c:var(--c3)">
+    <img src="assets/board/02-new-project-button.png" alt="GitHub Projects: Tab Projects aktiv und Button New project oben rechts" width="1024" height="142" loading="lazy">
+    <figcaption>Tab <span lang="en">Projects</span> · Button <span lang="en">New project</span></figcaption>
+  </figure>
+
+  <figure class="shot" style="--c:var(--c1)">
+    <img src="assets/board/03-template-board.png" alt="GitHub Create project: Featured-Vorlagen, Karte Kanban auswählen" width="1024" height="440" loading="lazy">
+    <figcaption>Vorlage <span lang="en">Kanban</span> anklicken</figcaption>
+  </figure>
+
+  <figure class="shot" style="--c:var(--c5)">
+    <img src="assets/board/04-project-name-create.png" alt="GitHub Create project: Name Project CV und Button Create project" width="1024" height="678" loading="lazy">
+    <figcaption>Name eingeben · <span lang="en">Create project</span></figcaption>
+  </figure>
+
+  <div class="pageno">Seite 1 / 4</div>
+</main>
+
+<!-- ============ SEITE 2 ============ -->
+<section class="sheet" aria-label="Seite 2">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <h2>Schritt 3 · Spalten</h2>
+  <p class="cap">Für die Übung reichen die Standard-Spalten</p>
+
+  <div class="flow" aria-label="Standard-Spalten Kanban">
+    <span class="st" style="--c:var(--c1)" lang="en">Backlog</span><span class="arrow" aria-hidden="true">→</span>
+    <span class="st" style="--c:var(--c2)" lang="en">Ready</span><span class="arrow" aria-hidden="true">→</span>
+    <span class="st" style="--c:var(--c3)" lang="en">In progress</span><span class="arrow" aria-hidden="true">→</span>
+    <span class="st" style="--c:var(--c5)" lang="en">In review</span>
+  </div>
+
+  <section class="grid one">
+    <article class="card" style="--c:var(--c4)">
+      <h3><span class="num">3</span>So lassen — oder anpassen</h3>
+      <ol>
+        <li>Die Vorlage <span lang="en">Kanban</span> bringt schon Spalten mit — <span class="hl">für die Übung einfach so lassen</span>.</li>
+        <li>Später im echten Projekt: Spalten umbenennen, löschen oder <span lang="en">+ Add column</span> — ein Board kannst du <span class="hl">genau so aufsetzen, wie ihr es braucht</span> (z.&nbsp;B. <span lang="en">Todo</span> · <span lang="en">In Progress</span> · <span lang="en">In Review</span> · <span lang="en">Done</span>).</li>
+      </ol>
+    </article>
+  </section>
+
+  <figure class="shot" style="--c:var(--c4)">
+    <img src="assets/board/05-board-columns.png" alt="GitHub Kanban Board Project CV mit Standard-Spalten Backlog, Ready, In progress, In review" width="1024" height="336" loading="lazy">
+    <figcaption>Standard-Spalten nach dem Anlegen</figcaption>
+  </figure>
+
+  <div class="pageno">Seite 2 / 4</div>
+</section>
+
+<!-- ============ SEITE 3 ============ -->
+<section class="sheet" aria-label="Seite 3">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <h2>Schritt 4 · Ein Ticket (Story) anlegen</h2>
+  <p class="cap"><span lang="en">Issue</span> im Repo → mit dem Board verknüpfen</p>
+
+  <section class="grid one">
+    <article class="card" style="--c:var(--c5)">
+      <h3><span class="num">4</span><span lang="en">Issue</span> schreiben</h3>
+      <ol>
+        <li>Auf dem Board <span class="hl" lang="en">+ Add item</span> — oder Tab <span lang="en">Issues</span> → <span lang="en">New issue</span>.</li>
+        <li><span class="hl">Title</span> + <span class="hl">Body</span> (Vorlage unten) → <span class="hl" lang="en">Create</span>.</li>
+        <li>Falls nötig: rechts unter <span class="hl" lang="en">Projects</span> dein Board wählen.</li>
+      </ol>
+    </article>
+  </section>
+
+  <figure class="shot" style="--c:var(--c5)">
+    <img src="assets/board/06-new-issue.png" alt="GitHub Dialog Create new issue mit Title User Story und Body im Format Als möchte ich damit" width="1024" height="721" loading="lazy">
+    <figcaption><span lang="en">Create</span> · Title + Story-Text</figcaption>
+  </figure>
+
+  <pre class="codeblock" data-lang="Ticket-Body" style="--c:var(--c5)">Als [Rolle]
+möchte ich [Funktion]
+damit [Nutzen]
+
+## Definition of Done
+- [ ] ...
+- [ ] ...</pre>
+
+  <div class="tip">
+    <strong>Tipp:</strong> Schätzung = Feld <span class="hl" lang="en">Effort</span> auf dem Ticket:
+    <span lang="en">Low</span> ≈ XS · <span lang="en">Medium</span> ≈ S–M · <span lang="en">High</span> ≈ L.
+  </div>
+
+  <figure class="shot" style="--c:var(--c3)">
+    <img src="assets/board/07-effort-field.png" alt="GitHub Issue: Seitenleiste Fields mit Effort Medium gesetzt" width="1024" height="480" loading="lazy">
+    <figcaption>Rechts unter <span lang="en">Fields</span> → <span lang="en">Effort</span> (<span lang="en">Low</span> / <span lang="en">Medium</span> / <span lang="en">High</span>)</figcaption>
+  </figure>
+
+  <div class="pageno">Seite 3 / 4</div>
+</section>
+
+<!-- ============ SEITE 4 ============ -->
+<section class="sheet" aria-label="Seite 4">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <h2>Schritt 5 · Ticket verschieben</h2>
+  <p class="cap">Nur mit gesetztem <span lang="en">Effort</span></p>
+
+  <section class="grid one">
+    <article class="card" style="--c:var(--c6)">
+      <h3><span class="num">5</span>In eine andere Spalte</h3>
+      <ol>
+        <li>Karte per Drag &amp; Drop in die Ziel-Spalte ziehen (z.&nbsp;B. <span class="hl" lang="en">Ready</span> / <span lang="en">Todo</span>).</li>
+        <li>Oder: Rechtsklick auf die Karte → <span class="hl" lang="en">Move to column</span> → Spalte wählen.</li>
+      </ol>
+    </article>
+  </section>
+
+  <div class="rule">
+    <strong>Goldene Regel:</strong> Kein <span lang="en">Effort</span> = noch nicht weiterschieben.
+  </div>
+
+  <div class="tip">
+    <strong>Tipp:</strong> Das ist nur die Übung — das echte Gruppenboard der Project Week kommt später.
+  </div>
+
+  <div class="pageno">Seite 4 / 4</div>
+</section>
+
+</body>
+</html>
