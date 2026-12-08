@@ -89,10 +89,6 @@ hr{border:0;border-top:2px dashed var(--accent);opacity:.5;margin:16px 0 4px}
 .slots .slot li{margin:3px 0}
 .slots .slot li::before{content:"✓ ";color:color-mix(in srgb,var(--c) 38%,#14141f);font-weight:700}
 
-.tshirts{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:10px;margin-top:12px;max-width:100%}
-.tshirts div{display:grid;place-items:center;border:2px solid var(--ink);border-radius:10px 10px 6px 6px;
-  font-family:var(--font-title);background:color-mix(in srgb,var(--c) 28%,white);box-sizing:border-box;color:var(--ink);padding:6px 4px}
-
 .gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px 18px;margin-top:12px}
 .gloss div{padding:8px 12px;border-left:5px solid var(--c);border-radius:6px;background:color-mix(in srgb,var(--c) 5%,white);font-size:1rem}
 .gloss b{font-family:var(--font-title);font-size:.95rem}
@@ -117,7 +113,7 @@ hr{border:0;border-top:2px dashed var(--accent);opacity:.5;margin:16px 0 4px}
   body{background:#fff;padding:0}
   .sheet{box-shadow:none;margin:0;min-height:auto;break-after:page;border-radius:0}
   .sheet:last-child{break-after:auto}
-  .card,.note,.tip,.rule,.slots .slot,.gloss div,.tshirts{break-inside:avoid}
+  .card,.note,.tip,.rule,.slots .slot,.gloss div{break-inside:avoid}
 }
 
 a{color:var(--link)}
@@ -272,12 +268,6 @@ a:focus:not(:focus-visible){outline:none}
     </div>
   </div>
 
-  <div class="tshirts" aria-label="T-Shirt Größen">
-    <div style="--c:var(--c1);width:48px;height:42px;font-size:.85rem">XS</div>
-    <div style="--c:var(--c2);width:58px;height:50px;font-size:.95rem">S</div>
-    <div style="--c:var(--c3);width:72px;height:60px;font-size:1.05rem">M</div>
-    <div style="--c:var(--c4);width:88px;height:72px;font-size:1.15rem">L</div>
-  </div>
   <div class="pageno">Seite 2 / 6</div>
 </section>
 
