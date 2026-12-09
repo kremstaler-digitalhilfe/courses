@@ -59,14 +59,17 @@ nav.crumb a:hover{text-decoration-thickness:2px}
 .code{display:inline-block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem;
   background:#fff;border:1.5px dashed var(--c,var(--accent));border-radius:8px;padding:1px 8px;max-width:100%;overflow-wrap:anywhere}
 pre.codeblock{--c:var(--c2);display:block;width:100%;max-width:100%;box-sizing:border-box;position:relative;
-  margin:36px 0 8px;padding:32px 28px 24px;background:#fff;min-height:6.5rem;
-  border:2px dashed var(--c);border-radius:var(--radius);overflow:visible;
-  font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem;line-height:1.6;
+  margin:36px 0 8px;padding:32px 28px 24px;min-height:6.5rem;
+  background:linear-gradient(165deg,#fffefb 0%,color-mix(in srgb,var(--c4) 7%,white) 45%,color-mix(in srgb,var(--c2) 6%,white) 100%);
+  border:2.5px dashed var(--c);border-radius:var(--radius);overflow:visible;
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 18%,white),0 4px 14px #0001;
+  font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem;line-height:1.65;
   white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere}
 pre.codeblock[data-lang]::after{content:attr(data-lang);position:absolute;top:-14px;left:18px;
-  background:color-mix(in srgb,var(--c) 22%,white);color:var(--ink);border:1.5px solid var(--c);
-  font-family:var(--font-title);font-size:.78rem;letter-spacing:.05em;
-  padding:3px 14px;border-radius:6px;line-height:1.2;white-space:nowrap}
+  background:color-mix(in srgb,var(--c) 32%,white);color:var(--ink);border:2px solid var(--c);
+  font-family:var(--font-title);font-size:.82rem;font-weight:700;letter-spacing:.06em;
+  padding:4px 16px;border-radius:999px;line-height:1.2;white-space:nowrap;
+  box-shadow:0 2px 0 color-mix(in srgb,var(--c) 45%,white)}
 pre.codeblock .copy-btn{position:absolute;top:8px;right:10px;z-index:1;
   display:inline-flex;align-items:center;gap:6px;
   font-family:var(--font-title);font-size:.75rem;line-height:1.2;padding:5px 11px;
@@ -80,12 +83,44 @@ pre.codeblock .copy-btn.copied{background:color-mix(in srgb,var(--c1) 42%,white)
 pre.codeblock .copy-btn svg{width:14px;height:14px;flex-shrink:0;display:block}
 pre.codeblock .copy-btn svg path,pre.codeblock .copy-btn svg polyline,pre.codeblock .copy-btn svg rect{
   fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-pre.codeblock .k{color:color-mix(in srgb,var(--c4) 42%,#14141f);font-weight:700}
-pre.codeblock .fn{color:color-mix(in srgb,var(--c2) 38%,#14141f)}
-pre.codeblock .st{color:color-mix(in srgb,var(--c) 42%,#14141f)}
-pre.codeblock .cm{color:var(--ink);font-style:italic}
-pre.codeblock .bad{background:color-mix(in srgb,var(--c6) 38%,white);outline:2.5px solid var(--c6);
-  border-radius:4px;padding:0 3px;font-weight:700}
+pre.codeblock .k{color:color-mix(in srgb,var(--accent) 72%,#2a0a20);font-weight:800} /* keyword · pink */
+pre.codeblock .fn{color:color-mix(in srgb,var(--c2) 78%,#0a2040);font-weight:700} /* function · blue */
+pre.codeblock .st{color:color-mix(in srgb,var(--c1) 72%,#0a2810);font-weight:600} /* string · green */
+pre.codeblock .cm{color:color-mix(in srgb,var(--c4) 35%,#7a7a8a);font-style:italic;opacity:.92} /* comment */
+pre.codeblock .p,pre.codeblock .s{color:color-mix(in srgb,var(--c3) 82%,#3a1800);font-weight:800;white-space:nowrap} /* tag · orange */
+pre.codeblock .v{color:color-mix(in srgb,var(--c5) 75%,#003028);font-weight:700;white-space:nowrap} /* attr · teal */
+pre.codeblock .nu{color:color-mix(in srgb,var(--c6) 70%,#401018);font-weight:700} /* number · rose */
+pre.codeblock .bad{background:color-mix(in srgb,var(--highlight) 70%,var(--c6));outline:3px solid var(--c6);
+  border-radius:4px;padding:0 4px;font-weight:800;box-shadow:0 0 0 2px #fff}
+
+/* ---- Code accordion ---- */
+details.code-acc{--c:var(--c2);margin:20px 0 10px;border:2.5px dashed var(--c);border-radius:var(--radius);
+  background:color-mix(in srgb,var(--c) 8%,white);overflow:visible;max-width:100%;box-sizing:border-box}
+details.code-acc>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;
+  gap:10px 14px;padding:12px 16px;font-family:var(--font-title);font-size:1rem;font-weight:700;
+  color:var(--ink);user-select:none}
+details.code-acc>summary::-webkit-details-marker{display:none}
+details.code-acc>summary::before{display:none}
+details.code-acc>summary .acc-lab{background:var(--highlight);border:2px dashed color-mix(in srgb,var(--highlight) 55%,#14141f);
+  border-radius:999px;padding:4px 14px;letter-spacing:.02em}
+details.code-acc>summary .acc-lang{font-size:.78rem;letter-spacing:.04em;padding:3px 12px;border-radius:999px;
+  border:2px solid var(--c);background:color-mix(in srgb,var(--c) 28%,white);color:var(--ink)}
+details.code-acc>summary .acc-chevs{margin-left:auto;display:inline-block;font-size:1.35rem;font-weight:700;
+  letter-spacing:-.14em;color:color-mix(in srgb,var(--c) 55%,#14141f);line-height:1;
+  transition:transform .15s ease}
+details.code-acc[open]>summary .acc-chevs{transform:rotate(90deg)}
+details.code-acc>summary:focus-visible{outline:3px solid var(--link);outline-offset:3px;border-radius:8px}
+details.code-acc .code-acc-body{padding:4px 12px 14px;border-top:2px dashed color-mix(in srgb,var(--c) 35%,white)}
+details.code-acc pre.codeblock{margin:22px 0 4px;border:none;box-shadow:none;
+  background:linear-gradient(165deg,#fffefb 0%,color-mix(in srgb,var(--c) 5%,white) 100%)}
+details.code-acc pre.codeblock[data-lang]::after{display:none}
+@media print{
+  details.code-acc{break-inside:avoid}
+  details.code-acc>summary{display:none}
+  details.code-acc .code-acc-body{border:0;padding:0}
+  details.code-acc pre.codeblock[data-lang]::after{display:block}
+}
+
 .cloud{display:inline-block;padding:8px 16px;border:2px dashed var(--accent);border-radius:40px;
   background:#fff;font-family:var(--font-hand);font-size:1.15rem;margin:4px 4px 0 0}
 .note{border:2px solid var(--accent);border-radius:var(--radius);background:#fff;padding:12px 16px;margin-top:16px;max-width:100%;box-sizing:border-box}
@@ -110,6 +145,7 @@ hr{border:0;border-top:2px dashed var(--accent);opacity:.5;margin:18px 0 4px}
 .lead{margin:14px 0 0}
 .cap{font-family:var(--font-hand);font-size:1.15rem;margin:4px 0 0}
 figure.shot{--c:var(--accent);margin:14px 0 8px;padding:0;max-width:100%;box-sizing:border-box}
+figure.shot.sm{max-width:min(280px,70%);margin-left:auto;margin-right:auto}
 figure.shot img{display:block;width:100%;height:auto;border:2px solid color-mix(in srgb,var(--c) 40%,white);
   border-radius:var(--radius);background:#fff}
 figure.shot figcaption{font-family:var(--font-hand);font-size:1.1rem;margin-top:6px;text-align:center;
@@ -139,7 +175,7 @@ a.link{color:var(--link);font-weight:700;text-decoration:underline wavy var(--li
   body{background:#fff;padding:0}
   .sheet{box-shadow:none;margin:0;min-height:auto;break-after:page;border-radius:0}
   .sheet:last-of-type{break-after:auto}
-  .card,.note,.tip,.rule,.flow,pre,.gloss div,figure.shot{break-inside:avoid}
+  .card,.note,.tip,.rule,.flow,pre,.gloss div,figure.shot,details.code-acc{break-inside:avoid}
   pre.codeblock .copy-btn{display:none}
 }
 
@@ -218,10 +254,19 @@ a:focus:not(:focus-visible){outline:none}
         <li>Nach jedem Paar außer dem letzten</li>
         <li>Im Array: Objekt, Objekt, …</li>
       </ul>
-      <pre class="codeblock" data-lang="OK" data-nocopy style="--c:var(--c1);min-height:6.5rem;margin-top:28px">{
-  &quot;firstName&quot;: &quot;Lorem&quot;,
-  &quot;lastName&quot;: &quot;Musterfrau&quot;
+      <details class="code-acc" style="--c:var(--c1)">
+  <summary>
+    <span class="acc-lab" lang="en">Copy code here</span>
+    <span class="acc-lang" lang="en">Do · Komma</span>
+      <span class="acc-chevs" aria-hidden="true">››</span>
+  </summary>
+  <div class="code-acc-body">
+  <pre class="codeblock" data-lang="OK" data-nocopy style="--c:var(--c1);min-height:6.5rem;">{
+  <span class="v">&quot;firstName&quot;</span>: <span class="st">&quot;Lorem&quot;</span>,
+  <span class="v">&quot;lastName&quot;</span>: <span class="st">&quot;Musterfrau&quot;</span>
 }</pre>
+  </div>
+</details>
     </article>
     <article class="card" style="--c:var(--c6)">
       <h2>✗ Don’t</h2>
@@ -230,10 +275,19 @@ a:focus:not(:focus-visible){outline:none}
         <li>✗ Komma vor <span class="code">}</span> oder <span class="code">]</span></li>
         <li>✗ Kein Komma zwischen zwei Einträgen</li>
       </ul>
-      <pre class="codeblock" data-lang="Fehler" data-nocopy style="--c:var(--c6);min-height:6.5rem;margin-top:28px">{
-  &quot;firstName&quot;: &quot;Lorem&quot;,
-  &quot;lastName&quot;: &quot;Musterfrau&quot;<span class="bad">,</span>
+      <details class="code-acc" style="--c:var(--c6)">
+  <summary>
+    <span class="acc-lab" lang="en">Copy code here</span>
+    <span class="acc-lang" lang="en">Don’t · Komma</span>
+      <span class="acc-chevs" aria-hidden="true">››</span>
+  </summary>
+  <div class="code-acc-body">
+  <pre class="codeblock" data-lang="Fehler" data-nocopy style="--c:var(--c6);min-height:6.5rem;">{
+  <span class="v">&quot;firstName&quot;</span>: <span class="st">&quot;Lorem&quot;</span>,
+  <span class="v">&quot;lastName&quot;</span>: <span class="st">&quot;Musterfrau&quot;</span><span class="bad">,</span>
 }</pre>
+  </div>
+</details>
     </article>
   </section>
 
@@ -242,15 +296,24 @@ a:focus:not(:focus-visible){outline:none}
   </div>
 
   <p class="cap">Beispiel-Block <span class="code">person</span> (Platzhalter ersetzen):</p>
-  <pre class="codeblock" data-lang="JSON" style="--c:var(--c1);min-height:8rem">&quot;person&quot;: {
-  &quot;firstName&quot;: &quot;Lorem&quot;,
-  &quot;lastName&quot;: &quot;Musterfrau&quot;,
-  &quot;jobTitle&quot;: &quot;Junior Web Developer&quot;,
-  &quot;quote&quot;: &quot;Lorem ipsum dolor sit amet — I build simple, clear websites.&quot;,
-  &quot;email&quot;: &quot;lorem.musterfrau@email.com&quot;,
-  &quot;phone&quot;: &quot;+43 664 1234567&quot;,
-  &quot;address&quot;: &quot;Lorem ipsum 12, 8010 Graz&quot;
+  <details class="code-acc" style="--c:var(--c1)">
+  <summary>
+    <span class="acc-lab" lang="en">Copy code here</span>
+    <span class="acc-lang" lang="en">person-Block</span>
+      <span class="acc-chevs" aria-hidden="true">››</span>
+  </summary>
+  <div class="code-acc-body">
+  <pre class="codeblock" data-lang="JSON" style="--c:var(--c1);min-height:8rem"><span class="v">&quot;person&quot;</span>: {
+  <span class="v">&quot;firstName&quot;</span>: <span class="st">&quot;Lorem&quot;</span>,
+  <span class="v">&quot;lastName&quot;</span>: <span class="st">&quot;Musterfrau&quot;</span>,
+  <span class="v">&quot;jobTitle&quot;</span>: <span class="st">&quot;Junior Web Developer&quot;</span>,
+  <span class="v">&quot;quote&quot;</span>: <span class="st">&quot;Lorem ipsum dolor sit amet — I build simple, clear websites.&quot;</span>,
+  <span class="v">&quot;email&quot;</span>: <span class="st">&quot;lorem.musterfrau@email.com&quot;</span>,
+  <span class="v">&quot;phone&quot;</span>: <span class="st">&quot;+43 664 1234567&quot;</span>,
+  <span class="v">&quot;address&quot;</span>: <span class="st">&quot;Lorem ipsum 12, 8010 Graz&quot;</span>
 }</pre>
+  </div>
+</details>
 
   <div class="tip">
     <strong>Tipp:</strong> Nach dem Speichern die Seite neu laden. Die Texte kommen nur aus der JSON — kein HTML-Edit nötig.
@@ -302,11 +365,20 @@ a:focus:not(:focus-visible){outline:none}
     <strong>Tipp:</strong> Vor dem neuen Objekt braucht das <span class="hl">vorherige</span> Array-Element ein Komma. Das neue (letzte) Objekt endet <span class="hl">ohne</span> Komma vor <span class="code">]</span>.
   </div>
   <p class="cap">Kopieren und in das Array einfügen:</p>
+  <details class="code-acc" style="--c:var(--c2)">
+  <summary>
+    <span class="acc-lab" lang="en">Copy code here</span>
+    <span class="acc-lang" lang="en">navigationElement</span>
+      <span class="acc-chevs" aria-hidden="true">››</span>
+  </summary>
+  <div class="code-acc-body">
   <pre class="codeblock" data-lang="JSON" style="--c:var(--c2);min-height:7rem">{
-  &quot;label&quot;: &quot;CV Download&quot;,
-  &quot;href&quot;: &quot;#cv-download&quot;,
-  &quot;confetti&quot;: { &quot;emojis&quot;: [&quot;📄&quot;, &quot;✨&quot;], &quot;emojiSize&quot;: 55, &quot;confettiNumber&quot;: 50 }
+  <span class="v">&quot;label&quot;</span>: <span class="st">&quot;CV Download&quot;</span>,
+  <span class="v">&quot;href&quot;</span>: <span class="st">&quot;#cv-download&quot;</span>,
+  <span class="v">&quot;confetti&quot;</span>: { <span class="v">&quot;emojis&quot;</span>: [<span class="st">&quot;📄&quot;</span>, <span class="st">&quot;✨&quot;</span>], <span class="v">&quot;emojiSize&quot;</span>: <span class="nu">55</span>, <span class="v">&quot;confettiNumber&quot;</span>: <span class="nu">50</span> }
 }</pre>
+  </div>
+</details>
 
   <div class="rule">
     <strong>Goldene Regel:</strong> Ohne <span class="code">confetti</span> → keine Konfetti. Mit Objekt → Konfetti beim Klick.
@@ -348,16 +420,28 @@ a:focus:not(:focus-visible){outline:none}
       <h2>DoD-Check</h2>
       <ul>
         <li>Datei unter <span class="code">public/cv-pdf/cv.pdf</span></li>
-        <li>Sieht aus wie ein Button, ist ein <span class="code">&lt;a&gt;</span></li>
+        <li>Sieht aus wie ein <span class="hl">Button</span> (Farbe, Padding, Hover), ist aber ein <span class="code">&lt;a&gt;</span></li>
         <li><span class="code">target="_blank"</span> + <span class="code">rel="noopener noreferrer"</span></li>
         <li><span class="code">id="download-button"</span></li>
       </ul>
     </article>
   </section>
 
+  <figure class="shot sm" style="--c:var(--c3)">
+    <img src="assets/coding/us3-download-button.png" alt="Sektion Download my CV mit violettem OPEN PDF Button und Download-Icon" width="280" height="140" loading="lazy">
+    <figcaption>Zielbild · sieht aus wie ein Button, bleibt ein Link</figcaption>
+  </figure>
+
   <p class="cap">Komplette Datei (alles ersetzen):</p>
+  <details class="code-acc" style="--c:var(--c3)">
+  <summary>
+    <span class="acc-lab" lang="en">Copy code here</span>
+    <span class="acc-lang" lang="en">Full component</span>
+      <span class="acc-chevs" aria-hidden="true">››</span>
+  </summary>
+  <div class="code-acc-body">
   <pre class="codeblock" data-lang="Astro" style="--c:var(--c3);min-height:16rem">---
-/**
+<span class="cm">/**
  * Download button (US 3)
  *
  * Looks like a button, but is an &lt;a&gt; — it opens a file (the PDF).
@@ -366,18 +450,18 @@ a:focus:not(:focus-visible){outline:none}
  * Props: cv-raw-data.json → cvDownload (buttonLabel + file).
  * PDF: public/cv-pdf/cv.pdf
  * Icon &quot;download&quot; must be listed in astro.config.mjs or it will be missing.
- */
-import { Icon } from &#x27;astro-icon/components&#x27;;
-import type { DownloadButtonProps as Props } from &#x27;../../types/cv&#x27;;
+ */</span>
+<span class="k">import</span> { Icon } <span class="k">from</span> <span class="st">&#x27;astro-icon/components&#x27;</span>;
+<span class="k">import</span> <span class="k">type</span> { DownloadButtonProps as Props } <span class="k">from</span> <span class="st">&#x27;../../types/cv&#x27;</span>;
 
-/* Text and PDF path from the parent (from JSON). */
-const { buttonLabel, file } = Astro.props;
+<span class="cm">/* Text and PDF path from the parent (from JSON). */</span>
+<span class="k">const</span> { buttonLabel, file } = Astro.props;
 
-/* Add the site base (/astro-beginner-cv) in front, or the PDF 404s. */
-const pdfHref = `${import.meta.env.BASE_URL.replace(/\/$/, &#x27;&#x27;)}/${file.replace(/^\//, &#x27;&#x27;)}`;
+<span class="cm">/* Add the site base (/astro-beginner-cv) in front, or the PDF 404s. */</span>
+<span class="k">const</span> pdfHref = <span class="st">`</span>${<span class="k">import</span>.meta.env.BASE_URL.<span class="fn">replace</span>(<span class="st">/\/$/</span>, <span class="st">&#x27;&#x27;</span>)}<span class="st">/</span>${file.<span class="fn">replace</span>(<span class="st">/^\//</span>, <span class="st">&#x27;&#x27;</span>)}<span class="st">`</span>;
 ---
 
-&lt;!--
+<span class="cm">&lt;!--
 	id = unique name (CSS / JS / tests)
 	class = styles in &lt;style&gt; below
 	href = PDF URL
@@ -385,108 +469,111 @@ const pdfHref = `${import.meta.env.BASE_URL.replace(/\/$/, &#x27;&#x27;)}/${file
 	rel=&quot;noopener noreferrer&quot; (always with target=&quot;_blank&quot;):
 	  noopener = new tab cannot control this page (security)
 	  noreferrer = do not send our URL as Referer (privacy)
---&gt;
-&lt;a
-	id=&quot;download-button&quot;
-	class=&quot;download-button&quot;
-	href={pdfHref}
-	target=&quot;_blank&quot;
-	rel=&quot;noopener noreferrer&quot;
+--&gt;</span>
+&lt;<span class="p">a</span>
+	<span class="v">id</span>=<span class="st">&quot;download-button&quot;</span>
+	<span class="v">class</span>=<span class="st">&quot;download-button&quot;</span>
+	<span class="v">href</span>={pdfHref}
+	<span class="v">target</span>=<span class="st">&quot;_blank&quot;</span>
+	<span class="v">rel</span>=<span class="st">&quot;noopener noreferrer&quot;</span>
 &gt;
-	&lt;!-- Lucide icon. aria-hidden = screen readers skip it (text is enough). --&gt;
-	&lt;Icon name=&quot;lucide:download&quot; size={18} aria-hidden=&quot;true&quot; /&gt;
-	&lt;!-- Label from JSON, e.g. &quot;Open PDF&quot;. --&gt;
+	<span class="cm">&lt;!-- Lucide icon. aria-hidden = screen readers skip it (text is enough). --&gt;</span>
+	&lt;<span class="p">Icon</span> <span class="v">name</span>=<span class="st">&quot;lucide:download&quot;</span> <span class="v">size</span>={<span class="nu">18</span>} <span class="v">aria-hidden</span>=<span class="st">&quot;true&quot;</span> /&gt;
+	<span class="cm">&lt;!-- Label from JSON, e.g. &quot;Open PDF&quot;. --&gt;</span>
 	{buttonLabel}
-&lt;/a&gt;
+&lt;/<span class="p">a</span>&gt;
 
-&lt;style&gt;
-	.download-button {
-		/* Put icon + text on one row, centered. */
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		/* Space between icon and text. */
-		gap: 0.5rem;
-		/* Padding counts inside the width. */
-		box-sizing: border-box;
-		/* Same title font as the rest of the CV. */
-		font-family: var(--font-title);
-		/* Bold text. */
-		font-weight: 600;
-		/* Text size. */
-		font-size: 1rem;
-		/* No extra line height. */
-		line-height: 1;
-		/* No underline — looks like a button, stays a link. */
-		text-decoration: none;
-		/* ALL CAPS label. */
-		text-transform: uppercase;
-		/*
+&lt;<span class="p">style</span>&gt;
+	<span class="fn">.download-button</span> {
+		<span class="cm">/* Put icon + text on one row, centered. */</span>
+		<span class="v">display</span>: inline-flex;
+		<span class="v">align-items</span>: center;
+		<span class="v">justify-content</span>: center;
+		<span class="cm">/* Space between icon and text. */</span>
+		<span class="v">gap</span>: <span class="nu">0.5rem</span>;
+		<span class="cm">/* Padding counts inside the width. */</span>
+		<span class="v">box-sizing</span>: border-box;
+		<span class="cm">/* Same title font as the rest of the CV. */</span>
+		<span class="v">font-family</span>: var(--font-title);
+		<span class="cm">/* Bold text. */</span>
+		<span class="v">font-weight</span>: <span class="nu">600</span>;
+		<span class="cm">/* Text size. */</span>
+		<span class="v">font-size</span>: <span class="nu">1rem</span>;
+		<span class="cm">/* No extra line height. */</span>
+		<span class="v">line-height</span>: <span class="nu">1</span>;
+		<span class="cm">/* No underline — looks like a button, stays a link. */</span>
+		<span class="v">text-decoration</span>: none;
+		<span class="cm">/* ALL CAPS label. */</span>
+		<span class="v">text-transform</span>: uppercase;
+		<span class="cm">/*
 			White text on a dark purple gradient → WCAG AA (≥ 4.5:1).
 			Lightest stop stays at #7a5aa0 (~5.5:1 with white).
 			Do not use --purple / --purple-soft here — too light for white text.
-		*/
-		color: #ffffff;
-		/* Soft dark edge so letters stay clear on the shine. */
-		text-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
-		/* Purple metallic shine (dark only — AA-safe with white text). */
-		background-image: linear-gradient(
-			160deg,
-			#3d2b54,
-			#5a4079,
-			#7a5aa0,
-			#5a4079,
-			#3d2b54
+		*/</span>
+		<span class="v">color</span>: <span class="nu">#ffffff</span>;
+		<span class="cm">/* Soft dark edge so letters stay clear on the shine. */</span>
+		<span class="v">text-shadow</span>: <span class="nu">0</span> <span class="nu">1px</span> <span class="nu">1px</span> rgba(<span class="nu">0</span>, <span class="nu">0</span>, <span class="nu">0</span>, <span class="nu">0.35</span>);
+		<span class="cm">/* Purple metallic shine (dark only — AA-safe with white text). */</span>
+		<span class="v">background-image</span>: linear-gradient(
+			<span class="nu">160deg</span>,
+			<span class="nu">#3d2b54</span>,
+			<span class="nu">#5a4079</span>,
+			<span class="nu">#7a5aa0</span>,
+			<span class="nu">#5a4079</span>,
+			<span class="nu">#3d2b54</span>
 		);
-		/* Gradient fills the button. */
-		background-size: 100% 100%;
-		background-position: center;
-		/* Thin dark purple border. */
-		border: 1px solid var(--purple-focus);
-		/* Slightly rounded corners. */
-		border-radius: 0.4rem;
-		/* Space inside the button. */
-		padding: 0.8rem 1.5rem;
-		/* Outer shadow + inner shine (metallic look). */
-		box-shadow:
-			0 3px 6px rgba(0, 0, 0, 0.12),
-			inset 0 -2px 4px rgba(61, 43, 84, 0.45),
-			inset 0 1px 1px rgba(255, 255, 255, 0.35);
-		/* Hand cursor on hover. */
-		cursor: pointer;
-		/* Smooth change on hover. */
-		transition: all 0.2s ease-in-out;
-		/* No text selection when clicking. */
-		user-select: none;
+		<span class="cm">/* Gradient fills the button. */</span>
+		<span class="v">background-size</span>: <span class="nu">100%</span> <span class="nu">100%</span>;
+		<span class="v">background-position</span>: center;
+		<span class="cm">/* Thin dark purple border. */</span>
+		<span class="v">border</span>: <span class="nu">1px</span> solid var(--purple-focus);
+		<span class="cm">/* Slightly rounded corners. */</span>
+		<span class="v">border-radius</span>: <span class="nu">0.4rem</span>;
+		<span class="cm">/* Space inside the button. */</span>
+		<span class="v">padding</span>: <span class="nu">0.8rem</span> <span class="nu">1.5rem</span>;
+		<span class="cm">/* Outer shadow + inner shine (metallic look). */</span>
+		<span class="v">box-shadow</span>:
+			<span class="nu">0</span> <span class="nu">3px</span> <span class="nu">6px</span> rgba(<span class="nu">0</span>, <span class="nu">0</span>, <span class="nu">0</span>, <span class="nu">0.12</span>),
+			inset <span class="nu">0</span> -2px <span class="nu">4px</span> rgba(<span class="nu">61</span>, <span class="nu">43</span>, <span class="nu">84</span>, <span class="nu">0.45</span>),
+			inset <span class="nu">0</span> <span class="nu">1px</span> <span class="nu">1px</span> rgba(<span class="nu">255</span>, <span class="nu">255</span>, <span class="nu">255</span>, <span class="nu">0.35</span>);
+		<span class="cm">/* Hand cursor on hover. */</span>
+		<span class="v">cursor</span>: pointer;
+		<span class="cm">/* Smooth change on hover. */</span>
+		<span class="v">transition</span>: all <span class="nu">0.2s</span> ease-in-out;
+		<span class="cm">/* No text selection when clicking. */</span>
+		<span class="v">user-select</span>: none;
 	}
 
-	/* Mouse hover or keyboard focus — invert: light purple + black text (AA). */
-	.download-button:hover,
-	.download-button:focus-visible {
-		color: #000000;
-		text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
-		background-image: linear-gradient(
-			160deg,
-			#c4a8de,
-			#efe6f7,
-			#ffffff,
-			#efe6f7,
-			#c4a8de
+	<span class="cm">/* Mouse hover or keyboard focus — invert: light purple + black text (AA). */</span>
+	<span class="fn">.download-button</span>:<span class="fn">hover</span>,
+	<span class="fn">.download-button</span>:<span class="fn">focus-visible</span> {
+		<span class="v">color</span>: <span class="nu">#000000</span>;
+		<span class="v">text-shadow</span>: <span class="nu">0</span> <span class="nu">1px</span> <span class="nu">0</span> rgba(<span class="nu">255</span>, <span class="nu">255</span>, <span class="nu">255</span>, <span class="nu">0.6</span>);
+		<span class="v">background-image</span>: linear-gradient(
+			<span class="nu">160deg</span>,
+			<span class="nu">#c4a8de</span>,
+			<span class="nu">#efe6f7</span>,
+			<span class="nu">#ffffff</span>,
+			<span class="nu">#efe6f7</span>,
+			<span class="nu">#c4a8de</span>
 		);
-		background-size: 140% 140%;
-		border-color: var(--purple-text);
-		box-shadow:
-			0 8px 16px rgba(0, 0, 0, 0.16),
-			inset 0 -2px 4px rgba(90, 64, 121, 0.2),
-			inset 0 1px 1px rgba(255, 255, 255, 0.8);
+		<span class="v">background-size</span>: <span class="nu">140%</span> <span class="nu">140%</span>;
+		<span class="v">border-color</span>: var(--purple-text);
+		<span class="v">box-shadow</span>:
+			<span class="nu">0</span> <span class="nu">8px</span> <span class="nu">16px</span> rgba(<span class="nu">0</span>, <span class="nu">0</span>, <span class="nu">0</span>, <span class="nu">0.16</span>),
+			inset <span class="nu">0</span> -2px <span class="nu">4px</span> rgba(<span class="nu">90</span>, <span class="nu">64</span>, <span class="nu">121</span>, <span class="nu">0.2</span>),
+			inset <span class="nu">0</span> <span class="nu">1px</span> <span class="nu">1px</span> rgba(<span class="nu">255</span>, <span class="nu">255</span>, <span class="nu">255</span>, <span class="nu">0.8</span>);
 	}
 
-	/* Keyboard Tab only — ring around the button. */
-	.download-button:focus-visible {
-		outline: 2px solid var(--purple-focus);
-		outline-offset: 3px;
+	<span class="cm">/* Keyboard Tab only — ring around the button. */</span>
+	<span class="fn">.download-button</span>:<span class="fn">focus-visible</span> {
+		<span class="v">outline</span>: <span class="nu">2px</span> solid var(--purple-focus);
+		<span class="v">outline-offset</span>: <span class="nu">3px</span>;
 	}
-&lt;/style&gt;</pre>
+&lt;/<span class="p">style</span>&gt;
+</pre>
+  </div>
+</details>
 
   <div class="pageno">Seite 3 / 7</div>
 </section>
@@ -521,8 +608,15 @@ const pdfHref = `${import.meta.env.BASE_URL.replace(/\/$/, &#x27;&#x27;)}/${file
 
   <h3>Block 1 · Script (oben, zwischen <span class="code">---</span>)</h3>
   <p class="cap">Imports, Props, <span class="code">pdfHref</span> mit <span lang="en">BASE_URL</span></p>
+  <details class="code-acc" style="--c:var(--c3)">
+  <summary>
+    <span class="acc-lab" lang="en">Copy code here</span>
+    <span class="acc-lang" lang="en">Block 1 · Script</span>
+      <span class="acc-chevs" aria-hidden="true">››</span>
+  </summary>
+  <div class="code-acc-body">
   <pre class="codeblock" data-lang="Astro" style="--c:var(--c3);min-height:9rem">---
-/**
+<span class="cm">/**
  * Download button (US 3)
  *
  * Looks like a button, but is an &lt;a&gt; — it opens a file (the PDF).
@@ -531,23 +625,33 @@ const pdfHref = `${import.meta.env.BASE_URL.replace(/\/$/, &#x27;&#x27;)}/${file
  * Props: cv-raw-data.json → cvDownload (buttonLabel + file).
  * PDF: public/cv-pdf/cv.pdf
  * Icon &quot;download&quot; must be listed in astro.config.mjs or it will be missing.
- */
-import { Icon } from &#x27;astro-icon/components&#x27;;
-import type { DownloadButtonProps as Props } from &#x27;../../types/cv&#x27;;
+ */</span>
+<span class="k">import</span> { Icon } <span class="k">from</span> <span class="st">&#x27;astro-icon/components&#x27;</span>;
+<span class="k">import</span> <span class="k">type</span> { DownloadButtonProps as Props } <span class="k">from</span> <span class="st">&#x27;../../types/cv&#x27;</span>;
 
-/* Text and PDF path from the parent (from JSON). */
-const { buttonLabel, file } = Astro.props;
+<span class="cm">/* Text and PDF path from the parent (from JSON). */</span>
+<span class="k">const</span> { buttonLabel, file } = Astro.props;
 
-/* Add the site base (/astro-beginner-cv) in front, or the PDF 404s. */
-const pdfHref = `${import.meta.env.BASE_URL.replace(/\/$/, &#x27;&#x27;)}/${file.replace(/^\//, &#x27;&#x27;)}`;
----</pre>
+<span class="cm">/* Add the site base (/astro-beginner-cv) in front, or the PDF 404s. */</span>
+<span class="k">const</span> pdfHref = <span class="st">`</span>${<span class="k">import</span>.meta.env.BASE_URL.<span class="fn">replace</span>(<span class="st">/\/$/</span>, <span class="st">&#x27;&#x27;</span>)}<span class="st">/</span>${file.<span class="fn">replace</span>(<span class="st">/^\//</span>, <span class="st">&#x27;&#x27;</span>)}<span class="st">`</span>;
+---
+</pre>
+  </div>
+</details>
 
   <div class="tip">
     <strong>Tipp:</strong> <span class="code">BASE_URL</span> voranstellen — sonst 404 auf <span lang="en">GitHub Pages</span>.
   </div>
 
   <h3>Block 2 · Markup (<span class="code">&lt;a&gt;</span>, kein <span class="code">&lt;button&gt;</span>)</h3>
-  <pre class="codeblock" data-lang="HTML" style="--c:var(--c2);min-height:10rem">&lt;!--
+  <details class="code-acc" style="--c:var(--c2)">
+  <summary>
+    <span class="acc-lab" lang="en">Copy code here</span>
+    <span class="acc-lang" lang="en">Block 2 · Markup</span>
+      <span class="acc-chevs" aria-hidden="true">››</span>
+  </summary>
+  <div class="code-acc-body">
+  <pre class="codeblock" data-lang="HTML" style="--c:var(--c2);min-height:10rem"><span class="cm">&lt;!--
 	id = unique name (CSS / JS / tests)
 	class = styles in &lt;style&gt; below
 	href = PDF URL
@@ -555,19 +659,22 @@ const pdfHref = `${import.meta.env.BASE_URL.replace(/\/$/, &#x27;&#x27;)}/${file
 	rel=&quot;noopener noreferrer&quot; (always with target=&quot;_blank&quot;):
 	  noopener = new tab cannot control this page (security)
 	  noreferrer = do not send our URL as Referer (privacy)
---&gt;
-&lt;a
-	id=&quot;download-button&quot;
-	class=&quot;download-button&quot;
-	href={pdfHref}
-	target=&quot;_blank&quot;
-	rel=&quot;noopener noreferrer&quot;
+--&gt;</span>
+&lt;<span class="p">a</span>
+	<span class="v">id</span>=<span class="st">&quot;download-button&quot;</span>
+	<span class="v">class</span>=<span class="st">&quot;download-button&quot;</span>
+	<span class="v">href</span>={pdfHref}
+	<span class="v">target</span>=<span class="st">&quot;_blank&quot;</span>
+	<span class="v">rel</span>=<span class="st">&quot;noopener noreferrer&quot;</span>
 &gt;
-	&lt;!-- Lucide icon. aria-hidden = screen readers skip it (text is enough). --&gt;
-	&lt;Icon name=&quot;lucide:download&quot; size={18} aria-hidden=&quot;true&quot; /&gt;
-	&lt;!-- Label from JSON, e.g. &quot;Open PDF&quot;. --&gt;
+	<span class="cm">&lt;!-- Lucide icon. aria-hidden = screen readers skip it (text is enough). --&gt;</span>
+	&lt;<span class="p">Icon</span> <span class="v">name</span>=<span class="st">&quot;lucide:download&quot;</span> <span class="v">size</span>={<span class="nu">18</span>} <span class="v">aria-hidden</span>=<span class="st">&quot;true&quot;</span> /&gt;
+	<span class="cm">&lt;!-- Label from JSON, e.g. &quot;Open PDF&quot;. --&gt;</span>
 	{buttonLabel}
-&lt;/a&gt;</pre>
+&lt;/<span class="p">a</span>&gt;
+</pre>
+  </div>
+</details>
 
   <div class="rule">
     <strong>Goldene Regel:</strong> Es führt irgendwohin (PDF) → <span class="code">&lt;a&gt;</span>. Nur Aktion auf der Seite → <span class="code">&lt;button&gt;</span>.
@@ -604,94 +711,104 @@ const pdfHref = `${import.meta.env.BASE_URL.replace(/\/$/, &#x27;&#x27;)}/${file
   <p style="text-align:center"><span class="tag">Muster-Look · frei anpassbar</span></p>
   <p class="cap"><b>Wo:</b> dieselbe Datei · unter dem Markup</p>
 
+  <details class="code-acc" style="--c:var(--c3)">
+  <summary>
+    <span class="acc-lab" lang="en">Copy code here</span>
+    <span class="acc-lang" lang="en">Block 3 · CSS</span>
+      <span class="acc-chevs" aria-hidden="true">››</span>
+  </summary>
+  <div class="code-acc-body">
   <pre class="codeblock" data-lang="CSS" style="--c:var(--c3);min-height:16rem">&lt;style&gt;
-	.download-button {
-		/* Put icon + text on one row, centered. */
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		/* Space between icon and text. */
-		gap: 0.5rem;
-		/* Padding counts inside the width. */
-		box-sizing: border-box;
-		/* Same title font as the rest of the CV. */
-		font-family: var(--font-title);
-		/* Bold text. */
-		font-weight: 600;
-		/* Text size. */
-		font-size: 1rem;
-		/* No extra line height. */
-		line-height: 1;
-		/* No underline — looks like a button, stays a link. */
-		text-decoration: none;
-		/* ALL CAPS label. */
-		text-transform: uppercase;
-		/*
+	<span class="fn">.download-button</span> {
+		<span class="cm">/* Put icon + text on one row, centered. */</span>
+		<span class="v">display</span>: inline-flex;
+		<span class="v">align-items</span>: center;
+		<span class="v">justify-content</span>: center;
+		<span class="cm">/* Space between icon and text. */</span>
+		<span class="v">gap</span>: <span class="nu">0.5rem</span>;
+		<span class="cm">/* Padding counts inside the width. */</span>
+		<span class="v">box-sizing</span>: border-box;
+		<span class="cm">/* Same title font as the rest of the CV. */</span>
+		<span class="v">font-family</span>: var(--font-title);
+		<span class="cm">/* Bold text. */</span>
+		<span class="v">font-weight</span>: <span class="nu">600</span>;
+		<span class="cm">/* Text size. */</span>
+		<span class="v">font-size</span>: <span class="nu">1rem</span>;
+		<span class="cm">/* No extra line height. */</span>
+		<span class="v">line-height</span>: <span class="nu">1</span>;
+		<span class="cm">/* No underline — looks like a button, stays a link. */</span>
+		<span class="v">text-decoration</span>: none;
+		<span class="cm">/* ALL CAPS label. */</span>
+		<span class="v">text-transform</span>: uppercase;
+		<span class="cm">/*
 			White text on a dark purple gradient → WCAG AA (≥ 4.5:1).
 			Lightest stop stays at #7a5aa0 (~5.5:1 with white).
 			Do not use --purple / --purple-soft here — too light for white text.
-		*/
-		color: #ffffff;
-		/* Soft dark edge so letters stay clear on the shine. */
-		text-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
-		/* Purple metallic shine (dark only — AA-safe with white text). */
-		background-image: linear-gradient(
-			160deg,
-			#3d2b54,
-			#5a4079,
-			#7a5aa0,
-			#5a4079,
-			#3d2b54
+		*/</span>
+		<span class="v">color</span>: <span class="nu">#ffffff</span>;
+		<span class="cm">/* Soft dark edge so letters stay clear on the shine. */</span>
+		<span class="v">text-shadow</span>: <span class="nu">0</span> <span class="nu">1px</span> <span class="nu">1px</span> rgba(<span class="nu">0</span>, <span class="nu">0</span>, <span class="nu">0</span>, <span class="nu">0.35</span>);
+		<span class="cm">/* Purple metallic shine (dark only — AA-safe with white text). */</span>
+		<span class="v">background-image</span>: linear-gradient(
+			<span class="nu">160deg</span>,
+			<span class="nu">#3d2b54</span>,
+			<span class="nu">#5a4079</span>,
+			<span class="nu">#7a5aa0</span>,
+			<span class="nu">#5a4079</span>,
+			<span class="nu">#3d2b54</span>
 		);
-		/* Gradient fills the button. */
-		background-size: 100% 100%;
-		background-position: center;
-		/* Thin dark purple border. */
-		border: 1px solid var(--purple-focus);
-		/* Slightly rounded corners. */
-		border-radius: 0.4rem;
-		/* Space inside the button. */
-		padding: 0.8rem 1.5rem;
-		/* Outer shadow + inner shine (metallic look). */
-		box-shadow:
-			0 3px 6px rgba(0, 0, 0, 0.12),
-			inset 0 -2px 4px rgba(61, 43, 84, 0.45),
-			inset 0 1px 1px rgba(255, 255, 255, 0.35);
-		/* Hand cursor on hover. */
-		cursor: pointer;
-		/* Smooth change on hover. */
-		transition: all 0.2s ease-in-out;
-		/* No text selection when clicking. */
-		user-select: none;
+		<span class="cm">/* Gradient fills the button. */</span>
+		<span class="v">background-size</span>: <span class="nu">100%</span> <span class="nu">100%</span>;
+		<span class="v">background-position</span>: center;
+		<span class="cm">/* Thin dark purple border. */</span>
+		<span class="v">border</span>: <span class="nu">1px</span> solid var(--purple-focus);
+		<span class="cm">/* Slightly rounded corners. */</span>
+		<span class="v">border-radius</span>: <span class="nu">0.4rem</span>;
+		<span class="cm">/* Space inside the button. */</span>
+		<span class="v">padding</span>: <span class="nu">0.8rem</span> <span class="nu">1.5rem</span>;
+		<span class="cm">/* Outer shadow + inner shine (metallic look). */</span>
+		<span class="v">box-shadow</span>:
+			<span class="nu">0</span> <span class="nu">3px</span> <span class="nu">6px</span> rgba(<span class="nu">0</span>, <span class="nu">0</span>, <span class="nu">0</span>, <span class="nu">0.12</span>),
+			inset <span class="nu">0</span> -2px <span class="nu">4px</span> rgba(<span class="nu">61</span>, <span class="nu">43</span>, <span class="nu">84</span>, <span class="nu">0.45</span>),
+			inset <span class="nu">0</span> <span class="nu">1px</span> <span class="nu">1px</span> rgba(<span class="nu">255</span>, <span class="nu">255</span>, <span class="nu">255</span>, <span class="nu">0.35</span>);
+		<span class="cm">/* Hand cursor on hover. */</span>
+		<span class="v">cursor</span>: pointer;
+		<span class="cm">/* Smooth change on hover. */</span>
+		<span class="v">transition</span>: all <span class="nu">0.2s</span> ease-in-out;
+		<span class="cm">/* No text selection when clicking. */</span>
+		<span class="v">user-select</span>: none;
 	}
 
-	/* Mouse hover or keyboard focus — invert: light purple + black text (AA). */
-	.download-button:hover,
-	.download-button:focus-visible {
-		color: #000000;
-		text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
-		background-image: linear-gradient(
-			160deg,
-			#c4a8de,
-			#efe6f7,
-			#ffffff,
-			#efe6f7,
-			#c4a8de
+	<span class="cm">/* Mouse hover or keyboard focus — invert: light purple + black text (AA). */</span>
+	<span class="fn">.download-button</span>:<span class="fn">hover</span>,
+	<span class="fn">.download-button</span>:<span class="fn">focus-visible</span> {
+		<span class="v">color</span>: <span class="nu">#000000</span>;
+		<span class="v">text-shadow</span>: <span class="nu">0</span> <span class="nu">1px</span> <span class="nu">0</span> rgba(<span class="nu">255</span>, <span class="nu">255</span>, <span class="nu">255</span>, <span class="nu">0.6</span>);
+		<span class="v">background-image</span>: linear-gradient(
+			<span class="nu">160deg</span>,
+			<span class="nu">#c4a8de</span>,
+			<span class="nu">#efe6f7</span>,
+			<span class="nu">#ffffff</span>,
+			<span class="nu">#efe6f7</span>,
+			<span class="nu">#c4a8de</span>
 		);
-		background-size: 140% 140%;
-		border-color: var(--purple-text);
-		box-shadow:
-			0 8px 16px rgba(0, 0, 0, 0.16),
-			inset 0 -2px 4px rgba(90, 64, 121, 0.2),
-			inset 0 1px 1px rgba(255, 255, 255, 0.8);
+		<span class="v">background-size</span>: <span class="nu">140%</span> <span class="nu">140%</span>;
+		<span class="v">border-color</span>: var(--purple-text);
+		<span class="v">box-shadow</span>:
+			<span class="nu">0</span> <span class="nu">8px</span> <span class="nu">16px</span> rgba(<span class="nu">0</span>, <span class="nu">0</span>, <span class="nu">0</span>, <span class="nu">0.16</span>),
+			inset <span class="nu">0</span> -2px <span class="nu">4px</span> rgba(<span class="nu">90</span>, <span class="nu">64</span>, <span class="nu">121</span>, <span class="nu">0.2</span>),
+			inset <span class="nu">0</span> <span class="nu">1px</span> <span class="nu">1px</span> rgba(<span class="nu">255</span>, <span class="nu">255</span>, <span class="nu">255</span>, <span class="nu">0.8</span>);
 	}
 
-	/* Keyboard Tab only — ring around the button. */
-	.download-button:focus-visible {
-		outline: 2px solid var(--purple-focus);
-		outline-offset: 3px;
+	<span class="cm">/* Keyboard Tab only — ring around the button. */</span>
+	<span class="fn">.download-button</span>:<span class="fn">focus-visible</span> {
+		<span class="v">outline</span>: <span class="nu">2px</span> solid var(--purple-focus);
+		<span class="v">outline-offset</span>: <span class="nu">3px</span>;
 	}
-&lt;/style&gt;</pre>
+&lt;/style&gt;
+</pre>
+  </div>
+</details>
 
   <div class="note">
     <strong>Merke dir</strong>
@@ -744,10 +861,19 @@ const pdfHref = `${import.meta.env.BASE_URL.replace(/\/$/, &#x27;&#x27;)}/${file
     </article>
   </section>
 
-  <pre class="codeblock" data-lang="JSON" style="--c:var(--c4);min-height:6.5rem">&quot;photo&quot;: {
-  &quot;src&quot;: &quot;/images/me.png&quot;,
-  &quot;alt&quot;: &quot;Portrait of Lorem Musterfrau smiling, short brown hair&quot;
+  <details class="code-acc" style="--c:var(--c4)">
+  <summary>
+    <span class="acc-lab" lang="en">Copy code here</span>
+    <span class="acc-lang" lang="en">photo · alt</span>
+      <span class="acc-chevs" aria-hidden="true">››</span>
+  </summary>
+  <div class="code-acc-body">
+  <pre class="codeblock" data-lang="JSON" style="--c:var(--c4);min-height:6.5rem"><span class="v">&quot;photo&quot;</span>: {
+  <span class="v">&quot;src&quot;</span>: <span class="st">&quot;/images/me.png&quot;</span>,
+  <span class="v">&quot;alt&quot;</span>: <span class="st">&quot;Portrait of Lorem Musterfrau smiling, short brown hair&quot;</span>
 }</pre>
+  </div>
+</details>
 
   <div class="tip">
     <strong>Tipp:</strong> Bei <span lang="en">JPG</span> müssen Dateiname und <span class="code">photo.src</span> an mehreren Stellen passen.
@@ -756,30 +882,39 @@ const pdfHref = `${import.meta.env.BASE_URL.replace(/\/$/, &#x27;&#x27;)}/${file
   <hr>
   <h2>US 5 · Beispiel A · <span lang="en">Card</span>-Hover</h2>
   <p class="cap"><b>Wo:</b> <span class="code">src/components/shared/Card.astro</span> — im <span class="code">&lt;style&gt;</span>-Block</p>
-  <pre class="codeblock" data-lang="CSS" style="--c:var(--c5);min-height:12rem">/* US 5: soft 3D = bottom edge + shadow; lifts a little on hover. */
-.card {
-	--card-border: var(--purple-text);
-	--card-bg: #ffffff;
-	display: flex;
-	justify-content: center;
-	background: var(--card-bg);
-	border: 2px solid var(--card-border);
-	border-radius: 0.75rem;
-	padding: 0.85rem 1rem;
-	box-shadow:
-		0 2px 0 var(--card-border),
-		0 8px 16px color-mix(in srgb, var(--purple-text) 28%, transparent);
-	transition: transform 0.2s ease, box-shadow 0.2s ease;
+  <details class="code-acc" style="--c:var(--c5)">
+  <summary>
+    <span class="acc-lab" lang="en">Copy code here</span>
+    <span class="acc-lang" lang="en">Card · Hover</span>
+      <span class="acc-chevs" aria-hidden="true">››</span>
+  </summary>
+  <div class="code-acc-body">
+  <pre class="codeblock" data-lang="CSS" style="--c:var(--c5);min-height:12rem"><span class="cm">/* US 5: soft 3D = bottom edge + shadow; lifts a little on hover. */</span>
+<span class="fn">.card</span> {
+	<span class="v">--card-border</span>: var(--purple-text);
+	<span class="v">--card-bg</span>: <span class="nu">#ffffff</span>;
+	<span class="v">display</span>: flex;
+	<span class="v">justify-content</span>: center;
+	<span class="v">background</span>: var(--card-bg);
+	<span class="v">border</span>: <span class="nu">2px</span> solid var(--card-border);
+	<span class="v">border-radius</span>: <span class="nu">0.75rem</span>;
+	<span class="v">padding</span>: <span class="nu">0.85rem</span> <span class="nu">1rem</span>;
+	<span class="v">box-shadow</span>:
+		<span class="nu">0</span> <span class="nu">2px</span> <span class="nu">0</span> var(--card-border),
+		<span class="nu">0</span> <span class="nu">8px</span> <span class="nu">16px</span> color-mix(in srgb, var(--purple-text) <span class="nu">28%</span>, transparent);
+	<span class="v">transition</span>: transform <span class="nu">0.2s</span> ease, box-shadow <span class="nu">0.2s</span> ease;
 }
-.card:hover {
-	transform: translateY(-3px);
-	box-shadow:
-		0 3px 0 var(--card-border),
-		0 14px 24px color-mix(in srgb, var(--purple-text) 36%, transparent);
+<span class="fn">.card</span>:<span class="fn">hover</span> {
+	<span class="v">transform</span>: translateY(-3px);
+	<span class="v">box-shadow</span>:
+		<span class="nu">0</span> <span class="nu">3px</span> <span class="nu">0</span> var(--card-border),
+		<span class="nu">0</span> <span class="nu">14px</span> <span class="nu">24px</span> color-mix(in srgb, var(--purple-text) <span class="nu">36%</span>, transparent);
 }
-.card--full {
-	width: 100%;
+<span class="fn">.card--full</span> {
+	<span class="v">width</span>: <span class="nu">100%</span>;
 }</pre>
+  </div>
+</details>
 
   <div class="pageno">Seite 6 / 7</div>
 </section>
@@ -810,13 +945,22 @@ const pdfHref = `${import.meta.env.BASE_URL.replace(/\/$/, &#x27;&#x27;)}/${file
 
   <h2>US 5 · Beispiel B · <span lang="en">h2</span>-Unterstreichung</h2>
   <p class="cap"><b>Wo:</b> <span class="code">src/styles/cv-global-styles.css</span></p>
-  <pre class="codeblock" data-lang="CSS" style="--c:var(--c5);min-height:6.5rem">/* US 5 — underline h2 with the same violet as the job title */
-h2 {
-	text-decoration: underline;
-	text-decoration-color: var(--purple-text);
-	text-decoration-thickness: 2px;
-	text-underline-offset: 0.2em;
+  <details class="code-acc" style="--c:var(--c5)">
+  <summary>
+    <span class="acc-lab" lang="en">Copy code here</span>
+    <span class="acc-lang" lang="en">Global · h2</span>
+      <span class="acc-chevs" aria-hidden="true">››</span>
+  </summary>
+  <div class="code-acc-body">
+  <pre class="codeblock" data-lang="CSS" style="--c:var(--c5);min-height:6.5rem"><span class="cm">/* US 5 — underline h2 with the same violet as the job title */</span>
+<span class="fn">h2</span> {
+	<span class="v">text-decoration</span>: underline;
+	<span class="v">text-decoration-color</span>: var(--purple-text);
+	<span class="v">text-decoration-thickness</span>: <span class="nu">2px</span>;
+	<span class="v">text-underline-offset</span>: <span class="nu">0.2em</span>;
 }</pre>
+  </div>
+</details>
 
   <div class="tip">
     <strong>Tipp:</strong> Auf dem Branch stehen weitere Beispiele (<span lang="en">Pill</span>-Hover, Foto-Shimmer). Eine sichtbare, responsive Änderung reicht für die <span lang="en">DoD</span>.
@@ -881,6 +1025,20 @@ h2 {
       document.body.removeChild(ta);
     });
   }
+
+  // Print: open all code accordions
+  window.addEventListener("beforeprint", function () {
+    document.querySelectorAll("details.code-acc").forEach(function (d) {
+      d.dataset.wasOpen = d.open ? "1" : "0";
+      d.open = true;
+    });
+  });
+  window.addEventListener("afterprint", function () {
+    document.querySelectorAll("details.code-acc").forEach(function (d) {
+      d.open = d.dataset.wasOpen === "1";
+    });
+  });
+
   document.querySelectorAll("pre.codeblock:not([data-nocopy])").forEach(function (pre) {
     var btn = document.createElement("button");
     btn.type = "button";
