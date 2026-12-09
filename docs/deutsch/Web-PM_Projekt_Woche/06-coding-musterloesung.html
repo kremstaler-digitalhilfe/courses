@@ -1,0 +1,906 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coding · Musterlösung · Web-PM Projektwoche</title>
+<link rel="icon" href="../../favicon.png" type="image/png" sizes="32x32">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Patrick+Hand&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  /* === THEME : seul bloc à modifier === */
+  --paper:#fffdfa; --grid:#ebe6ee; --ink:#2b2b3a; --page:#f3eef2;
+  --accent:#d44d86; --link:#0B3D91; --accent-soft:#fce4ef; --highlight:#ffe566;
+  --c1:#5faf64; --c2:#5a96d4; --c3:#e0923f;
+  --c4:#9b6fd0; --c5:#3aa89e; --c6:#e06f90;
+  --font-title:'Fredoka',sans-serif;
+  --font-body:'Patrick Hand',sans-serif;
+  --font-hand:'Caveat',cursive;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:var(--page);color:var(--ink);
+  font-family:var(--font-body);font-size:18px;line-height:1.4;max-width:100%;overflow-x:clip}
+.sheet{position:relative;width:100%;max-width:min(794px,100%);min-height:1050px;margin:0 auto 24px;padding:32px 28px 52px;border-radius:6px;box-sizing:border-box;
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),
+                   linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;box-shadow:0 6px 24px #0002}
+h1{font-family:var(--font-title);font-size:2.1rem;text-align:center;margin:0 0 6px;padding:0 92px}
+h1::after{content:"";display:block;height:6px;width:60%;margin:8px auto 0;
+  background:var(--accent);border-radius:6px;opacity:.7}
+h2{font-family:var(--font-title);font-size:1.25rem;margin:20px 0 4px}
+h3{font-family:var(--font-title);font-size:1.15rem;margin:18px 0 4px;display:inline-block;
+  background:var(--accent-soft);padding:3px 14px;border-radius:8px}
+.tag{display:inline-block;background:var(--accent-soft);padding:4px 14px;
+  border-radius:8px;font-family:var(--font-title);font-size:.95rem}
+nav.crumb{font-family:var(--font-hand);font-size:1.15rem;margin:10px 0 0;text-align:center}
+nav.crumb a{color:var(--link);text-decoration:underline;text-underline-offset:3px}
+nav.crumb a:hover{text-decoration-thickness:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:14px}
+.grid.one{grid-template-columns:1fr}
+.card{--c:var(--c1);position:relative;border:2px solid var(--c);border-radius:var(--radius);
+  padding:14px 16px;background:color-mix(in srgb,var(--c) 5%,white);overflow-wrap:anywhere;max-width:100%;min-width:0}
+.card::before{content:"";position:absolute;top:-9px;right:18px;width:54px;height:16px;
+  background:color-mix(in srgb,var(--c) 45%,white);opacity:.8;transform:rotate(4deg);border-radius:2px}
+.card h2,.card h3{margin:0 0 4px;font-family:var(--font-title);font-size:1.05rem;background:none;padding:0;display:block}
+.card .sub{font-family:var(--font-hand);font-size:1.15rem;color:color-mix(in srgb,var(--c) 38%,#14141f);margin:0 0 8px;overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}
+.num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;padding:0;border-radius:50%;box-sizing:border-box;font-family:var(--font-title);font-size:.82rem;font-weight:700;line-height:1;letter-spacing:0;text-align:center;background:color-mix(in srgb,var(--c) 18%,white);color:var(--ink);border:2px solid var(--c);margin-right:6px}
+.card ul{list-style:none;padding:0;margin:0}
+.card li{margin:6px 0}
+.card li::before{content:"✓ ";color:color-mix(in srgb,var(--c) 38%,#14141f);font-weight:700}
+.card ol{padding-left:22px;margin:0}
+.card ol li{margin:6px 0}
+.card ol li::before{content:none}
+.card ul.plain{list-style:none;padding:0;margin:0}
+.card ul.plain li::before{content:none}
+.hl{background:linear-gradient(transparent 55%,var(--highlight) 55%)}
+.code{display:inline-block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem;
+  background:#fff;border:1.5px dashed var(--c,var(--accent));border-radius:8px;padding:1px 8px;max-width:100%;overflow-wrap:anywhere}
+pre.codeblock{--c:var(--c2);display:block;width:100%;max-width:100%;box-sizing:border-box;position:relative;
+  margin:36px 0 8px;padding:32px 28px 24px;background:#fff;min-height:6.5rem;
+  border:2px dashed var(--c);border-radius:var(--radius);overflow:visible;
+  font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem;line-height:1.6;
+  white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere}
+pre.codeblock[data-lang]::after{content:attr(data-lang);position:absolute;top:-14px;left:18px;
+  background:color-mix(in srgb,var(--c) 22%,white);color:var(--ink);border:1.5px solid var(--c);
+  font-family:var(--font-title);font-size:.78rem;letter-spacing:.05em;
+  padding:3px 14px;border-radius:6px;line-height:1.2;white-space:nowrap}
+pre.codeblock .copy-btn{position:absolute;top:8px;right:10px;z-index:1;
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:var(--font-title);font-size:.75rem;line-height:1.2;padding:5px 11px;
+  border:2px dashed color-mix(in srgb,var(--highlight) 55%,#14141f);border-radius:6px;cursor:pointer;
+  background:var(--highlight);color:var(--ink);
+  transition:background .2s ease,border-color .2s ease}
+pre.codeblock .copy-btn:hover{background:color-mix(in srgb,var(--highlight) 78%,#fff59a)}
+pre.codeblock .copy-btn:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+pre.codeblock .copy-btn.copied{background:color-mix(in srgb,var(--c1) 42%,white);
+  border:2px dashed color-mix(in srgb,var(--c1) 55%,#14141f);color:var(--ink)}
+pre.codeblock .copy-btn svg{width:14px;height:14px;flex-shrink:0;display:block}
+pre.codeblock .copy-btn svg path,pre.codeblock .copy-btn svg polyline,pre.codeblock .copy-btn svg rect{
+  fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+pre.codeblock .k{color:color-mix(in srgb,var(--c4) 42%,#14141f);font-weight:700}
+pre.codeblock .fn{color:color-mix(in srgb,var(--c2) 38%,#14141f)}
+pre.codeblock .st{color:color-mix(in srgb,var(--c) 42%,#14141f)}
+pre.codeblock .cm{color:var(--ink);font-style:italic}
+pre.codeblock .bad{background:color-mix(in srgb,var(--c6) 38%,white);outline:2.5px solid var(--c6);
+  border-radius:4px;padding:0 3px;font-weight:700}
+.cloud{display:inline-block;padding:8px 16px;border:2px dashed var(--accent);border-radius:40px;
+  background:#fff;font-family:var(--font-hand);font-size:1.15rem;margin:4px 4px 0 0}
+.note{border:2px solid var(--accent);border-radius:var(--radius);background:#fff;padding:12px 16px;margin-top:16px;max-width:100%;box-sizing:border-box}
+.note ul{list-style:none;padding:0;margin:6px 0 0}
+.note li{margin:4px 0}
+.note li::before{content:"♥ ";color:color-mix(in srgb,var(--accent) 45%,#14141f)}
+.tip{--c:var(--c3);border:2px dashed var(--c);border-radius:var(--radius);
+  background:color-mix(in srgb,var(--c) 6%,white);padding:10px 16px;margin-top:14px;max-width:100%;box-sizing:border-box}
+.tip strong{font-family:var(--font-title);color:color-mix(in srgb,var(--c) 38%,#14141f)}
+.rule{--c:var(--c4);border:3px solid var(--c);border-radius:var(--radius);
+  background:color-mix(in srgb,var(--c) 8%,white);padding:12px 16px;margin-top:14px;max-width:100%;box-sizing:border-box}
+.rule strong{font-family:var(--font-title);color:color-mix(in srgb,var(--c) 38%,#14141f)}
+hr{border:0;border-top:2px dashed var(--accent);opacity:.5;margin:18px 0 4px}
+.banner{margin-top:18px;padding:10px;text-align:center;background:var(--accent-soft);
+  border:2px solid var(--accent);font-family:var(--font-title);text-transform:uppercase;letter-spacing:.04em}
+.pageno{position:absolute;bottom:16px;left:0;right:0;text-align:center;
+  font-family:var(--font-hand);font-size:1.1rem;color:color-mix(in srgb,var(--ink) 72%,white)}
+/* ---- Glossar ---- */
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px 18px;margin-top:14px}
+.gloss div{padding:8px 12px;border-left:5px solid var(--c);border-radius:6px;background:color-mix(in srgb,var(--c) 5%,white);font-size:1rem}
+.gloss b{font-family:var(--font-title);font-size:.95rem}
+.lead{margin:14px 0 0}
+.cap{font-family:var(--font-hand);font-size:1.15rem;margin:4px 0 0}
+figure.shot{--c:var(--accent);margin:14px 0 8px;padding:0;max-width:100%;box-sizing:border-box}
+figure.shot img{display:block;width:100%;height:auto;border:2px solid color-mix(in srgb,var(--c) 40%,white);
+  border-radius:var(--radius);background:#fff}
+figure.shot figcaption{font-family:var(--font-hand);font-size:1.1rem;margin-top:6px;text-align:center;
+  color:color-mix(in srgb,var(--ink) 78%,white)}
+.demo{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-top:12px;
+  font-family:var(--font-hand);font-size:1.15rem}
+.arrow{font-size:1.3rem;color:color-mix(in srgb,var(--accent) 45%,#14141f);font-weight:700}
+.flow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin-top:14px}
+.flow .st{padding:5px 14px;border-radius:20px;border:2px solid var(--c);
+  background:color-mix(in srgb,var(--c) 16%,white);font-family:var(--font-title);font-size:.9rem;color:color-mix(in srgb,var(--c) 38%,#14141f)}
+a.link{color:var(--link);font-weight:700;text-decoration:underline wavy var(--link);text-underline-offset:3px;
+  word-break:break-all}
+.check{list-style:none;padding:0;margin:8px 0 0}
+.check li{margin:8px 0;padding-left:34px;position:relative}
+.check li::before{content:"";position:absolute;left:0;top:2px;width:22px;height:22px;
+  border:2.5px solid var(--accent);border-radius:6px;background:#fff}
+.orn{position:absolute;top:16px;display:flex;gap:2px;align-items:flex-start;pointer-events:none}
+.orn.tl{left:18px}.orn.tr{right:18px}
+.orn svg{display:block;overflow:visible}
+.orn .big{width:78px;height:88px}
+.orn .bulb{width:38px;height:46px;margin-top:6px}
+.orn .star{width:26px;height:26px}
+.orn .heart{width:28px;height:28px;margin-top:10px}
+@media (max-width:640px){body{padding:10px}.orn{display:none}.sheet{padding:22px 14px 40px;overflow-x:clip}h1{padding:0}}
+@media print{
+  @page{size:A4;margin:10mm}
+  body{background:#fff;padding:0}
+  .sheet{box-shadow:none;margin:0;min-height:auto;break-after:page;border-radius:0}
+  .sheet:last-of-type{break-after:auto}
+  .card,.note,.tip,.rule,.flow,pre,.gloss div,figure.shot{break-inside:avoid}
+  pre.codeblock .copy-btn{display:none}
+}
+
+/* === a11y === */
+a{color:var(--link)}
+a:hover{color:var(--link);text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+a:focus:not(:focus-visible){outline:none}
+.skip-link{position:absolute;top:0;left:0;transform:translateY(-120%);
+  background:var(--paper);color:var(--link);padding:10px 16px;border:2px solid var(--link);
+  border-radius:8px;font-family:var(--font-title);font-weight:700;text-decoration:underline;z-index:100}
+.skip-link:focus,.skip-link:focus-visible{transform:translateY(0);outline:3px solid var(--link);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Zum Hauptinhalt springen</a>
+
+<!-- ============ SEITE 1 ============ -->
+<main id="main" class="sheet" tabindex="-1">
+  <div class="orn tl" aria-hidden="true"><svg class="big" viewBox="0 0 80 90" aria-hidden="true">
+  <g transform="rotate(-8 40 48)">
+    <rect x="16" y="10" width="52" height="68" rx="7" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.5"/>
+    <rect x="28" y="24" width="30" height="16" rx="3" style="fill:#fff;stroke:var(--ink);stroke-width:2"/>
+    <path d="M43 36c-4-3-6-5-6-7a3 3 0 0 1 6-.8 3 3 0 0 1 6 .8c0 2-2 4-6 7z" style="fill:var(--accent)"/>
+    <g style="fill:#fff;stroke:var(--ink);stroke-width:2.2">
+      <circle cx="16" cy="22" r="3.6"/><circle cx="16" cy="34" r="3.6"/><circle cx="16" cy="46" r="3.6"/>
+      <circle cx="16" cy="58" r="3.6"/><circle cx="16" cy="70" r="3.6"/>
+    </g>
+  </g>
+  <path d="M70 4l2.2 4.8 5.2.6-3.9 3.5 1.1 5.1L70 15.4l-4.6 2.6 1.1-5.1-3.9-3.5 5.2-.6z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round"/>
+</svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="big" viewBox="0 0 80 90" aria-hidden="true">
+  <g style="stroke:var(--ink);stroke-width:2;stroke-linejoin:round">
+    <g transform="rotate(-16 28 52)"><rect x="23" y="8" width="9" height="44" style="fill:var(--c3)"/><path d="M23 8L27.5-2 32 8z" style="fill:#f6dcc0"/></g>
+    <g transform="rotate(4 42 52)"><rect x="38" y="4" width="9" height="48" style="fill:var(--accent)"/><path d="M38 4L42.5-6 47 4z" style="fill:#f6dcc0"/></g>
+    <g transform="rotate(20 54 52)"><rect x="50" y="10" width="9" height="42" style="fill:var(--c4)"/><path d="M50 10L54.5 0 59 10z" style="fill:#f6dcc0"/></g>
+    <path d="M14 46h52l-5 36a5 5 0 0 1-5 4H24a5 5 0 0 1-5-4z" style="fill:var(--c5)"/>
+  </g>
+  <path d="M40 70c-3-2.4-4.6-4-4.6-5.6a2.3 2.3 0 0 1 4.6-.6 2.3 2.3 0 0 1 4.6.6c0 1.6-1.6 3.2-4.6 5.6z" style="fill:#fff"/>
+</svg></div>
+
+  <h1>Coding · Musterlösung</h1>
+  <p style="text-align:center"><span class="tag">Web-PM · Lehrer:in · Branch <span lang="en">loesungsvorschlag</span></span></p>
+  <nav class="crumb" aria-label="Brotkrumen">
+    <a href="../../">Home</a> <span aria-hidden="true">›</span>
+    <a href="../">Deutsch</a> <span aria-hidden="true">›</span>
+    <a href="index.html">Web-PM Projekt-Woche</a> <span aria-hidden="true">›</span>
+    <span aria-current="page">Coding · Musterlösung</span>
+  </nav>
+
+  <h2>US 1 · Personalisierter Inhalt</h2>
+  <p style="text-align:center"><span class="tag"><span lang="en">JSON</span> · Daten füllen</span></p>
+  <p class="cap"><b>Wo:</b> <span class="code">src/data/cv-raw-data.json</span></p>
+
+  <section class="grid one">
+    <article class="card" style="--c:var(--c1)">
+      <h2>Was ändern?</h2>
+      <ul>
+        <li><span class="hl">person</span> — Name, Job, Quote, Kontakt</li>
+        <li><span class="hl">experience</span> / <span class="hl">education</span> / Skills</li>
+        <li><span class="hl">meta.pageTitle</span> — Browser-Titel</li>
+      </ul>
+      <p class="sub">Foto-Datei kommt in US&nbsp;4. Der <span class="code">alt</span>-Text gehört trotzdem schon in die JSON.</p>
+    </article>
+  </section>
+
+  <h2><span lang="en">JSON</span>-Kommas · Do’s &amp; Don’ts</h2>
+  <section class="grid">
+    <article class="card" style="--c:var(--c1)">
+      <h2>✓ Do</h2>
+      <ul>
+        <li>Komma <span class="hl">zwischen</span> zwei Einträgen</li>
+        <li>Nach jedem Paar außer dem letzten</li>
+        <li>Im Array: Objekt, Objekt, …</li>
+      </ul>
+      <pre class="codeblock" data-lang="OK" data-nocopy style="--c:var(--c1);min-height:6.5rem;margin-top:28px">{
+  &quot;firstName&quot;: &quot;Lorem&quot;,
+  &quot;lastName&quot;: &quot;Musterfrau&quot;
+}</pre>
+    </article>
+    <article class="card" style="--c:var(--c6)">
+      <h2>✗ Don’t</h2>
+      <ul class="plain">
+        <li>✗ Komma nach dem <span class="hl">letzten</span> Eintrag</li>
+        <li>✗ Komma vor <span class="code">}</span> oder <span class="code">]</span></li>
+        <li>✗ Kein Komma zwischen zwei Einträgen</li>
+      </ul>
+      <pre class="codeblock" data-lang="Fehler" data-nocopy style="--c:var(--c6);min-height:6.5rem;margin-top:28px">{
+  &quot;firstName&quot;: &quot;Lorem&quot;,
+  &quot;lastName&quot;: &quot;Musterfrau&quot;<span class="bad">,</span>
+}</pre>
+    </article>
+  </section>
+
+  <div class="rule">
+    <strong>Goldene Regel:</strong> Noch etwas kommt danach → Komma. Letztes Element vor <span class="code">}</span> / <span class="code">]</span> → kein Komma.
+  </div>
+
+  <p class="cap">Beispiel-Block <span class="code">person</span> (Platzhalter ersetzen):</p>
+  <pre class="codeblock" data-lang="JSON" style="--c:var(--c1);min-height:8rem">&quot;person&quot;: {
+  &quot;firstName&quot;: &quot;Lorem&quot;,
+  &quot;lastName&quot;: &quot;Musterfrau&quot;,
+  &quot;jobTitle&quot;: &quot;Junior Web Developer&quot;,
+  &quot;quote&quot;: &quot;Lorem ipsum dolor sit amet — I build simple, clear websites.&quot;,
+  &quot;email&quot;: &quot;lorem.musterfrau@email.com&quot;,
+  &quot;phone&quot;: &quot;+43 664 1234567&quot;,
+  &quot;address&quot;: &quot;Lorem ipsum 12, 8010 Graz&quot;
+}</pre>
+
+  <div class="tip">
+    <strong>Tipp:</strong> Nach dem Speichern die Seite neu laden. Die Texte kommen nur aus der JSON — kein HTML-Edit nötig.
+  </div>
+  <div class="pageno">Seite 1 / 7</div>
+</main>
+
+<!-- ============ SEITE 2 ============ -->
+<section class="sheet" aria-label="Seite 2">
+  <div class="orn tl" aria-hidden="true"><svg class="big" viewBox="0 0 80 90" aria-hidden="true">
+  <g transform="rotate(-8 40 48)">
+    <rect x="16" y="10" width="52" height="68" rx="7" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.5"/>
+    <rect x="28" y="24" width="30" height="16" rx="3" style="fill:#fff;stroke:var(--ink);stroke-width:2"/>
+    <path d="M43 36c-4-3-6-5-6-7a3 3 0 0 1 6-.8 3 3 0 0 1 6 .8c0 2-2 4-6 7z" style="fill:var(--accent)"/>
+    <g style="fill:#fff;stroke:var(--ink);stroke-width:2.2">
+      <circle cx="16" cy="22" r="3.6"/><circle cx="16" cy="34" r="3.6"/><circle cx="16" cy="46" r="3.6"/>
+      <circle cx="16" cy="58" r="3.6"/><circle cx="16" cy="70" r="3.6"/>
+    </g>
+  </g>
+  <path d="M70 4l2.2 4.8 5.2.6-3.9 3.5 1.1 5.1L70 15.4l-4.6 2.6 1.1-5.1-3.9-3.5 5.2-.6z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round"/>
+</svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="big" viewBox="0 0 80 90" aria-hidden="true">
+  <g style="stroke:var(--ink);stroke-width:2;stroke-linejoin:round">
+    <g transform="rotate(-16 28 52)"><rect x="23" y="8" width="9" height="44" style="fill:var(--c3)"/><path d="M23 8L27.5-2 32 8z" style="fill:#f6dcc0"/></g>
+    <g transform="rotate(4 42 52)"><rect x="38" y="4" width="9" height="48" style="fill:var(--accent)"/><path d="M38 4L42.5-6 47 4z" style="fill:#f6dcc0"/></g>
+    <g transform="rotate(20 54 52)"><rect x="50" y="10" width="9" height="42" style="fill:var(--c4)"/><path d="M50 10L54.5 0 59 10z" style="fill:#f6dcc0"/></g>
+    <path d="M14 46h52l-5 36a5 5 0 0 1-5 4H24a5 5 0 0 1-5-4z" style="fill:var(--c5)"/>
+  </g>
+  <path d="M40 70c-3-2.4-4.6-4-4.6-5.6a2.3 2.3 0 0 1 4.6-.6 2.3 2.3 0 0 1 4.6.6c0 1.6-1.6 3.2-4.6 5.6z" style="fill:#fff"/>
+</svg></div>
+
+  <h2>US 2 · Navigation Download</h2>
+  <p style="text-align:center"><span class="tag">Nav-<span lang="en">Pill</span> zur Download-Sektion</span></p>
+  <p class="cap"><b>Wo:</b> <span class="code">src/data/cv-raw-data.json</span> → Array <span class="code">navigationElement</span></p>
+
+  <section class="grid one">
+    <article class="card" style="--c:var(--c2)">
+      <h2>Neuen Eintrag anhängen</h2>
+      <ul>
+        <li>In <span class="code">navigationElement</span> ein Objekt hinzufügen</li>
+        <li><span class="code">href</span> muss <span class="hl">#cv-download</span> sein (Sektions-<span class="code">id</span>)</li>
+        <li>Label ist frei (z.&nbsp;B. <span lang="en">CV Download</span>)</li>
+        <li><span class="code">confetti</span> ist optional (Bonus)</li>
+      </ul>
+    </article>
+  </section>
+
+  <div class="tip">
+    <strong>Tipp:</strong> Vor dem neuen Objekt braucht das <span class="hl">vorherige</span> Array-Element ein Komma. Das neue (letzte) Objekt endet <span class="hl">ohne</span> Komma vor <span class="code">]</span>.
+  </div>
+  <p class="cap">Kopieren und in das Array einfügen:</p>
+  <pre class="codeblock" data-lang="JSON" style="--c:var(--c2);min-height:7rem">{
+  &quot;label&quot;: &quot;CV Download&quot;,
+  &quot;href&quot;: &quot;#cv-download&quot;,
+  &quot;confetti&quot;: { &quot;emojis&quot;: [&quot;📄&quot;, &quot;✨&quot;], &quot;emojiSize&quot;: 55, &quot;confettiNumber&quot;: 50 }
+}</pre>
+
+  <div class="rule">
+    <strong>Goldene Regel:</strong> Ohne <span class="code">confetti</span> → keine Konfetti. Mit Objekt → Konfetti beim Klick.
+  </div>
+  <div class="pageno">Seite 2 / 7</div>
+</section>
+
+<!-- ============ SEITE 3 ============ -->
+<section class="sheet" aria-label="Seite 3">
+  <div class="orn tl" aria-hidden="true"><svg class="big" viewBox="0 0 80 90" aria-hidden="true">
+  <g transform="rotate(-8 40 48)">
+    <rect x="16" y="10" width="52" height="68" rx="7" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.5"/>
+    <rect x="28" y="24" width="30" height="16" rx="3" style="fill:#fff;stroke:var(--ink);stroke-width:2"/>
+    <path d="M43 36c-4-3-6-5-6-7a3 3 0 0 1 6-.8 3 3 0 0 1 6 .8c0 2-2 4-6 7z" style="fill:var(--accent)"/>
+    <g style="fill:#fff;stroke:var(--ink);stroke-width:2.2">
+      <circle cx="16" cy="22" r="3.6"/><circle cx="16" cy="34" r="3.6"/><circle cx="16" cy="46" r="3.6"/>
+      <circle cx="16" cy="58" r="3.6"/><circle cx="16" cy="70" r="3.6"/>
+    </g>
+  </g>
+  <path d="M70 4l2.2 4.8 5.2.6-3.9 3.5 1.1 5.1L70 15.4l-4.6 2.6 1.1-5.1-3.9-3.5 5.2-.6z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round"/>
+</svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="big" viewBox="0 0 80 90" aria-hidden="true">
+  <g style="stroke:var(--ink);stroke-width:2;stroke-linejoin:round">
+    <g transform="rotate(-16 28 52)"><rect x="23" y="8" width="9" height="44" style="fill:var(--c3)"/><path d="M23 8L27.5-2 32 8z" style="fill:#f6dcc0"/></g>
+    <g transform="rotate(4 42 52)"><rect x="38" y="4" width="9" height="48" style="fill:var(--accent)"/><path d="M38 4L42.5-6 47 4z" style="fill:#f6dcc0"/></g>
+    <g transform="rotate(20 54 52)"><rect x="50" y="10" width="9" height="42" style="fill:var(--c4)"/><path d="M50 10L54.5 0 59 10z" style="fill:#f6dcc0"/></g>
+    <path d="M14 46h52l-5 36a5 5 0 0 1-5 4H24a5 5 0 0 1-5-4z" style="fill:var(--c5)"/>
+  </g>
+  <path d="M40 70c-3-2.4-4.6-4-4.6-5.6a2.3 2.3 0 0 1 4.6-.6 2.3 2.3 0 0 1 4.6.6c0 1.6-1.6 3.2-4.6 5.6z" style="fill:#fff"/>
+</svg></div>
+
+  <h2>US 3 · <span lang="en">PDF</span>-Download</h2>
+  <p style="text-align:center"><span class="tag">Ganze Komponente · zum Kopieren</span></p>
+  <p class="cap"><b>Wo:</b> <span class="code">src/components/shared/DownloadButton.astro</span></p>
+  <p class="cap">PDF-Datei: <span class="code">public/cv-pdf/cv.pdf</span></p>
+
+  <section class="grid one">
+    <article class="card" style="--c:var(--c3)">
+      <h2>DoD-Check</h2>
+      <ul>
+        <li>Datei unter <span class="code">public/cv-pdf/cv.pdf</span></li>
+        <li>Sieht aus wie ein Button, ist ein <span class="code">&lt;a&gt;</span></li>
+        <li><span class="code">target="_blank"</span> + <span class="code">rel="noopener noreferrer"</span></li>
+        <li><span class="code">id="download-button"</span></li>
+      </ul>
+    </article>
+  </section>
+
+  <p class="cap">Komplette Datei (alles ersetzen):</p>
+  <pre class="codeblock" data-lang="Astro" style="--c:var(--c3);min-height:16rem">---
+/**
+ * Download button (US 3)
+ *
+ * Looks like a button, but is an &lt;a&gt; — it opens a file (the PDF).
+ * &lt;button&gt; = action on this page only. &lt;a&gt; = go somewhere.
+ *
+ * Props: cv-raw-data.json → cvDownload (buttonLabel + file).
+ * PDF: public/cv-pdf/cv.pdf
+ * Icon &quot;download&quot; must be listed in astro.config.mjs or it will be missing.
+ */
+import { Icon } from &#x27;astro-icon/components&#x27;;
+import type { DownloadButtonProps as Props } from &#x27;../../types/cv&#x27;;
+
+/* Text and PDF path from the parent (from JSON). */
+const { buttonLabel, file } = Astro.props;
+
+/* Add the site base (/astro-beginner-cv) in front, or the PDF 404s. */
+const pdfHref = `${import.meta.env.BASE_URL.replace(/\/$/, &#x27;&#x27;)}/${file.replace(/^\//, &#x27;&#x27;)}`;
+---
+
+&lt;!--
+	id = unique name (CSS / JS / tests)
+	class = styles in &lt;style&gt; below
+	href = PDF URL
+	target=&quot;_blank&quot; = new tab
+	rel=&quot;noopener noreferrer&quot; (always with target=&quot;_blank&quot;):
+	  noopener = new tab cannot control this page (security)
+	  noreferrer = do not send our URL as Referer (privacy)
+--&gt;
+&lt;a
+	id=&quot;download-button&quot;
+	class=&quot;download-button&quot;
+	href={pdfHref}
+	target=&quot;_blank&quot;
+	rel=&quot;noopener noreferrer&quot;
+&gt;
+	&lt;!-- Lucide icon. aria-hidden = screen readers skip it (text is enough). --&gt;
+	&lt;Icon name=&quot;lucide:download&quot; size={18} aria-hidden=&quot;true&quot; /&gt;
+	&lt;!-- Label from JSON, e.g. &quot;Open PDF&quot;. --&gt;
+	{buttonLabel}
+&lt;/a&gt;
+
+&lt;style&gt;
+	.download-button {
+		/* Put icon + text on one row, centered. */
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		/* Space between icon and text. */
+		gap: 0.5rem;
+		/* Padding counts inside the width. */
+		box-sizing: border-box;
+		/* Same title font as the rest of the CV. */
+		font-family: var(--font-title);
+		/* Bold text. */
+		font-weight: 600;
+		/* Text size. */
+		font-size: 1rem;
+		/* No extra line height. */
+		line-height: 1;
+		/* No underline — looks like a button, stays a link. */
+		text-decoration: none;
+		/* ALL CAPS label. */
+		text-transform: uppercase;
+		/*
+			White text on a dark purple gradient → WCAG AA (≥ 4.5:1).
+			Lightest stop stays at #7a5aa0 (~5.5:1 with white).
+			Do not use --purple / --purple-soft here — too light for white text.
+		*/
+		color: #ffffff;
+		/* Soft dark edge so letters stay clear on the shine. */
+		text-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
+		/* Purple metallic shine (dark only — AA-safe with white text). */
+		background-image: linear-gradient(
+			160deg,
+			#3d2b54,
+			#5a4079,
+			#7a5aa0,
+			#5a4079,
+			#3d2b54
+		);
+		/* Gradient fills the button. */
+		background-size: 100% 100%;
+		background-position: center;
+		/* Thin dark purple border. */
+		border: 1px solid var(--purple-focus);
+		/* Slightly rounded corners. */
+		border-radius: 0.4rem;
+		/* Space inside the button. */
+		padding: 0.8rem 1.5rem;
+		/* Outer shadow + inner shine (metallic look). */
+		box-shadow:
+			0 3px 6px rgba(0, 0, 0, 0.12),
+			inset 0 -2px 4px rgba(61, 43, 84, 0.45),
+			inset 0 1px 1px rgba(255, 255, 255, 0.35);
+		/* Hand cursor on hover. */
+		cursor: pointer;
+		/* Smooth change on hover. */
+		transition: all 0.2s ease-in-out;
+		/* No text selection when clicking. */
+		user-select: none;
+	}
+
+	/* Mouse hover or keyboard focus — invert: light purple + black text (AA). */
+	.download-button:hover,
+	.download-button:focus-visible {
+		color: #000000;
+		text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+		background-image: linear-gradient(
+			160deg,
+			#c4a8de,
+			#efe6f7,
+			#ffffff,
+			#efe6f7,
+			#c4a8de
+		);
+		background-size: 140% 140%;
+		border-color: var(--purple-text);
+		box-shadow:
+			0 8px 16px rgba(0, 0, 0, 0.16),
+			inset 0 -2px 4px rgba(90, 64, 121, 0.2),
+			inset 0 1px 1px rgba(255, 255, 255, 0.8);
+	}
+
+	/* Keyboard Tab only — ring around the button. */
+	.download-button:focus-visible {
+		outline: 2px solid var(--purple-focus);
+		outline-offset: 3px;
+	}
+&lt;/style&gt;</pre>
+
+  <div class="pageno">Seite 3 / 7</div>
+</section>
+
+<!-- ============ SEITE 4 ============ -->
+<section class="sheet" aria-label="Seite 4">
+  <div class="orn tl" aria-hidden="true"><svg class="big" viewBox="0 0 80 90" aria-hidden="true">
+  <g transform="rotate(-8 40 48)">
+    <rect x="16" y="10" width="52" height="68" rx="7" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.5"/>
+    <rect x="28" y="24" width="30" height="16" rx="3" style="fill:#fff;stroke:var(--ink);stroke-width:2"/>
+    <path d="M43 36c-4-3-6-5-6-7a3 3 0 0 1 6-.8 3 3 0 0 1 6 .8c0 2-2 4-6 7z" style="fill:var(--accent)"/>
+    <g style="fill:#fff;stroke:var(--ink);stroke-width:2.2">
+      <circle cx="16" cy="22" r="3.6"/><circle cx="16" cy="34" r="3.6"/><circle cx="16" cy="46" r="3.6"/>
+      <circle cx="16" cy="58" r="3.6"/><circle cx="16" cy="70" r="3.6"/>
+    </g>
+  </g>
+  <path d="M70 4l2.2 4.8 5.2.6-3.9 3.5 1.1 5.1L70 15.4l-4.6 2.6 1.1-5.1-3.9-3.5 5.2-.6z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round"/>
+</svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="big" viewBox="0 0 80 90" aria-hidden="true">
+  <g style="stroke:var(--ink);stroke-width:2;stroke-linejoin:round">
+    <g transform="rotate(-16 28 52)"><rect x="23" y="8" width="9" height="44" style="fill:var(--c3)"/><path d="M23 8L27.5-2 32 8z" style="fill:#f6dcc0"/></g>
+    <g transform="rotate(4 42 52)"><rect x="38" y="4" width="9" height="48" style="fill:var(--accent)"/><path d="M38 4L42.5-6 47 4z" style="fill:#f6dcc0"/></g>
+    <g transform="rotate(20 54 52)"><rect x="50" y="10" width="9" height="42" style="fill:var(--c4)"/><path d="M50 10L54.5 0 59 10z" style="fill:#f6dcc0"/></g>
+    <path d="M14 46h52l-5 36a5 5 0 0 1-5 4H24a5 5 0 0 1-5-4z" style="fill:var(--c5)"/>
+  </g>
+  <path d="M40 70c-3-2.4-4.6-4-4.6-5.6a2.3 2.3 0 0 1 4.6-.6 2.3 2.3 0 0 1 4.6.6c0 1.6-1.6 3.2-4.6 5.6z" style="fill:#fff"/>
+</svg></div>
+
+  <h2>US 3 · Nochmals · Block für Block</h2>
+  <p style="text-align:center"><span class="tag">1 · Script · 2 · Markup</span></p>
+  <p class="cap"><b>Wo:</b> <span class="code">src/components/shared/DownloadButton.astro</span></p>
+
+  <h3>Block 1 · Script (oben, zwischen <span class="code">---</span>)</h3>
+  <p class="cap">Imports, Props, <span class="code">pdfHref</span> mit <span lang="en">BASE_URL</span></p>
+  <pre class="codeblock" data-lang="Astro" style="--c:var(--c3);min-height:9rem">---
+/**
+ * Download button (US 3)
+ *
+ * Looks like a button, but is an &lt;a&gt; — it opens a file (the PDF).
+ * &lt;button&gt; = action on this page only. &lt;a&gt; = go somewhere.
+ *
+ * Props: cv-raw-data.json → cvDownload (buttonLabel + file).
+ * PDF: public/cv-pdf/cv.pdf
+ * Icon &quot;download&quot; must be listed in astro.config.mjs or it will be missing.
+ */
+import { Icon } from &#x27;astro-icon/components&#x27;;
+import type { DownloadButtonProps as Props } from &#x27;../../types/cv&#x27;;
+
+/* Text and PDF path from the parent (from JSON). */
+const { buttonLabel, file } = Astro.props;
+
+/* Add the site base (/astro-beginner-cv) in front, or the PDF 404s. */
+const pdfHref = `${import.meta.env.BASE_URL.replace(/\/$/, &#x27;&#x27;)}/${file.replace(/^\//, &#x27;&#x27;)}`;
+---</pre>
+
+  <div class="tip">
+    <strong>Tipp:</strong> <span class="code">BASE_URL</span> voranstellen — sonst 404 auf <span lang="en">GitHub Pages</span>.
+  </div>
+
+  <h3>Block 2 · Markup (<span class="code">&lt;a&gt;</span>, kein <span class="code">&lt;button&gt;</span>)</h3>
+  <pre class="codeblock" data-lang="HTML" style="--c:var(--c2);min-height:10rem">&lt;!--
+	id = unique name (CSS / JS / tests)
+	class = styles in &lt;style&gt; below
+	href = PDF URL
+	target=&quot;_blank&quot; = new tab
+	rel=&quot;noopener noreferrer&quot; (always with target=&quot;_blank&quot;):
+	  noopener = new tab cannot control this page (security)
+	  noreferrer = do not send our URL as Referer (privacy)
+--&gt;
+&lt;a
+	id=&quot;download-button&quot;
+	class=&quot;download-button&quot;
+	href={pdfHref}
+	target=&quot;_blank&quot;
+	rel=&quot;noopener noreferrer&quot;
+&gt;
+	&lt;!-- Lucide icon. aria-hidden = screen readers skip it (text is enough). --&gt;
+	&lt;Icon name=&quot;lucide:download&quot; size={18} aria-hidden=&quot;true&quot; /&gt;
+	&lt;!-- Label from JSON, e.g. &quot;Open PDF&quot;. --&gt;
+	{buttonLabel}
+&lt;/a&gt;</pre>
+
+  <div class="rule">
+    <strong>Goldene Regel:</strong> Es führt irgendwohin (PDF) → <span class="code">&lt;a&gt;</span>. Nur Aktion auf der Seite → <span class="code">&lt;button&gt;</span>.
+  </div>
+
+  <div class="pageno">Seite 4 / 7</div>
+</section>
+
+<!-- ============ SEITE 7 ============ -->
+<section class="sheet" aria-label="Seite 7">
+  <div class="orn tl" aria-hidden="true"><svg class="big" viewBox="0 0 80 90" aria-hidden="true">
+  <g transform="rotate(-8 40 48)">
+    <rect x="16" y="10" width="52" height="68" rx="7" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.5"/>
+    <rect x="28" y="24" width="30" height="16" rx="3" style="fill:#fff;stroke:var(--ink);stroke-width:2"/>
+    <path d="M43 36c-4-3-6-5-6-7a3 3 0 0 1 6-.8 3 3 0 0 1 6 .8c0 2-2 4-6 7z" style="fill:var(--accent)"/>
+    <g style="fill:#fff;stroke:var(--ink);stroke-width:2.2">
+      <circle cx="16" cy="22" r="3.6"/><circle cx="16" cy="34" r="3.6"/><circle cx="16" cy="46" r="3.6"/>
+      <circle cx="16" cy="58" r="3.6"/><circle cx="16" cy="70" r="3.6"/>
+    </g>
+  </g>
+  <path d="M70 4l2.2 4.8 5.2.6-3.9 3.5 1.1 5.1L70 15.4l-4.6 2.6 1.1-5.1-3.9-3.5 5.2-.6z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round"/>
+</svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="big" viewBox="0 0 80 90" aria-hidden="true">
+  <g style="stroke:var(--ink);stroke-width:2;stroke-linejoin:round">
+    <g transform="rotate(-16 28 52)"><rect x="23" y="8" width="9" height="44" style="fill:var(--c3)"/><path d="M23 8L27.5-2 32 8z" style="fill:#f6dcc0"/></g>
+    <g transform="rotate(4 42 52)"><rect x="38" y="4" width="9" height="48" style="fill:var(--accent)"/><path d="M38 4L42.5-6 47 4z" style="fill:#f6dcc0"/></g>
+    <g transform="rotate(20 54 52)"><rect x="50" y="10" width="9" height="42" style="fill:var(--c4)"/><path d="M50 10L54.5 0 59 10z" style="fill:#f6dcc0"/></g>
+    <path d="M14 46h52l-5 36a5 5 0 0 1-5 4H24a5 5 0 0 1-5-4z" style="fill:var(--c5)"/>
+  </g>
+  <path d="M40 70c-3-2.4-4.6-4-4.6-5.6a2.3 2.3 0 0 1 4.6-.6 2.3 2.3 0 0 1 4.6.6c0 1.6-1.6 3.2-4.6 5.6z" style="fill:#fff"/>
+</svg></div>
+
+  <h2>US 3 · Block 3 · <span lang="en">CSS</span></h2>
+  <p style="text-align:center"><span class="tag">Muster-Look · frei anpassbar</span></p>
+  <p class="cap"><b>Wo:</b> dieselbe Datei · unter dem Markup</p>
+
+  <pre class="codeblock" data-lang="CSS" style="--c:var(--c3);min-height:16rem">&lt;style&gt;
+	.download-button {
+		/* Put icon + text on one row, centered. */
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		/* Space between icon and text. */
+		gap: 0.5rem;
+		/* Padding counts inside the width. */
+		box-sizing: border-box;
+		/* Same title font as the rest of the CV. */
+		font-family: var(--font-title);
+		/* Bold text. */
+		font-weight: 600;
+		/* Text size. */
+		font-size: 1rem;
+		/* No extra line height. */
+		line-height: 1;
+		/* No underline — looks like a button, stays a link. */
+		text-decoration: none;
+		/* ALL CAPS label. */
+		text-transform: uppercase;
+		/*
+			White text on a dark purple gradient → WCAG AA (≥ 4.5:1).
+			Lightest stop stays at #7a5aa0 (~5.5:1 with white).
+			Do not use --purple / --purple-soft here — too light for white text.
+		*/
+		color: #ffffff;
+		/* Soft dark edge so letters stay clear on the shine. */
+		text-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
+		/* Purple metallic shine (dark only — AA-safe with white text). */
+		background-image: linear-gradient(
+			160deg,
+			#3d2b54,
+			#5a4079,
+			#7a5aa0,
+			#5a4079,
+			#3d2b54
+		);
+		/* Gradient fills the button. */
+		background-size: 100% 100%;
+		background-position: center;
+		/* Thin dark purple border. */
+		border: 1px solid var(--purple-focus);
+		/* Slightly rounded corners. */
+		border-radius: 0.4rem;
+		/* Space inside the button. */
+		padding: 0.8rem 1.5rem;
+		/* Outer shadow + inner shine (metallic look). */
+		box-shadow:
+			0 3px 6px rgba(0, 0, 0, 0.12),
+			inset 0 -2px 4px rgba(61, 43, 84, 0.45),
+			inset 0 1px 1px rgba(255, 255, 255, 0.35);
+		/* Hand cursor on hover. */
+		cursor: pointer;
+		/* Smooth change on hover. */
+		transition: all 0.2s ease-in-out;
+		/* No text selection when clicking. */
+		user-select: none;
+	}
+
+	/* Mouse hover or keyboard focus — invert: light purple + black text (AA). */
+	.download-button:hover,
+	.download-button:focus-visible {
+		color: #000000;
+		text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+		background-image: linear-gradient(
+			160deg,
+			#c4a8de,
+			#efe6f7,
+			#ffffff,
+			#efe6f7,
+			#c4a8de
+		);
+		background-size: 140% 140%;
+		border-color: var(--purple-text);
+		box-shadow:
+			0 8px 16px rgba(0, 0, 0, 0.16),
+			inset 0 -2px 4px rgba(90, 64, 121, 0.2),
+			inset 0 1px 1px rgba(255, 255, 255, 0.8);
+	}
+
+	/* Keyboard Tab only — ring around the button. */
+	.download-button:focus-visible {
+		outline: 2px solid var(--purple-focus);
+		outline-offset: 3px;
+	}
+&lt;/style&gt;</pre>
+
+  <div class="note">
+    <strong>Merke dir</strong>
+    <ul>
+      <li>Weiß auf dunklem Violett → Kontrast AA.</li>
+      <li>Hover: helles Violett + schwarzer Text.</li>
+    </ul>
+  </div>
+
+  <div class="pageno">Seite 5 / 7</div>
+</section>
+
+<!-- ============ SEITE 5 ============ -->
+<section class="sheet" aria-label="Seite 5">
+  <div class="orn tl" aria-hidden="true"><svg class="big" viewBox="0 0 80 90" aria-hidden="true">
+  <g transform="rotate(-8 40 48)">
+    <rect x="16" y="10" width="52" height="68" rx="7" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.5"/>
+    <rect x="28" y="24" width="30" height="16" rx="3" style="fill:#fff;stroke:var(--ink);stroke-width:2"/>
+    <path d="M43 36c-4-3-6-5-6-7a3 3 0 0 1 6-.8 3 3 0 0 1 6 .8c0 2-2 4-6 7z" style="fill:var(--accent)"/>
+    <g style="fill:#fff;stroke:var(--ink);stroke-width:2.2">
+      <circle cx="16" cy="22" r="3.6"/><circle cx="16" cy="34" r="3.6"/><circle cx="16" cy="46" r="3.6"/>
+      <circle cx="16" cy="58" r="3.6"/><circle cx="16" cy="70" r="3.6"/>
+    </g>
+  </g>
+  <path d="M70 4l2.2 4.8 5.2.6-3.9 3.5 1.1 5.1L70 15.4l-4.6 2.6 1.1-5.1-3.9-3.5 5.2-.6z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round"/>
+</svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="big" viewBox="0 0 80 90" aria-hidden="true">
+  <g style="stroke:var(--ink);stroke-width:2;stroke-linejoin:round">
+    <g transform="rotate(-16 28 52)"><rect x="23" y="8" width="9" height="44" style="fill:var(--c3)"/><path d="M23 8L27.5-2 32 8z" style="fill:#f6dcc0"/></g>
+    <g transform="rotate(4 42 52)"><rect x="38" y="4" width="9" height="48" style="fill:var(--accent)"/><path d="M38 4L42.5-6 47 4z" style="fill:#f6dcc0"/></g>
+    <g transform="rotate(20 54 52)"><rect x="50" y="10" width="9" height="42" style="fill:var(--c4)"/><path d="M50 10L54.5 0 59 10z" style="fill:#f6dcc0"/></g>
+    <path d="M14 46h52l-5 36a5 5 0 0 1-5 4H24a5 5 0 0 1-5-4z" style="fill:var(--c5)"/>
+  </g>
+  <path d="M40 70c-3-2.4-4.6-4-4.6-5.6a2.3 2.3 0 0 1 4.6-.6 2.3 2.3 0 0 1 4.6.6c0 1.6-1.6 3.2-4.6 5.6z" style="fill:#fff"/>
+</svg></div>
+
+  <h2>US 4 · Profilfoto</h2>
+  <p style="text-align:center"><span class="tag">Bild + Alternativtext</span></p>
+  <p class="cap"><b>Wo:</b> Bild: <span class="code">public/images/me.png</span>
+    · Text: <span class="code">src/data/cv-raw-data.json</span> → <span class="code">photo</span></p>
+
+  <section class="grid one">
+    <article class="card" style="--c:var(--c4)">
+      <h2>Schritte</h2>
+      <ol>
+        <li>Foto komprimieren (<span lang="en">TinyPNG</span>, &lt;&nbsp;150&nbsp;KB).</li>
+        <li>Als <span class="hl">public/images/me.png</span> speichern (Name fest).</li>
+        <li>Passendes <span class="code">alt</span> in der JSON setzen.</li>
+      </ol>
+    </article>
+  </section>
+
+  <pre class="codeblock" data-lang="JSON" style="--c:var(--c4);min-height:6.5rem">&quot;photo&quot;: {
+  &quot;src&quot;: &quot;/images/me.png&quot;,
+  &quot;alt&quot;: &quot;Portrait of Lorem Musterfrau smiling, short brown hair&quot;
+}</pre>
+
+  <div class="tip">
+    <strong>Tipp:</strong> Bei <span lang="en">JPG</span> müssen Dateiname und <span class="code">photo.src</span> an mehreren Stellen passen.
+  </div>
+
+  <hr>
+  <h2>US 5 · Beispiel A · <span lang="en">Card</span>-Hover</h2>
+  <p class="cap"><b>Wo:</b> <span class="code">src/components/shared/Card.astro</span> — im <span class="code">&lt;style&gt;</span>-Block</p>
+  <pre class="codeblock" data-lang="CSS" style="--c:var(--c5);min-height:12rem">/* US 5: soft 3D = bottom edge + shadow; lifts a little on hover. */
+.card {
+	--card-border: var(--purple-text);
+	--card-bg: #ffffff;
+	display: flex;
+	justify-content: center;
+	background: var(--card-bg);
+	border: 2px solid var(--card-border);
+	border-radius: 0.75rem;
+	padding: 0.85rem 1rem;
+	box-shadow:
+		0 2px 0 var(--card-border),
+		0 8px 16px color-mix(in srgb, var(--purple-text) 28%, transparent);
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card:hover {
+	transform: translateY(-3px);
+	box-shadow:
+		0 3px 0 var(--card-border),
+		0 14px 24px color-mix(in srgb, var(--purple-text) 36%, transparent);
+}
+.card--full {
+	width: 100%;
+}</pre>
+
+  <div class="pageno">Seite 6 / 7</div>
+</section>
+
+<!-- ============ SEITE 6 ============ -->
+<section class="sheet" aria-label="Seite 6">
+  <div class="orn tl" aria-hidden="true"><svg class="big" viewBox="0 0 80 90" aria-hidden="true">
+  <g transform="rotate(-8 40 48)">
+    <rect x="16" y="10" width="52" height="68" rx="7" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.5"/>
+    <rect x="28" y="24" width="30" height="16" rx="3" style="fill:#fff;stroke:var(--ink);stroke-width:2"/>
+    <path d="M43 36c-4-3-6-5-6-7a3 3 0 0 1 6-.8 3 3 0 0 1 6 .8c0 2-2 4-6 7z" style="fill:var(--accent)"/>
+    <g style="fill:#fff;stroke:var(--ink);stroke-width:2.2">
+      <circle cx="16" cy="22" r="3.6"/><circle cx="16" cy="34" r="3.6"/><circle cx="16" cy="46" r="3.6"/>
+      <circle cx="16" cy="58" r="3.6"/><circle cx="16" cy="70" r="3.6"/>
+    </g>
+  </g>
+  <path d="M70 4l2.2 4.8 5.2.6-3.9 3.5 1.1 5.1L70 15.4l-4.6 2.6 1.1-5.1-3.9-3.5 5.2-.6z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round"/>
+</svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="big" viewBox="0 0 80 90" aria-hidden="true">
+  <g style="stroke:var(--ink);stroke-width:2;stroke-linejoin:round">
+    <g transform="rotate(-16 28 52)"><rect x="23" y="8" width="9" height="44" style="fill:var(--c3)"/><path d="M23 8L27.5-2 32 8z" style="fill:#f6dcc0"/></g>
+    <g transform="rotate(4 42 52)"><rect x="38" y="4" width="9" height="48" style="fill:var(--accent)"/><path d="M38 4L42.5-6 47 4z" style="fill:#f6dcc0"/></g>
+    <g transform="rotate(20 54 52)"><rect x="50" y="10" width="9" height="42" style="fill:var(--c4)"/><path d="M50 10L54.5 0 59 10z" style="fill:#f6dcc0"/></g>
+    <path d="M14 46h52l-5 36a5 5 0 0 1-5 4H24a5 5 0 0 1-5-4z" style="fill:var(--c5)"/>
+  </g>
+  <path d="M40 70c-3-2.4-4.6-4-4.6-5.6a2.3 2.3 0 0 1 4.6-.6 2.3 2.3 0 0 1 4.6.6c0 1.6-1.6 3.2-4.6 5.6z" style="fill:#fff"/>
+</svg></div>
+
+  <h2>US 5 · Beispiel B · <span lang="en">h2</span>-Unterstreichung</h2>
+  <p class="cap"><b>Wo:</b> <span class="code">src/styles/cv-global-styles.css</span></p>
+  <pre class="codeblock" data-lang="CSS" style="--c:var(--c5);min-height:6.5rem">/* US 5 — underline h2 with the same violet as the job title */
+h2 {
+	text-decoration: underline;
+	text-decoration-color: var(--purple-text);
+	text-decoration-thickness: 2px;
+	text-underline-offset: 0.2em;
+}</pre>
+
+  <div class="tip">
+    <strong>Tipp:</strong> Auf dem Branch stehen weitere Beispiele (<span lang="en">Pill</span>-Hover, Foto-Shimmer). Eine sichtbare, responsive Änderung reicht für die <span lang="en">DoD</span>.
+  </div>
+
+  <h2>Zusammenfassung</h2>
+  <p>
+    <span class="cloud">US 1 · JSON füllen</span>
+    <span class="cloud">US 2 · Nav + #cv-download</span>
+    <span class="cloud">US 3 · &lt;a&gt; + PDF</span>
+    <span class="cloud">US 4 · me.png + alt</span>
+    <span class="cloud">US 5 · freies CSS</span>
+  </p>
+
+  <div class="rule">
+    <strong>Goldene Regel:</strong> Erst selbst lösen — diese Seite nur zum Abgleich oder wenn ihr steckt.
+  </div>
+
+  <h2>Glossar</h2>
+  <div class="gloss">
+    <div style="--c:var(--c1)"><b lang="en">BASE_URL</b> — Pfad-Präfix der Site (z.&nbsp;B. <span class="code">/astro-beginner-cv</span>), wichtig für Links und PDF.</div>
+    <div style="--c:var(--c2)"><b lang="en">navigationElement</b> — Array der Nav-<span lang="en">Pills</span> in der JSON.</div>
+    <div style="--c:var(--c3)"><b><span lang="en">target</span>="_blank"</b> — öffnet den Link in einem neuen Tab.</div>
+    <div style="--c:var(--c4)"><b lang="en">alt</b> — Textalternative für Bilder (<span lang="en">Screenreader</span>).</div>
+    <div style="--c:var(--c5)"><b lang="en">DoD</b> — <span lang="en">Definition of Done</span>: wann die Story fertig ist.</div>
+    <div style="--c:var(--c6)"><b lang="en">confetti</b> — optionales JSON-Objekt; steuert Konfetti beim Pill-Klick.</div>
+  </div>
+  <div class="pageno">Seite 7 / 7</div>
+</section>
+
+<script>
+
+(function () {
+  var ICON_COPY = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V6a2 2 0 0 1 2-2h10"/></svg>';
+  var ICON_OK = '<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="4 12 10 18 20 6"/></svg>';
+  function setBtn(btn, ok) {
+    btn.classList.toggle("copied", !!ok);
+    btn.innerHTML = (ok ? ICON_OK : ICON_COPY) + "<span>" + (ok ? "Kopiert!" : "Kopieren") + "</span>";
+    btn.setAttribute("aria-label", ok ? "Code kopiert" : "Code kopieren");
+  }
+  function codeText(pre) {
+    var clone = pre.cloneNode(true);
+    clone.querySelectorAll(".copy-btn").forEach(function (b) { b.remove(); });
+    return clone.textContent.replace(/^\n+|\n+$/g, "");
+  }
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        if (document.execCommand("copy")) resolve();
+        else reject();
+      } catch (e) { reject(e); }
+      document.body.removeChild(ta);
+    });
+  }
+  document.querySelectorAll("pre.codeblock:not([data-nocopy])").forEach(function (pre) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "copy-btn";
+    setBtn(btn, false);
+    btn.addEventListener("click", function () {
+      copyText(codeText(pre)).then(function () {
+        setBtn(btn, true);
+        setTimeout(function () { setBtn(btn, false); }, 1500);
+      }).catch(function () {
+        btn.classList.remove("copied");
+        btn.innerHTML = ICON_COPY + "<span>Fehler</span>";
+        btn.setAttribute("aria-label", "Kopieren fehlgeschlagen");
+        setTimeout(function () { setBtn(btn, false); }, 1500);
+      });
+    });
+    pre.appendChild(btn);
+  });
+})();
+
+</script>
+</body>
+</html>
