@@ -31,6 +31,10 @@ h1{font-family:var(--font-title);font-size:2.1rem;text-align:center;margin:0 0 6
 h1::after{content:"";display:block;height:6px;width:60%;margin:8px auto 0;
   background:var(--accent);border-radius:6px;opacity:.7}
 h2{font-family:var(--font-title);font-size:1.25rem;margin:32px 0 12px}
+.sheet > h2{text-align:center;padding:0 92px;box-sizing:border-box;font-size:1.7rem;margin:36px 0 16px}
+.sheet > h2:first-of-type{margin-top:8px}
+.sheet > h2::after{content:"";display:block;height:5px;width:52%;margin:10px auto 0;
+  background:var(--accent);border-radius:6px;opacity:.75}
 h3{font-family:var(--font-title);font-size:1.15rem;margin:28px 0 12px;display:inline-block;
   background:var(--accent-soft);padding:3px 14px;border-radius:8px}
 .tag{display:inline-block;background:var(--accent-soft);padding:4px 14px;
@@ -44,7 +48,7 @@ nav.crumb a:hover{text-decoration-thickness:2px}
   padding:18px 18px;background:color-mix(in srgb,var(--c) 5%,white);overflow-wrap:anywhere;max-width:100%;min-width:0}
 .card::before{content:"";position:absolute;top:-9px;right:18px;width:54px;height:16px;
   background:color-mix(in srgb,var(--c) 45%,white);opacity:.8;transform:rotate(4deg);border-radius:2px}
-.card h2,.card h3{margin:0 0 10px;font-family:var(--font-title);font-size:1.05rem;background:none;padding:0;display:block}
+.card h2,.card h3{margin:0 0 10px;padding:0;text-align:left;font-family:var(--font-title);font-size:1.05rem;background:none;display:block}
 .card .sub{font-family:var(--font-hand);font-size:1.15rem;color:color-mix(in srgb,var(--c) 38%,#14141f);margin:0 0 12px;overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}
 .num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;padding:0;border-radius:50%;box-sizing:border-box;font-family:var(--font-title);font-size:.82rem;font-weight:700;line-height:1;letter-spacing:0;text-align:center;background:color-mix(in srgb,var(--c) 18%,white);color:var(--ink);border:2px solid var(--c);margin-right:6px}
 .card ul{list-style:none;padding:0;margin:4px 0 0}
@@ -101,8 +105,6 @@ details.code-acc>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:w
   color:var(--ink);user-select:none}
 details.code-acc>summary::-webkit-details-marker{display:none}
 details.code-acc>summary::before{display:none}
-details.code-acc>summary .acc-lab{background:var(--highlight);border:2px dashed color-mix(in srgb,var(--highlight) 55%,#14141f);
-  border-radius:999px;padding:4px 14px;letter-spacing:.02em}
 details.code-acc>summary .acc-lang{font-size:.78rem;letter-spacing:.04em;padding:3px 12px;border-radius:999px;
   border:2px solid var(--c);background:color-mix(in srgb,var(--c) 28%,white);color:var(--ink)}
 details.code-acc>summary .acc-chevs{margin-left:auto;display:inline-block;font-size:1.35rem;font-weight:700;
@@ -170,7 +172,7 @@ a.link{color:var(--link);font-weight:700;text-decoration:underline wavy var(--li
 .orn .bulb{width:38px;height:46px;margin-top:6px}
 .orn .star{width:26px;height:26px}
 .orn .heart{width:28px;height:28px;margin-top:10px}
-@media (max-width:640px){body{padding:10px}.orn{display:none}.sheet{padding:22px 14px 40px;overflow-x:clip}h1{padding:0}}
+@media (max-width:640px){body{padding:10px}.orn{display:none}.sheet{padding:22px 14px 40px;overflow-x:clip}h1,.sheet > h2{padding:0}}
 @media print{
   @page{size:A4;margin:10mm}
   body{background:#fff;padding:0}
@@ -222,7 +224,7 @@ a:focus:not(:focus-visible){outline:none}
 </svg></div>
 
   <h1>Coding · Musterlösung</h1>
-  <p style="text-align:center"><span class="tag">Web-PM · Lehrer:in · Branch <span lang="en">loesungsvorschlag</span></span></p>
+  <p style="text-align:center"><span class="tag">Web-PM · Branch <span lang="en">loesungsvorschlag</span></span></p>
   <nav class="crumb" aria-label="Brotkrumen">
     <a href="../../">Home</a> <span aria-hidden="true">›</span>
     <a href="../">Deutsch</a> <span aria-hidden="true">›</span>
@@ -230,7 +232,7 @@ a:focus:not(:focus-visible){outline:none}
     <span aria-current="page">Coding · Musterlösung</span>
   </nav>
 
-  <h2>US 1 · Personalisierter Inhalt</h2>
+  <h2><span lang="en">User Story</span> 1 · Personalisierter Inhalt</h2>
   <p style="text-align:center"><span class="tag"><span lang="en">JSON</span> · Daten füllen</span></p>
   <p class="cap"><b>Wo:</b> <span class="code">src/data/cv-raw-data.json</span></p>
 
@@ -242,7 +244,7 @@ a:focus:not(:focus-visible){outline:none}
         <li><span class="hl">experience</span> / <span class="hl">education</span> / Skills</li>
         <li><span class="hl">meta.pageTitle</span> — Browser-Titel</li>
       </ul>
-      <p class="sub">Foto-Datei kommt in US&nbsp;4. Der <span class="code">alt</span>-Text gehört trotzdem schon in die JSON.</p>
+      <p class="sub">Foto-Datei kommt in <span lang="en">User Story</span>&nbsp;4. Der <span class="code">alt</span>-Text gehört trotzdem schon in die JSON.</p>
     </article>
   </section>
 
@@ -257,7 +259,6 @@ a:focus:not(:focus-visible){outline:none}
       </ul>
       <details class="code-acc" style="--c:var(--c1)">
   <summary>
-    <span class="acc-lab" lang="en">Copy code here</span>
     <span class="acc-lang" lang="en">Do · Komma</span>
       <span class="acc-chevs" aria-hidden="true">››</span>
   </summary>
@@ -278,7 +279,6 @@ a:focus:not(:focus-visible){outline:none}
       </ul>
       <details class="code-acc" style="--c:var(--c6)">
   <summary>
-    <span class="acc-lab" lang="en">Copy code here</span>
     <span class="acc-lang" lang="en">Don’t · Komma</span>
       <span class="acc-chevs" aria-hidden="true">››</span>
   </summary>
@@ -299,7 +299,6 @@ a:focus:not(:focus-visible){outline:none}
   <p class="cap">Beispiel-Block <span class="code">person</span> (Platzhalter ersetzen):</p>
   <details class="code-acc" style="--c:var(--c1)">
   <summary>
-    <span class="acc-lab" lang="en">Copy code here</span>
     <span class="acc-lang" lang="en">person-Block</span>
       <span class="acc-chevs" aria-hidden="true">››</span>
   </summary>
@@ -346,7 +345,7 @@ a:focus:not(:focus-visible){outline:none}
   <path d="M40 70c-3-2.4-4.6-4-4.6-5.6a2.3 2.3 0 0 1 4.6-.6 2.3 2.3 0 0 1 4.6.6c0 1.6-1.6 3.2-4.6 5.6z" style="fill:#fff"/>
 </svg></div>
 
-  <h2>US 2 · Navigation Download</h2>
+  <h2><span lang="en">User Story</span> 2 · Navigation Download</h2>
   <p style="text-align:center"><span class="tag">Nav-<span lang="en">Pill</span> zur Download-Sektion</span></p>
   <p class="cap"><b>Wo:</b> <span class="code">src/data/cv-raw-data.json</span> → Array <span class="code">navigationElement</span></p>
 
@@ -368,7 +367,6 @@ a:focus:not(:focus-visible){outline:none}
   <p class="cap">Kopieren und in das Array einfügen:</p>
   <details class="code-acc" style="--c:var(--c2)">
   <summary>
-    <span class="acc-lab" lang="en">Copy code here</span>
     <span class="acc-lang" lang="en">navigationElement</span>
       <span class="acc-chevs" aria-hidden="true">››</span>
   </summary>
@@ -411,7 +409,7 @@ a:focus:not(:focus-visible){outline:none}
   <path d="M40 70c-3-2.4-4.6-4-4.6-5.6a2.3 2.3 0 0 1 4.6-.6 2.3 2.3 0 0 1 4.6.6c0 1.6-1.6 3.2-4.6 5.6z" style="fill:#fff"/>
 </svg></div>
 
-  <h2>US 3 · <span lang="en">PDF</span>-Download</h2>
+  <h2><span lang="en">User Story</span> 3 · <span lang="en">PDF</span>-Download</h2>
   <p style="text-align:center"><span class="tag">Ganze Komponente · zum Kopieren</span></p>
   <p class="cap"><b>Wo:</b> <span class="code">src/components/shared/DownloadButton.astro</span></p>
   <p class="cap">PDF-Datei: <span class="code">public/cv-pdf/cv.pdf</span></p>
@@ -436,7 +434,6 @@ a:focus:not(:focus-visible){outline:none}
   <p class="cap">Komplette Datei (alles ersetzen):</p>
   <details class="code-acc" style="--c:var(--c3)">
   <summary>
-    <span class="acc-lab" lang="en">Copy code here</span>
     <span class="acc-lang" lang="en">Full component</span>
       <span class="acc-chevs" aria-hidden="true">››</span>
   </summary>
@@ -603,7 +600,7 @@ a:focus:not(:focus-visible){outline:none}
   <path d="M40 70c-3-2.4-4.6-4-4.6-5.6a2.3 2.3 0 0 1 4.6-.6 2.3 2.3 0 0 1 4.6.6c0 1.6-1.6 3.2-4.6 5.6z" style="fill:#fff"/>
 </svg></div>
 
-  <h2>US 3 · Nochmals · Block für Block</h2>
+  <h2><span lang="en">User Story</span> 3 · Nochmals · Block für Block</h2>
   <p style="text-align:center"><span class="tag">1 · Script · 2 · Markup</span></p>
   <p class="cap"><b>Wo:</b> <span class="code">src/components/shared/DownloadButton.astro</span></p>
 
@@ -611,7 +608,6 @@ a:focus:not(:focus-visible){outline:none}
   <p class="cap">Imports, Props, <span class="code">pdfHref</span> mit <span lang="en">BASE_URL</span></p>
   <details class="code-acc" style="--c:var(--c3)">
   <summary>
-    <span class="acc-lab" lang="en">Copy code here</span>
     <span class="acc-lang" lang="en">Block 1 · Script</span>
       <span class="acc-chevs" aria-hidden="true">››</span>
   </summary>
@@ -647,7 +643,6 @@ a:focus:not(:focus-visible){outline:none}
   <h3>Block 2 · Markup (<span class="code">&lt;a&gt;</span>, kein <span class="code">&lt;button&gt;</span>)</h3>
   <details class="code-acc" style="--c:var(--c2)">
   <summary>
-    <span class="acc-lab" lang="en">Copy code here</span>
     <span class="acc-lang" lang="en">Block 2 · Markup</span>
       <span class="acc-chevs" aria-hidden="true">››</span>
   </summary>
@@ -708,13 +703,12 @@ a:focus:not(:focus-visible){outline:none}
   <path d="M40 70c-3-2.4-4.6-4-4.6-5.6a2.3 2.3 0 0 1 4.6-.6 2.3 2.3 0 0 1 4.6.6c0 1.6-1.6 3.2-4.6 5.6z" style="fill:#fff"/>
 </svg></div>
 
-  <h2>US 3 · Block 3 · <span lang="en">CSS</span></h2>
+  <h2><span lang="en">User Story</span> 3 · Block 3 · <span lang="en">CSS</span></h2>
   <p style="text-align:center"><span class="tag">Muster-Look · frei anpassbar</span></p>
   <p class="cap"><b>Wo:</b> dieselbe Datei · unter dem Markup</p>
 
   <details class="code-acc" style="--c:var(--c3)">
   <summary>
-    <span class="acc-lab" lang="en">Copy code here</span>
     <span class="acc-lang" lang="en">Block 3 · CSS</span>
       <span class="acc-chevs" aria-hidden="true">››</span>
   </summary>
@@ -846,7 +840,7 @@ a:focus:not(:focus-visible){outline:none}
   <path d="M40 70c-3-2.4-4.6-4-4.6-5.6a2.3 2.3 0 0 1 4.6-.6 2.3 2.3 0 0 1 4.6.6c0 1.6-1.6 3.2-4.6 5.6z" style="fill:#fff"/>
 </svg></div>
 
-  <h2>US 4 · Profilfoto</h2>
+  <h2><span lang="en">User Story</span> 4 · Profilfoto</h2>
   <p style="text-align:center"><span class="tag">Bild + Alternativtext</span></p>
   <p class="cap"><b>Wo:</b> Bild: <span class="code">public/images/me.png</span>
     · Text: <span class="code">src/data/cv-raw-data.json</span> → <span class="code">photo</span></p>
@@ -864,7 +858,6 @@ a:focus:not(:focus-visible){outline:none}
 
   <details class="code-acc" style="--c:var(--c4)">
   <summary>
-    <span class="acc-lab" lang="en">Copy code here</span>
     <span class="acc-lang" lang="en">photo · alt</span>
       <span class="acc-chevs" aria-hidden="true">››</span>
   </summary>
@@ -881,11 +874,10 @@ a:focus:not(:focus-visible){outline:none}
   </div>
 
   <hr>
-  <h2>US 5 · Beispiel A · <span lang="en">Card</span>-Hover</h2>
+  <h2><span lang="en">User Story</span> 5 · Beispiel A · <span lang="en">Card</span>-Hover</h2>
   <p class="cap"><b>Wo:</b> <span class="code">src/components/shared/Card.astro</span> — im <span class="code">&lt;style&gt;</span>-Block</p>
   <details class="code-acc" style="--c:var(--c5)">
   <summary>
-    <span class="acc-lab" lang="en">Copy code here</span>
     <span class="acc-lang" lang="en">Card · Hover</span>
       <span class="acc-chevs" aria-hidden="true">››</span>
   </summary>
@@ -944,11 +936,10 @@ a:focus:not(:focus-visible){outline:none}
   <path d="M40 70c-3-2.4-4.6-4-4.6-5.6a2.3 2.3 0 0 1 4.6-.6 2.3 2.3 0 0 1 4.6.6c0 1.6-1.6 3.2-4.6 5.6z" style="fill:#fff"/>
 </svg></div>
 
-  <h2>US 5 · Beispiel B · <span lang="en">h2</span>-Unterstreichung</h2>
+  <h2><span lang="en">User Story</span> 5 · Beispiel B · <span lang="en">h2</span>-Unterstreichung</h2>
   <p class="cap"><b>Wo:</b> <span class="code">src/styles/cv-global-styles.css</span></p>
   <details class="code-acc" style="--c:var(--c5)">
   <summary>
-    <span class="acc-lab" lang="en">Copy code here</span>
     <span class="acc-lang" lang="en">Global · h2</span>
       <span class="acc-chevs" aria-hidden="true">››</span>
   </summary>
@@ -969,11 +960,11 @@ a:focus:not(:focus-visible){outline:none}
 
   <h2>Zusammenfassung</h2>
   <p>
-    <span class="cloud">US 1 · JSON füllen</span>
-    <span class="cloud">US 2 · Nav + #cv-download</span>
-    <span class="cloud">US 3 · &lt;a&gt; + PDF</span>
-    <span class="cloud">US 4 · me.png + alt</span>
-    <span class="cloud">US 5 · freies CSS</span>
+    <span class="cloud"><span lang="en">User Story</span> 1 · JSON füllen</span>
+    <span class="cloud"><span lang="en">User Story</span> 2 · Nav + #cv-download</span>
+    <span class="cloud"><span lang="en">User Story</span> 3 · &lt;a&gt; + PDF</span>
+    <span class="cloud"><span lang="en">User Story</span> 4 · me.png + alt</span>
+    <span class="cloud"><span lang="en">User Story</span> 5 · freies CSS</span>
   </p>
 
   <div class="rule">
