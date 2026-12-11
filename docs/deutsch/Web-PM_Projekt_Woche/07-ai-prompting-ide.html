@@ -205,7 +205,7 @@ a:focus:not(:focus-visible){outline:none}
     <li style="--c:var(--all)"><a href="#freigabe"><span class="toc-n" aria-hidden="true">6</span>Freigabe · <span lang="en">Claude</span> &amp; <span lang="en">Codex</span></a></li>
     <li style="--c:var(--all)"><a href="#slash"><span class="toc-n" aria-hidden="true">7</span>Slash-Commands</a></li>
     <li style="--c:var(--all)"><a href="#reviews"><span class="toc-n" aria-hidden="true">8</span>Code-Review · 5 Rollen</a></li>
-    <li style="--c:var(--all)"><a href="#tokens"><span class="toc-n" aria-hidden="true">9</span>Tokens · sparen</a></li>
+    <li style="--c:var(--all)"><a href="#tokens"><span class="toc-n" aria-hidden="true">9</span>Token · sparen</a></li>
     <li style="--c:var(--all)"><a href="#glossar"><span class="toc-n" aria-hidden="true">10</span>Glossar</a></li>
   </ol>
 
@@ -253,20 +253,20 @@ a:focus:not(:focus-visible){outline:none}
         <li class="pro"><span class="lbl">Vorteil:</span> Tabs, Markierung, lokaler Diff</li>
         <li class="pro"><span class="lbl">Vorteil:</span> schneller vom Prompt zum Commit</li>
         <li class="con"><span class="lbl">Nachteil:</span> kann sich im Kontext verlieren (zu viele Dateien)</li>
-        <li class="con"><span class="lbl">Nachteil:</span> Tokens verbrennen oft schneller als im Browser</li>
-        <li class="con"><span class="lbl">Nachteil:</span> Auto / ohne Review → Risiko für Bugs</li>
+        <li class="con"><span class="lbl">Nachteil:</span> Token werden schneller aufgebraucht als im Browser</li>
+        <li class="con"><span class="lbl">Nachteil:</span> automatischer Modus — ohne Review → Risiko für Bugs</li>
       </ul>
     </article>
   </section>
 
   <div class="rule" style="--c:var(--all)">
     <strong>Goldene Regel:</strong> Beide Orte nutzen — je nach Bedarf.
-    Begrenzen durch gutes Prompten: klar, klein, <span class="code">@</span> nur Nötiges, neuer Chat pro Task.
+    Begrenzen durch gutes Prompten: klar, klein, <span class="code">@</span> nur Nötiges, neuer Chat pro Aufgabe.
   </div>
 
   <div class="tip" style="--c:var(--all)">
     <strong>Tipp:</strong> Ideen / Formulieren → oft Browser.
-    Code im Repo → <span lang="en">IDE</span> + Diff reviewen.
+    Code im Repo → <span lang="en">IDE</span> + Änderungen prüfen.
   </div>
 
   <h3>Drei Kernregeln</h3>
@@ -275,7 +275,6 @@ a:focus:not(:focus-visible){outline:none}
       <h3><span class="num">1</span>Kontext</h3>
       <p class="sub">giving context</p>
       <ul>
-        <li>Ziel nennen</li>
         <li>Relevante Dateien: oft mit <span class="code">@</span></li>
         <li>Oder öffnen / markieren / einfügen</li>
       </ul>
@@ -284,22 +283,23 @@ a:focus:not(:focus-visible){outline:none}
       <h3><span class="num">2</span>Spezifisch</h3>
       <p class="sub">being specific</p>
       <ul>
-        <li>Klar sagen, was raus soll</li>
-        <li>Grenze: „nur Hover“</li>
+        <li>Ziel klar formulieren</li>
+        <li>Grenze setzen: z.&nbsp;B. nur den Hover ändern — nichts anderes</li>
+        <li>Änderungen zeigen und erklären</li>
       </ul>
     </article>
     <article class="card" style="--c:var(--all)">
       <h3><span class="num">3</span>Neuer Chat</h3>
-      <p class="sub">neuer Task</p>
+      <p class="sub">neue Aufgabe</p>
       <ul>
         <li>Ein Thema pro Chat</li>
-        <li>Spart Tokens</li>
+        <li>Spart Token</li>
       </ul>
     </article>
   </section>
 
   <pre class="codeblock" data-lang="Kontext · @" style="--c:var(--all);min-height:6.5rem"><span class="cm"># In Cursor / vielen IDEs: Datei oder Ordner anhängen</span>
-@Pill.astro Mach den Hover gelb — nur Hover, kurzer Diff.</pre>
+@Pill.astro Mach den Hover gelb — nur den Hover ändern, nichts anderes. Kurzes Diff.</pre>
 
   <div class="tip" style="--c:var(--all)">
     <strong>Tipp · <span class="code">@</span>:</strong> Tippe <span class="code">@</span>, wähle Datei / Ordner / Docs.
@@ -329,7 +329,7 @@ a:focus:not(:focus-visible){outline:none}
     <ul>
       <li>Browser-Chat = Gespräch <span class="hl">über</span> Code (du lieferst den Kontext).</li>
       <li><span lang="en">IDE</span>-Agent = Arbeit <span class="hl">im</span> Projekt (Dateien lesen / ändern).</li>
-      <li>Gleiche Prompt-Regeln — in der <span lang="en">IDE</span> zählt der echte Code-Kontext.</li>
+      <li>Gleiche Prompt-Regeln — in der <span lang="en">IDE</span> zählt der echte Code-Kontext (offene Dateien, Markierung, Diff).</li>
     </ul>
   </div>
 
@@ -358,7 +358,6 @@ a:focus:not(:focus-visible){outline:none}
         <li><span class="hl">Clean Code</span> / Best Practices</li>
         <li><span class="hl">Barrierefreiheit</span> (<span lang="en">a11y</span>)</li>
         <li>Sprach-/Stack-Konventionen</li>
-        <li><span lang="en">Copilot</span>: oft <span class="code">.github/copilot-instructions.md</span></li>
       </ul>
     </article>
   </section>
@@ -390,10 +389,10 @@ a:focus:not(:focus-visible){outline:none}
     <article class="card" style="--c:var(--c1)">
       <h3>Do’s</h3>
       <ul>
-        <li>Ziel zuerst nennen</li>
+        <li>Ziel klar definieren</li>
         <li>Kontext / „schau im Projekt“</li>
         <li>Eine Aufgabe pro Prompt</li>
-        <li>Klar und konkret</li>
+        <li>Klar und konkret — Grenze setzen</li>
         <li>Ergebnis prüfen &amp; testen</li>
         <li>Passenden Modus wählen</li>
       </ul>
@@ -406,8 +405,8 @@ a:focus:not(:focus-visible){outline:none}
         <li>Kontext weglassen</li>
         <li>Blind akzeptieren</li>
         <li>Themen im Chat mischen</li>
-        <li><span lang="en">Agent</span> für reine Fragen nutzen</li>
-        <li>Auto ohne Diff-Review</li>
+        <li><span lang="en">Agent</span> für reine Fragen nutzen (dafür: <span lang="en">Ask</span>)</li>
+        <li>automatischer Modus ohne Review der Änderungen</li>
       </ul>
     </article>
   </section>
@@ -428,12 +427,12 @@ a:focus:not(:focus-visible){outline:none}
     <a class="link" href="https://github.com/kremstaler-digitalhilfe/astro-beginner-cv/tree/loesungsvorschlag/src" target="_blank" rel="noopener noreferrer">astro-beginner-cv · <span lang="en">src</span><span class="sr-only"> (öffnet in neuem Tab)</span></a>
   </p>
 
-  <h3>Neues <span lang="en">Component</span></h3>
-  <pre class="codeblock" data-lang="Prompt · Don’t" style="--c:var(--c6)">Mach ein neues Component für Hobbies.</pre>
-  <pre class="codeblock" data-lang="Prompt · Do" style="--c:var(--c1)">Ich brauche eine Hobby-Liste als eigenes Component.
-Schau bitte im Projekt, wie andere Components
+  <h3>Neue Komponente</h3>
+  <pre class="codeblock" data-lang="Prompt · Don’t" style="--c:var(--c6)">Mach eine neue Komponente für Hobbies.</pre>
+  <pre class="codeblock" data-lang="Prompt · Do" style="--c:var(--c1)">Ich brauche eine Hobby-Liste als eigene Komponente.
+Schau bitte im Projekt, wie andere Komponenten
 gebaut und eingebunden sind, und mach es genauso.
-Nur das Nötige ändern. Kurzer Diff, bitte erklären.</pre>
+Nur das Nötige ändern. Kurzes Diff, bitte erklären.</pre>
 
   <h3><span lang="en">Pill</span>-Hover gelb</h3>
   <pre class="codeblock" data-lang="Prompt · Don’t" style="--c:var(--c6)">Mach den Hover der Pills gelb.</pre>
@@ -441,7 +440,7 @@ Nur das Nötige ändern. Kurzer Diff, bitte erklären.</pre>
 Schau bitte im Projekt, ob es schon eine gelbe
 Farbe / CSS-Variable gibt, und nutze die.
 Text muss lesbar bleiben. Nur den Hover ändern.
-Kurzer Diff, bitte erklären.</pre>
+Kurzes Diff, bitte erklären.</pre>
 
   <div class="tip">
     <strong>Tipp:</strong> Im Prompt steckt Ziel + „schau im Projekt“ + Grenze — nicht fertige Dateipfade.
@@ -466,7 +465,7 @@ Kurzer Diff, bitte erklären.</pre>
       <h3><span class="num">1</span><span lang="en">Ask</span> · Fragen</h3>
       <p class="sub">Erklären · verstehen</p>
       <ul>
-        <li>Fragen zum Code, ohne Dateien umzubauen.</li>
+        <li>Fragen zum Code beantworten — ohne Änderungen zu machen.</li>
         <li>Gut zum Lernen und Nachschlagen.</li>
       </ul>
     </article>
@@ -474,8 +473,8 @@ Kurzer Diff, bitte erklären.</pre>
       <h3><span class="num">2</span><span lang="en">Plan</span> · Planen</h3>
       <p class="sub">Schritte vor dem Code</p>
       <ul>
-        <li>Ansatz klären, Optionen vergleichen.</li>
-        <li>Dann erst umsetzen (oft → <span lang="en">Agent</span>).</li>
+        <li>Implementierung / Änderung konkret planen.</li>
+        <li>Ansätze für die konkrete Umsetzung vergleichen.</li>
       </ul>
     </article>
     <article class="card" style="--c:var(--cursor)">
@@ -483,7 +482,7 @@ Kurzer Diff, bitte erklären.</pre>
       <p class="sub">Dateien lesen &amp; ändern</p>
       <ul>
         <li>Klare Aufgabe → Code schreiben / anpassen.</li>
-        <li>Du reviewst Zeile für Zeile.</li>
+        <li>Du prüfst die Änderungen Zeile für Zeile.</li>
       </ul>
     </article>
     <article class="card" style="--c:var(--cursor)">
@@ -491,15 +490,15 @@ Kurzer Diff, bitte erklären.</pre>
       <p class="sub">Finden &amp; beheben</p>
       <ul>
         <li>Wenn etwas kaputt ist: Ursache suchen.</li>
-        <li>Fehlermeldung / Repro mitgeben.</li>
+        <li>Fehlermeldung / Reproduktionsschritte mitgeben.</li>
       </ul>
     </article>
     <article class="card" style="--c:var(--cursor)">
       <h3><span class="num">5</span><span lang="en">Multitask</span></h3>
       <p class="sub">Mehrere Teilaufgaben</p>
       <ul>
-        <li>Parallele Arbeit / mehrere Tracks.</li>
-        <li>Nur wenn die Tasks klar getrennt sind.</li>
+        <li>Mehrere Aufgaben parallel angehen.</li>
+        <li>Funktioniert gut, wenn die Aufgaben gut getrennt sind.</li>
       </ul>
     </article>
   </section>
@@ -515,7 +514,7 @@ Kurzer Diff, bitte erklären.</pre>
 
   <div class="rule" style="--c:var(--cursor)">
     <strong>Goldene Regel:</strong> Falscher Modus = schlechtes Ergebnis.
-    Frage → <span lang="en">Ask</span>. Unklar → <span lang="en">Plan</span>. Umbauen → <span lang="en">Agent</span>. Bug → <span lang="en">Debug</span>.
+    Frage → <span lang="en">Ask</span>. Implementierung planen / Unklar → <span lang="en">Plan</span>. Umbauen → <span lang="en">Agent</span>. Bug → <span lang="en">Debug</span>.
   </div>
 
   <div class="pageno">Seite 6 / 12</div>
@@ -538,28 +537,28 @@ Kurzer Diff, bitte erklären.</pre>
       <h3><span lang="en">Plan</span></h3>
       <p class="sub"><span class="code">/plan</span> · Shift+Tab</p>
       <ul>
-        <li>Lesen &amp; vorschlagen, nicht blind schreiben.</li>
+        <li>Lesen &amp; vorschlagen.</li>
       </ul>
     </article>
     <article class="card" style="--c:var(--claude)">
       <h3><span lang="en">Manual</span></h3>
-      <p class="sub">Default · du bestätigst</p>
+      <p class="sub">Du bestätigst</p>
       <ul>
-        <li>Edits / Shell oft mit Nachfrage.</li>
+        <li>Änderungen im Code / Befehle im Terminal oft mit Nachfrage.</li>
       </ul>
     </article>
     <article class="card" style="--c:var(--claude)">
       <h3><span lang="en">Accept Edits</span></h3>
-      <p class="sub">Edits schneller</p>
+      <p class="sub">Datei-Änderungen schneller</p>
       <ul>
-        <li>Datei-Änderungen eher auto — Shell kann noch fragen.</li>
+        <li>Datei-Änderungen meist automatisch; bei Befehlen im Terminal wird hier noch öfter nachgefragt.</li>
       </ul>
     </article>
     <article class="card dont" style="--c:var(--c6)">
       <h3><span lang="en">Auto</span> / Bypass</h3>
       <p class="sub">Wenig Nachfrage</p>
       <ul>
-        <li>Schnell — riskant ohne Diff-Review.</li>
+        <li>Schnell — riskant ohne Review der Änderungen.</li>
       </ul>
     </article>
   </section>
@@ -568,25 +567,25 @@ Kurzer Diff, bitte erklären.</pre>
   <section class="grid">
     <article class="card" style="--c:var(--codex)">
       <h3><span lang="en">read-only</span></h3>
-      <p class="sub">Sandbox · schauen</p>
+      <p class="sub">Sandbox · nur schauen</p>
       <ul>
         <li>Lesen / planen — Schreiben braucht Freigabe.</li>
       </ul>
     </article>
     <article class="card" style="--c:var(--codex)">
       <h3><span lang="en">Auto</span> (Workspace)</h3>
-      <p class="sub">Default-Preset</p>
+      <p class="sub">Im Projekt freizügiger</p>
       <ul>
-        <li>Edits + lokale Commands im Projekt ok.</li>
-        <li>Außerhalb / Netzwerk → oft Nachfrage.</li>
+        <li>Änderungen im Code + lokale Befehle im Projekt ok.</li>
+        <li>Außerhalb des Projekts / Netzwerk → oft Nachfrage.</li>
       </ul>
     </article>
     <article class="card dont" style="--c:var(--c6)">
       <h3>Full access / YOLO</h3>
       <p class="sub">Kein Sandbox-Schutz</p>
       <ul>
-        <li><span class="code">danger-full-access</span> + keine Approvals.</li>
-        <li>Nur mit bewusstem Review — sonst Don’t.</li>
+        <li><span class="code">danger-full-access</span> + keine Freigaben.</li>
+        <li>Nur mit bewusstem Review — sonst besser anderen Modus verwenden.</li>
       </ul>
     </article>
   </section>
@@ -634,8 +633,8 @@ Kurzer Diff, bitte erklären.</pre>
       <h3><span lang="en">OpenAI Codex</span></h3>
       <p class="sub">Beispiele</p>
       <ul>
-        <li><span class="code">/permissions</span> — Auto / Read-only …</li>
-        <li><span class="code">/status</span> — Workspace / Status</li>
+        <li><span class="code">/permissions</span> — Freigabe umschalten (Auto / Read-only …)</li>
+        <li><span class="code">/status</span> — Workspace / Status anzeigen</li>
         <li><span class="code">/agents</span> — Agents wechseln</li>
         <li>Weitere: <span class="code">/</span> tippen</li>
       </ul>
@@ -644,9 +643,9 @@ Kurzer Diff, bitte erklären.</pre>
       <h3><span lang="en">Cursor</span></h3>
       <p class="sub">Liste anders</p>
       <ul>
-        <li>Namen variieren (z.&nbsp;B. Review-Commands).</li>
+        <li>Namen variieren (z.&nbsp;B. Befehle für Reviews).</li>
         <li>Ohne Slash: normal prompten.</li>
-        <li>Custom Commands / Skills je Setup.</li>
+        <li>Eigene Commands / Skills je nach Setup.</li>
       </ul>
     </article>
   </section>
@@ -675,15 +674,15 @@ Kurzer Diff, bitte erklären.</pre>
   <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
 
   <h2>8 · Code-Review · 5 Rollen</h2>
-  <p class="cap">Fünf Senior-Blickwinkel — mit Subagents parallel, sonst ein Prompt / fünf Chats</p>
+  <p class="cap">Fünf Senior-Blickwinkel auf dieselben Änderungen: mit Subagents alle fünf parallel arbeiten lassen — oder ohne Subagents: ein Prompt für alle Rollen, oder fünf separate Chats</p>
 
   <section class="grid">
     <article class="card" style="--c:var(--all)">
       <h3><span class="num">1</span><span lang="en">Bug Hunter</span></h3>
       <p class="sub">Skeptic</p>
       <ul>
-        <li>Edge Cases, Race Conditions</li>
-        <li>Security, stille Fehler</li>
+        <li>Grenzfälle, Timing-Probleme</li>
+        <li>Sicherheit, stille Fehler</li>
       </ul>
     </article>
     <article class="card" style="--c:var(--all)">
@@ -698,7 +697,7 @@ Kurzer Diff, bitte erklären.</pre>
       <h3><span class="num">3</span><span lang="en">Maintainer</span></h3>
       <p class="sub">Editor</p>
       <ul>
-        <li>Dead Code streichen</li>
+        <li>Ungenutzten Code streichen</li>
         <li>Komplexität ↓, Lesbarkeit ↑</li>
       </ul>
     </article>
@@ -707,15 +706,15 @@ Kurzer Diff, bitte erklären.</pre>
       <p class="sub">Specialist</p>
       <ul>
         <li>Performance, Skalierung</li>
-        <li>Idiomatische Patterns / Best Practices</li>
+        <li>Übliche Patterns / Best Practices</li>
       </ul>
     </article>
     <article class="card" style="--c:var(--all)">
       <h3><span class="num">5</span><span lang="en">Pragmatist</span></h3>
       <p class="sub">Executor</p>
       <ul>
-        <li>Konkrete Refactors mit Impact</li>
-        <li>Fehlende Tests vor dem Ship</li>
+        <li>Konkrete Umbauten mit großem Nutzen</li>
+        <li>Fehlende Tests vor dem Release</li>
       </ul>
     </article>
   </section>
@@ -728,9 +727,9 @@ Kurzer Diff, bitte erklären.</pre>
   </div>
 
   <div class="flow" aria-label="Nach dem Review">
-    <span class="st" style="--c:var(--all)">Plan</span>
-    <span class="arrow" aria-hidden="true">→</span>
     <span class="st" style="--c:var(--all)">Ask</span>
+    <span class="arrow" aria-hidden="true">→</span>
+    <span class="st" style="--c:var(--all)">Plan</span>
     <span class="arrow" aria-hidden="true">→</span>
     <span class="st" style="--c:var(--all)">Agent</span>
     <span class="arrow" aria-hidden="true">→</span>
@@ -749,7 +748,7 @@ Kurzer Diff, bitte erklären.</pre>
   <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
 
   <h2>Prompt · 5 Senior Reviews</h2>
-  <p class="cap">Diff / Code anhängen · Antwort: Blocker vs Nice-to-have je Rolle</p>
+  <p class="cap">Diff / Code anhängen · Antwort: Blocker vs Nice-to-have je Rolle (Muss / Kann)</p>
 
   <pre class="codeblock" data-lang="Prompt · Do · EN" style="--c:var(--c1);min-height:14rem">Act as five separate senior engineers
 reviewing the code below:
@@ -769,7 +768,7 @@ Blockers / Nice-to-have. No fluff.</pre>
 
   <div class="tip" style="--c:var(--all)">
     <strong>Tipp · Subagents:</strong> Mit <span lang="en">Cursor</span> / <span lang="en">Claude</span> / <span lang="en">Codex</span> (<span class="code">/agents</span>, wenn vorhanden):
-    fünf Subagents mit je <span class="hl">einer</span> Rolle (gleicher Diff).
+    fünf Subagents mit je <span class="hl">einer</span> Rolle (gleiche Änderungen).
     Ohne Subagents: diesen Prompt einmal — oder fünf kurze Chats.
   </div>
 
@@ -791,39 +790,39 @@ Blockers / Nice-to-have. No fluff.</pre>
 </svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
   <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
 
-  <h2>9 · Tokens</h2>
-  <p class="cap">Was zählt, was verbrennt, was spart</p>
+  <h2>9 · Token</h2>
+  <p class="cap">Was ist wichtig, was verbraucht viele Token, was spart Token?</p>
 
   <section class="grid one">
     <article class="card" style="--c:var(--all)">
       <h3>Was ist ein <span lang="en">Token</span>?</h3>
       <p class="sub">Stück Text für die KI</p>
       <ul>
-        <li>Prompt + Antwort + Dateien + Chat-Verlauf = Tokens.</li>
-        <li>Mehr Tokens ≈ mehr Kosten / langsameres / volleres Kontextfenster.</li>
-        <li>Wenn das Fenster voll ist: Fehler, Vergessen, oder Auto-Compact.</li>
+        <li>Prompt + Antwort + Dateien + Chat-Verlauf = Menge an Token.</li>
+        <li>Mehr Token ≈ mehr Kosten / langsamer / volleres Kontextfenster.</li>
+        <li>Wenn das Fenster voll ist: Fehler, Vergessen, oder automatisches Zusammenfassen (<span class="code">/compact</span>).</li>
       </ul>
     </article>
   </section>
 
   <section class="grid">
     <article class="card dont" style="--c:var(--c6)">
-      <h3>Was Tokens frisst</h3>
+      <h3>Was Token aufbraucht</h3>
       <p class="sub">Don’t · teuer</p>
       <ul>
-        <li>Langer Chat mit gemischten Topics</li>
-        <li>Ganze Dateien / Repo „einfach mal lesen“</li>
+        <li>Langer Chat mit gemischten Themen</li>
+        <li>Ganze Dateien / Repo „einfach komplett durchschauen“</li>
         <li>Viele irrelevante Tabs / großer Diff</li>
         <li>Bilder, Logs, riesige JSON ohne Bedarf</li>
         <li>Viele Subagents mit demselben Riesenkontext</li>
-        <li>Immer wieder denselben Code pasten</li>
+        <li>Immer wieder denselben Code einfügen</li>
       </ul>
     </article>
     <article class="card" style="--c:var(--all)">
-      <h3>Tokens sparen</h3>
+      <h3>Token sparen</h3>
       <p class="sub">Do · günstiger</p>
       <ul>
-        <li>Neuer Chat / Task (<span class="code">/clear</span>)</li>
+        <li>Neuer Chat / neue Aufgabe (<span class="code">/clear</span>)</li>
         <li><span class="code">/compact</span> statt alles behalten (<span lang="en">Claude</span>)</li>
         <li>Kleine, klare Prompts + Grenze</li>
         <li>Nur nötige Dateien / markierten Code</li>
@@ -840,7 +839,7 @@ Blockers / Nice-to-have. No fluff.</pre>
   </div>
 
   <div class="rule" style="--c:var(--all)">
-    <strong>Goldene Regel:</strong> Weniger Kontext-Müll = bessere Antworten <span class="hl">und</span> weniger Tokens.
+    <strong>Goldene Regel:</strong> Weniger Kontext-Müll = bessere Antworten <span class="hl">und</span> weniger Token.
   </div>
 
   <div class="pageno">Seite 11 / 12</div>
@@ -864,13 +863,13 @@ Blockers / Nice-to-have. No fluff.</pre>
     <div style="--c:var(--claude)"><b><span lang="en">Claude Code</span>:</b> Agent-CLI von Anthropic — Plan / Manual / Auto …</div>
     <div style="--c:var(--codex)"><b><span lang="en">Codex</span>:</b> Coding-Agent von OpenAI — Sandbox + Approvals (<span class="code">/permissions</span>).</div>
     <div style="--c:var(--all)"><b><span lang="en">Manual</span>:</b> Du bestätigst Aktionen — sicherer Einstieg.</div>
-    <div style="--c:var(--all)"><b><span lang="en">Auto</span>:</b> Wenig Nachfrage — schneller, riskanter ohne Review.</div>
-    <div style="--c:var(--all)"><b><span lang="en">Sandbox</span>:</b> Technische Grenze (was die KI schreiben / netzwerken darf).</div>
+    <div style="--c:var(--all)"><b><span lang="en">Auto</span>:</b> Automatischer Modus — wenig Nachfrage, riskanter ohne Review.</div>
+    <div style="--c:var(--all)"><b><span lang="en">Sandbox</span>:</b> Technische Grenze (was die KI schreiben oder im Netz machen darf).</div>
     <div style="--c:var(--all)"><b>Slash-Command:</b> Kurzbefehl mit <span class="code">/</span> — Liste je Tool.</div>
     <div style="--c:var(--all)"><b><span lang="en">Token</span>:</b> Stück Text für die KI (Prompt, Antwort, Dateien, Verlauf).</div>
-    <div style="--c:var(--claude)"><b><span class="code">/compact</span>:</b> Gespräch zusammenfassen (<span lang="en">Claude</span>) — Tokens sparen.</div>
-    <div style="--c:var(--all)"><b><span lang="en">Rule</span>:</b> Feste Anweisung in Markdown — Pfad je nach Tool.</div>
-    <div style="--c:var(--all)"><b><span lang="en">Subagent</span>:</b> Extra-KI mit einer Rolle; feature ist agent-abhängig.</div>
+    <div style="--c:var(--claude)"><b><span class="code">/compact</span>:</b> Gespräch zusammenfassen (<span lang="en">Claude</span>) — Token sparen.</div>
+    <div style="--c:var(--all)"><b><span lang="en">Rule</span>:</b> Feste Anweisung in Textform — Pfad und Format je nach Tool.</div>
+    <div style="--c:var(--all)"><b><span lang="en">Subagent</span>:</b> Extra-KI mit einer Rolle; Funktion hängt vom Agent ab.</div>
   </div>
 
   <div class="pageno">Seite 12 / 12</div>
