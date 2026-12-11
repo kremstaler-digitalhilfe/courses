@@ -104,8 +104,20 @@ hr{border:0;border-top:2px dashed var(--accent);opacity:.5;margin:18px 0 4px}
 figure.shot{--c:var(--accent);margin:14px 0 8px;padding:0;max-width:100%;box-sizing:border-box}
 figure.shot img{display:block;width:100%;height:auto;border:2px solid color-mix(in srgb,var(--c) 40%,white);
   border-radius:var(--radius);background:#fff}
+figure.shot.icon{display:flex;flex-direction:column;align-items:center}
+figure.shot.icon img{width:auto;max-width:72px;padding:10px;background:color-mix(in srgb,var(--ink) 88%,#000)}
 figure.shot figcaption{font-family:var(--font-hand);font-size:1.1rem;margin-top:6px;text-align:center;
   color:color-mix(in srgb,var(--ink) 78%,white)}
+.termbar{--c:var(--c2);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;
+  margin:14px 0 8px;padding:14px 18px;border:2px dashed var(--c);border-radius:var(--radius);
+  background:color-mix(in srgb,var(--c) 6%,white);font-family:var(--font-title);font-size:.95rem}
+.termbar .plus{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;
+  border:2px solid var(--ink);border-radius:6px;background:#fff;font-size:1.2rem;line-height:1}
+.termbar .chev{position:relative;display:inline-flex;align-items:center;justify-content:center;
+  width:28px;height:28px;border:2px solid var(--ink);border-radius:6px;background:#fff}
+.termbar .chev::after{content:"";position:absolute;inset:-8px;border:3px solid var(--accent);
+  border-radius:50%;pointer-events:none}
+.termbar .lbl{font-family:var(--font-hand);font-size:1.15rem}
 .demo{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-top:12px;
   font-family:var(--font-hand);font-size:1.15rem}
 .arrow{font-size:1.3rem;color:color-mix(in srgb,var(--accent) 45%,#14141f);font-weight:700}
@@ -131,7 +143,7 @@ a.link{color:var(--link);font-weight:700;text-decoration:underline wavy var(--li
   body{background:#fff;padding:0}
   .sheet{box-shadow:none;margin:0;min-height:auto;break-after:page;border-radius:0}
   .sheet:last-of-type{break-after:auto}
-  .card,.note,.tip,.flow,pre,.gloss div,figure.shot{break-inside:avoid}
+  .card,.note,.tip,.flow,pre,.gloss div,figure.shot,.termbar{break-inside:avoid}
   pre.codeblock .copy-btn{display:none}
 }
 
@@ -189,9 +201,9 @@ a:focus:not(:focus-visible){outline:none}
   <p class="lead">Bevor wir in der Projektwoche starten, gehe bitte diese <span class="hl">neun Schritte der Reihe nach</span> durch:</p>
 
   <div class="flow" aria-label="Übersicht der 9 Schritte">
-    <span class="st" style="--c:var(--c1)">1 · <span lang="en">VS Code</span></span><span class="arrow">→</span>
-    <span class="st" style="--c:var(--c4)">2 · <span lang="en">Node.js</span></span><span class="arrow">→</span>
-    <span class="st" style="--c:var(--c3)">3 · <span lang="en">Git</span> installieren</span><span class="arrow">→</span>
+    <span class="st" style="--c:var(--c4)">1 · <span lang="en">Node.js</span></span><span class="arrow">→</span>
+    <span class="st" style="--c:var(--c3)">2 · <span lang="en">Git</span></span><span class="arrow">→</span>
+    <span class="st" style="--c:var(--c1)">3 · <span lang="en">VS Code</span></span><span class="arrow">→</span>
     <span class="st" style="--c:var(--c2)">4 · <span lang="en">GitHub</span>-Account</span><span class="arrow">→</span>
     <span class="st" style="--c:var(--c6)">5 · <span lang="en">Template-Repo</span></span><span class="arrow">→</span>
     <span class="st" style="--c:var(--c5)">6 · <span lang="en">git clone</span></span><span class="arrow">→</span>
@@ -201,27 +213,10 @@ a:focus:not(:focus-visible){outline:none}
   </div>
 
   <hr>
-  <h2>Schritt 1 · <span lang="en">Visual Studio Code</span> installieren</h2>
-  <section class="grid one">
-    <article class="card" style="--c:var(--c1)">
-      <h3><span class="num">1</span><span lang="en">Visual Studio Code</span> (<span lang="en">VS Code</span>)</h3>
-      <p class="sub">Kostenloser Code-Editor</p>
-      <ol>
-        <li>Öffne die Download-Seite:
-          <a class="link" href="https://code.visualstudio.com/download" target="_blank" rel="noopener noreferrer">code.visualstudio.com/download<span class="sr-only"> (öffnet in neuem Tab)</span></a>
-        </li>
-        <li>Lade den passenden Installer für dein Betriebssystem (<span lang="en">Windows</span> oder <span lang="en">macOS</span>) herunter.</li>
-        <li>Führe die Installation mit den Standardeinstellungen durch und öffne <span lang="en">VS Code</span> einmal zum Testen.</li>
-        <li>Optional für den <span lang="en">WEB</span>-Bereich: Extension <span class="hl" lang="en">Live Server</span> installieren.</li>
-      </ol>
-    </article>
-  </section>
-
-  <hr>
-  <h2>Schritt 2 · <span lang="en">Node.js</span> installieren</h2>
+  <h2>Schritt 1 · <span lang="en">Node.js</span> installieren</h2>
   <section class="grid one">
     <article class="card" style="--c:var(--c4)">
-      <h3><span class="num">2</span><span lang="en">Node.js</span></h3>
+      <h3><span class="num">1</span><span lang="en">Node.js</span></h3>
       <p class="sub">Laufzeitumgebung für moderne Webprojekte</p>
       <ol>
         <li>Gehe zu
@@ -232,7 +227,7 @@ a:focus:not(:focus-visible){outline:none}
           <a class="link" href="https://nodejs.org/en/download" target="_blank" rel="noopener noreferrer">nodejs.org/en/download<span class="sr-only"> (öffnet in neuem Tab)</span></a>
           und scrolle bis <span class="hl" lang="en">„Or get a prebuilt Node.js® for“</span> – wähle dein Betriebssystem und deinen Prozessor aus und lade den Installer herunter.
         </li>
-        <li>Installiere <span lang="en">Node.js</span> und prüfe danach im <span lang="en">Terminal</span> / in <span lang="en">PowerShell</span> mit <span class="code">node -v</span>.</li>
+        <li>Installiere <span lang="en">Node.js</span> und prüfe danach im <span lang="en">Terminal</span> (auf <span lang="en">Windows</span> z.&nbsp;B. in <span lang="en">PowerShell</span>) mit <span class="code">node -v</span>.</li>
       </ol>
       <div class="demo">
         <span class="cloud"><span lang="en">Verify Installation</span></span><span class="arrow">→</span>
@@ -244,34 +239,23 @@ a:focus:not(:focus-visible){outline:none}
 
   <pre class="codeblock" data-lang="Terminal" style="--c:var(--c4)">node -v</pre>
 
-  <div class="pageno">Seite 1 / 6</div>
-</main>
-
-<!-- ============ SEITE 2 ============ -->
-<section class="sheet" aria-label="Seite 2">
-  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
-  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
-  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
-  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
-</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
-  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
-
-  <h2>Schritt 3 · <span lang="en">Git</span> installieren</h2>
-  <p class="cap">Hier geht es nur um die Installation – die Einführung in <span lang="en">Git</span> folgt später.</p>
+  <hr>
+  <h2>Schritt 2 · <span lang="en">Git</span> installieren</h2>
+  <p class="cap">Hier geht es nur um die Installation – die Einführung in <span lang="en">Git</span> folgt später. Auf <span lang="en">Windows</span> kommt mit <span lang="en">Git</span> auch <span class="hl" lang="en">Git Bash</span> – die brauchen wir gleich in <span lang="en">VS Code</span>.</p>
 
   <section class="grid">
     <article class="card" style="--c:var(--c3)">
-      <h3><span class="num">3a</span><span lang="en">Windows</span></h3>
+      <h3><span class="num">2a</span><span lang="en">Windows</span></h3>
       <p class="sub">Installer von der Website</p>
       <ol>
         <li>Öffne <a class="link" href="https://git-scm.com" target="_blank" rel="noopener noreferrer">git-scm.com<span class="sr-only"> (öffnet in neuem Tab)</span></a>.</li>
         <li>Lade den <span lang="en">Windows</span>-Installer herunter.</li>
         <li>Klicke immer auf <span class="hl" lang="en">Next</span>. Die Standardeinstellungen passen.</li>
-        <li>Prüfen in <span lang="en">PowerShell</span>: <span class="code">git --version</span></li>
+        <li>Prüfen: <span class="code">git --version</span></li>
       </ol>
     </article>
     <article class="card" style="--c:var(--c5)">
-      <h3><span class="num">3b</span><span lang="en">macOS</span></h3>
+      <h3><span class="num">2b</span><span lang="en">macOS</span></h3>
       <p class="sub">Zwei Wege</p>
       <ol>
         <li>Mit <span lang="en">Homebrew</span>: <span class="code">brew install git</span></li>
@@ -288,7 +272,93 @@ a:focus:not(:focus-visible){outline:none}
     <strong>Tipp:</strong> Steht eine Versionsnummer da, ist <span lang="en">Git</span> installiert.
   </div>
 
-  <hr>
+  <div class="pageno">Seite 1 / 6</div>
+</main>
+
+<!-- ============ SEITE 2 ============ -->
+<section class="sheet" aria-label="Seite 2">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <h2>Schritt 3 · <span lang="en">Visual Studio Code</span> installieren</h2>
+  <section class="grid one">
+    <article class="card" style="--c:var(--c1)">
+      <h3><span class="num">3</span><span lang="en">Visual Studio Code</span> (<span lang="en">VS Code</span>)</h3>
+      <p class="sub">Kostenloser Code-Editor + <span lang="en">Astro</span>-Extension + Terminal</p>
+      <ol>
+        <li>Öffne die Download-Seite:
+          <a class="link" href="https://code.visualstudio.com/download" target="_blank" rel="noopener noreferrer">code.visualstudio.com/download<span class="sr-only"> (öffnet in neuem Tab)</span></a>
+        </li>
+        <li>Lade den passenden Installer für dein Betriebssystem (<span lang="en">Windows</span> oder <span lang="en">macOS</span>) herunter.</li>
+        <li>Führe die Installation mit den Standardeinstellungen durch und öffne <span lang="en">VS Code</span> einmal zum Testen.</li>
+      </ol>
+    </article>
+  </section>
+
+  <h3 style="margin-top:18px">Extension <span lang="en">Astro</span> installieren</h3>
+  <p class="cap">Links in der Aktivitätsleiste: Symbol <span class="hl" lang="en">Extensions</span> (vier Quadrate)</p>
+  <section class="grid one">
+    <article class="card" style="--c:var(--c6)">
+      <h3><span class="num">3b</span><span lang="en">Astro</span>-Plugin</h3>
+      <p class="sub">Syntax-Highlighting &amp; Hilfe für <span class="code">.astro</span>-Dateien</p>
+      <ol>
+        <li>Klicke links auf das <span class="hl" lang="en">Extensions</span>-Symbol (siehe Screenshot).</li>
+        <li>Tippe in die Suche <span class="code">astro</span>.</li>
+        <li>Wähle die offizielle Extension <span class="hl" lang="en">Astro</span> und klicke auf <span class="hl" lang="en">Install</span>.</li>
+      </ol>
+    </article>
+  </section>
+
+  <figure class="shot icon" style="--c:var(--c6)">
+    <img src="assets/setup/vscode-extensions-icon.png" alt="VS Code Aktivitätsleiste: Symbol Extensions (vier Quadrate, eines gedreht)" width="64" height="66" loading="lazy">
+    <figcaption>Hier klicken → <span lang="en">Extensions</span> · dann <span class="code">astro</span> suchen · <span lang="en">Install</span></figcaption>
+  </figure>
+
+  <h3 style="margin-top:18px">Terminal in <span lang="en">VS Code</span> öffnen</h3>
+  <p class="cap">Menü oben: <span class="code">Terminal → New Terminal</span> (oder Tastenkürzel)</p>
+
+  <figure class="shot" style="--c:var(--c2)">
+    <img src="assets/setup/vscode-new-terminal.png" alt="VS Code Menü Terminal mit Eintrag New Terminal und Tastenkürzel" width="588" height="126" loading="lazy">
+    <figcaption><span lang="en">Terminal</span> → <span lang="en">New Terminal</span></figcaption>
+  </figure>
+
+  <div class="note">
+    <strong>Merke dir — <span lang="en">Windows</span>: <span lang="en">Git Bash</span> statt <span lang="en">PowerShell</span></strong>
+    <ul>
+      <li>Unsere Befehle nutzen <span class="hl">Linux-/Unix-Syntax</span> (wie auf dem Mac).</li>
+      <li>In <span lang="en">PowerShell</span> wirken manche Befehle anders und erzeugen oft Windows-Probleme.</li>
+      <li>Im Terminal-Panel: klicke auf den kleinen <span class="hl">Pfeil (Chevron) ▼</span> neben dem <span class="code">+</span> und wähle <span class="hl" lang="en">Git Bash</span> (nicht <span lang="en">PowerShell</span>).</li>
+      <li>Optional: <span lang="en">Select Default Profile</span> → <span lang="en">Git Bash</span>, dann bleibt es so.</li>
+    </ul>
+  </div>
+
+  <div class="termbar" role="img" aria-label="Terminal-Leiste: Plus-Button und hervorgehobener Chevron zum Profil wählen">
+    <span class="lbl">Terminal-Leiste:</span>
+    <span class="plus" aria-hidden="true">+</span>
+    <span class="chev" aria-hidden="true">▼</span>
+    <span class="lbl">← Chevron · hier <span lang="en">Git Bash</span> wählen</span>
+  </div>
+
+  <div class="tip">
+    <strong>Tipp:</strong> Auf dem Mac reicht das normale Terminal (<span lang="en">zsh</span>) – dort ist die Syntax bereits Linux-ähnlich.
+  </div>
+
+  <div class="pageno">Seite 2 / 6</div>
+</section>
+
+<!-- ============ SEITE 3 ============ -->
+<section class="sheet" aria-label="Seite 3">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
   <h2>Schritt 4 · <span lang="en">GitHub</span>-Account erstellen</h2>
   <section class="grid one">
     <article class="card" style="--c:var(--c2)">
@@ -307,18 +377,7 @@ a:focus:not(:focus-visible){outline:none}
     <strong>Tipp:</strong> Merke dir deine <span lang="en">GitHub</span>-Anmeldedaten und deinen Benutzernamen – beides brauchen wir zu Beginn der Projektwoche.
   </div>
 
-  <div class="pageno">Seite 2 / 6</div>
-</section>
-
-<!-- ============ SEITE 3 ============ -->
-<section class="sheet" aria-label="Seite 3">
-  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
-  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
-  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
-  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
-</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
-  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
-
+  <hr>
   <h2>Schritt 5 · Eigenes <span lang="en">Repository</span> aus Vorlage erstellen</h2>
   <p class="cap">Deine persönliche Kopie des <span lang="en">Astro</span>-CV-Templates auf <span lang="en">GitHub</span></p>
 
@@ -347,7 +406,18 @@ a:focus:not(:focus-visible){outline:none}
     <strong>Tipp:</strong> Mit <span lang="en">Use this template</span> bekommst du eine saubere eigene Kopie der Vorlage unter deinem eigenen Benutzernamen. Wähle <span lang="en">Public</span>, damit das Klonen im nächsten Schritt ohne Anmeldung klappt und spätere Website-Veröffentlichungen problemlos funktionieren.
   </div>
 
-  <hr>
+  <div class="pageno">Seite 3 / 6</div>
+</section>
+
+<!-- ============ SEITE 4 ============ -->
+<section class="sheet" aria-label="Seite 4">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
   <h2>Schritt 6 · Dein <span lang="en">Repository</span> klonen (<span class="code">git clone</span>)</h2>
   <section class="grid one">
     <article class="card" style="--c:var(--c5)">
@@ -356,7 +426,7 @@ a:focus:not(:focus-visible){outline:none}
       <ol>
         <li>Öffne <strong>dein neu erstelltes Repository</strong> auf <span lang="en">GitHub</span> (unter deinem Benutzernamen).</li>
         <li>Klicke auf den grünen Button <span class="hl" lang="en">Code</span> und kopiere die <span class="hl">HTTPS-URL</span> (endet auf <span class="code">.git</span>).</li>
-        <li>Öffne in <span lang="en">VS Code</span> ein Terminal (<span class="code">Terminal → New Terminal</span>) und wechsle in deinen gewünschten Ordner (z.&nbsp;B. <span class="code">cd Desktop</span> oder <span class="code">cd Documents</span>).</li>
+        <li>Öffne in <span lang="en">VS Code</span> ein Terminal (<span class="code">Terminal → New Terminal</span>; auf <span lang="en">Windows</span>: <span class="hl" lang="en">Git Bash</span>) und wechsle in deinen gewünschten Ordner (z.&nbsp;B. <span class="code">cd Desktop</span> oder <span class="code">cd Documents</span>).</li>
         <li>Führe <span class="code">git clone</span> mit deiner kopierten URL aus und wechsle in den von <span lang="en">Git</span> erstellten Ordner:</li>
       </ol>
     </article>
@@ -374,18 +444,7 @@ a:focus:not(:focus-visible){outline:none}
     <strong>Tipp:</strong> Öffne den heruntergeladenen Ordner anschließend in <span lang="en">VS Code</span> (<span class="code">File → Open Folder…</span> oder <span class="code">code .</span> im Terminal).
   </div>
 
-  <div class="pageno">Seite 3 / 6</div>
-</section>
-
-<!-- ============ SEITE 4 ============ -->
-<section class="sheet" aria-label="Seite 4">
-  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
-  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
-  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
-  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
-</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
-  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
-
+  <hr>
   <h2>Schritt 7 · Projekt lokal starten</h2>
   <section class="grid one">
     <article class="card" style="--c:var(--c1)">
@@ -403,7 +462,18 @@ a:focus:not(:focus-visible){outline:none}
   <pre class="codeblock" data-lang="Terminal" style="--c:var(--c1)"><span class="k">npm</span> <span class="fn">install</span>
 <span class="k">npm</span> <span class="fn">run</span> dev</pre>
 
-  <hr>
+  <div class="pageno">Seite 4 / 6</div>
+</section>
+
+<!-- ============ SEITE 5 ============ -->
+<section class="sheet" aria-label="Seite 5">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
   <h2>Schritt 8 · Erste Änderung machen &amp; committen</h2>
   <section class="grid one">
     <article class="card" style="--c:var(--c4)">
@@ -427,18 +497,7 @@ a:focus:not(:focus-visible){outline:none}
     <span class="code">git config --global user.email "deine@email.at"</span> aus und wiederhole danach <span class="code">git commit</span>.
   </div>
 
-  <div class="pageno">Seite 4 / 6</div>
-</section>
-
-<!-- ============ SEITE 5 ============ -->
-<section class="sheet" aria-label="Seite 5">
-  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
-  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
-  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
-  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
-</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
-  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
-
+  <hr>
   <h2>Schritt 9 · Änderungen auf <span lang="en">GitHub</span> hochladen (<span class="code">git push</span>)</h2>
   <section class="grid one">
     <article class="card" style="--c:var(--c3)">
@@ -474,7 +533,8 @@ a:focus:not(:focus-visible){outline:none}
   <h2>Zusammenfassung</h2>
   <p class="cap">Die neun Schritte auf einen Blick</p>
 
-  <span class="cloud"><span lang="en">VS Code</span> + <span lang="en">Node.js</span> + <span lang="en">Git</span></span>
+  <span class="cloud"><span lang="en">Node.js</span> + <span lang="en">Git</span> + <span lang="en">VS Code</span></span>
+  <span class="cloud"><span lang="en">Astro</span>-Extension &amp; <span lang="en">Git Bash</span> (<span lang="en">Windows</span>)</span>
   <span class="cloud"><span lang="en">GitHub</span>-Account &amp; <span lang="en">Template</span></span>
   <span class="cloud"><span lang="en">git clone</span> → lokal starten</span>
   <span class="cloud">Ändern → <span lang="en">Commit</span> → <span lang="en">Push</span></span>
@@ -482,7 +542,8 @@ a:focus:not(:focus-visible){outline:none}
   <div class="note">
     <strong>Checkliste vor dem Start:</strong>
     <ul class="check">
-      <li><span lang="en">VS Code</span>, <span lang="en">Node.js</span> (<span class="code">node -v</span>) und <span lang="en">Git</span> (<span class="code">git --version</span>) funktionieren</li>
+      <li><span lang="en">Node.js</span> (<span class="code">node -v</span>), <span lang="en">Git</span> (<span class="code">git --version</span>) und <span lang="en">VS Code</span> funktionieren</li>
+      <li><span lang="en">Astro</span>-Extension installiert; auf <span lang="en">Windows</span>: Terminal = <span lang="en">Git Bash</span></li>
       <li><span lang="en">GitHub</span>-Account erstellt &amp; eigenes <span lang="en">Repository</span> aus <span class="code">astro-beginner-cv</span> angelegt</li>
       <li>Repository lokal geklont (<span class="code">git clone</span>) und auf <span class="code">localhost:4321</span> gestartet</li>
       <li>Erste kleine Änderung gemacht, mit <span class="code">git commit</span> gespeichert und per <span class="code">git push</span> hochgeladen</li>
@@ -492,9 +553,11 @@ a:focus:not(:focus-visible){outline:none}
   <hr>
   <h2>Glossar</h2>
   <div class="gloss">
-    <div style="--c:var(--c1)"><b><span lang="en">VS Code</span>:</b> Kostenloser Editor zum Schreiben und Bearbeiten von Code.</div>
     <div style="--c:var(--c4)"><b><span lang="en">Node.js</span>:</b> Laufzeitumgebung, mit der du <span lang="en">JavaScript</span>-Tools wie <span lang="en">npm</span> nutzen kannst.</div>
     <div style="--c:var(--c3)"><b><span lang="en">Git</span>:</b> Tool, das Änderungen an Dateien speichert und Versionen vergleicht.</div>
+    <div style="--c:var(--c1)"><b><span lang="en">VS Code</span>:</b> Kostenloser Editor zum Schreiben und Bearbeiten von Code.</div>
+    <div style="--c:var(--c6)"><b><span lang="en">Extension</span>:</b> Zusatz-Plugin für <span lang="en">VS Code</span> (z.&nbsp;B. <span lang="en">Astro</span>).</div>
+    <div style="--c:var(--c5)"><b><span lang="en">Git Bash</span>:</b> Terminal mit Linux-Syntax unter <span lang="en">Windows</span> – vermeidet <span lang="en">PowerShell</span>-Probleme.</div>
     <div style="--c:var(--c2)"><b><span lang="en">GitHub</span>:</b> Online-Plattform, auf der <span lang="en">Git</span>-Projekte liegen und geteilt werden.</div>
     <div style="--c:var(--c6)"><b><span lang="en">Repository</span>:</b> Projektordner mit Code und <span lang="en">Git</span>-Verlauf (kurz: <span lang="en">Repo</span>).</div>
     <div style="--c:var(--c5)"><b><span lang="en">Template</span>:</b> Fertige Vorlage, aus der du dein eigenes <span lang="en">Repository</span> erstellst.</div>
