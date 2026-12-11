@@ -46,6 +46,8 @@ nav.crumb a:hover{text-decoration-thickness:2px}
   padding:14px 16px;background:color-mix(in srgb,var(--c) 5%,white);overflow-wrap:anywhere;max-width:100%;min-width:0}
 .card::before{content:"";position:absolute;top:-9px;right:18px;width:54px;height:16px;
   background:color-mix(in srgb,var(--c) 45%,white);opacity:.8;transform:rotate(4deg);border-radius:2px}
+/* „gilt für alle“: Washi-Tape gelb (Surligneur) */
+.card[style*="--all"]::before{background:var(--highlight);opacity:.9}
 .card h2,.card h3{margin:0 0 4px;font-family:var(--font-title);font-size:1.05rem;background:none;padding:0;display:block}
 .card .sub{font-family:var(--font-hand);font-size:1.15rem;color:color-mix(in srgb,var(--c) 38%,#14141f);margin:0 0 8px;overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}
 .num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;padding:0;border-radius:50%;box-sizing:border-box;font-family:var(--font-title);font-size:.82rem;font-weight:700;line-height:1;letter-spacing:0;text-align:center;background:color-mix(in srgb,var(--c) 18%,white);color:var(--ink);border:2px solid var(--c);margin-right:6px}
@@ -53,6 +55,10 @@ nav.crumb a:hover{text-decoration-thickness:2px}
 .card li{margin:6px 0}
 .card li::before{content:"✓ ";color:color-mix(in srgb,var(--c) 38%,#14141f);font-weight:700}
 .card.dont li::before{content:"✗ ";color:color-mix(in srgb,var(--c) 42%,#14141f)}
+.card li.pro::before{content:"✓ ";color:var(--c1)}
+.card li.con::before{content:"✗ ";color:var(--c6)}
+.card li.pro .lbl{color:var(--c1);font-family:var(--font-title);font-weight:700}
+.card li.con .lbl{color:var(--c6);font-family:var(--font-title);font-weight:700}
 .card ol{padding-left:22px;margin:0}
 .card ol li{margin:6px 0}
 .card ol li::before{content:none}
@@ -185,7 +191,7 @@ a:focus:not(:focus-visible){outline:none}
     <span class="chip" style="--c:var(--cursor)"><span class="sw" aria-hidden="true"></span><span lang="en">Cursor</span></span>
     <span class="chip" style="--c:var(--claude)"><span class="sw" aria-hidden="true"></span><span lang="en">Claude</span></span>
     <span class="chip" style="--c:var(--codex)"><span class="sw" aria-hidden="true"></span><span lang="en">Codex</span></span>
-    <span class="chip" style="--c:var(--all)"><span class="sw" aria-hidden="true"></span>gilt für alle</span>
+    <span class="chip" style="--c:var(--all)"><span class="sw" style="background:var(--highlight)" aria-hidden="true"></span>gilt für alle</span>
   </div>
 
 
@@ -221,49 +227,87 @@ a:focus:not(:focus-visible){outline:none}
   <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
 
   <h2>1 · How to prompt</h2>
-  <p class="cap">Drei Kernregeln — Chat &amp; <span lang="en">IDE</span></p>
+  <p class="cap">Zuerst: wo arbeitet der Agent? Dann: drei Kernregeln</p>
+
+  <p class="lead">Du kannst die KI im <span class="hl">Browser</span> neben dem Editor nutzen
+    (<span lang="en">ChatGPT</span>, Claude.ai …) oder <span class="hl">in der <span lang="en">IDE</span></span>
+    (<span lang="en">Cursor</span>, <span lang="en">Claude Code</span>, <span lang="en">Codex</span> …). Gleiche Prompt-Ideen — anderer Arbeitsplatz.</p>
 
   <section class="grid">
     <article class="card" style="--c:var(--all)">
-      <h3><span class="num">1</span>Kontext geben</h3>
-      <p class="sub">giving context</p>
+      <h3>Agent im Browser</h3>
+      <p class="sub">neben der <span lang="en">IDE</span> · Tab / Fenster</p>
       <ul>
-        <li>Was baust du? Welches Ziel?</li>
-        <li>Relevante Dateien öffnen / markieren.</li>
-        <li>Die KI soll im Projekt nachschauen dürfen.</li>
+        <li class="pro"><span class="lbl">Vorteil:</span> schnell starten, kein Setup, gut für Ideen &amp; Erklären</li>
+        <li class="pro"><span class="lbl">Vorteil:</span> getrennt vom Code — weniger „versehentlich ändern“</li>
+        <li class="con"><span class="lbl">Nachteil:</span> kein Projekt-Kontext — keine Dateien, keine <span lang="en">Rules</span></li>
+        <li class="con"><span class="lbl">Nachteil:</span> Projekt-Details fehlen, außer du fügst sie ein</li>
+        <li class="con"><span class="lbl">Nachteil:</span> umständlich für große Umbauten / viele Dateien</li>
       </ul>
     </article>
     <article class="card" style="--c:var(--all)">
-      <h3><span class="num">2</span>Spezifisch sein</h3>
-      <p class="sub">being specific</p>
+      <h3>Agent in der <span lang="en">IDE</span></h3>
+      <p class="sub">im Projekt · Diff &amp; Dateien</p>
       <ul>
-        <li>Klar sagen, was rauskommen soll.</li>
-        <li>Grenze: „nur Hover“, „kurzer Diff“.</li>
-        <li>Unklar = ungenaues Ergebnis.</li>
-      </ul>
-    </article>
-    <article class="card" style="--c:var(--all)">
-      <h3><span class="num">3</span>Neuer Chat = neuer Task</h3>
-      <p class="sub">start new conversation</p>
-      <ul>
-        <li>Spart Tokens / hält den Kontext sauber.</li>
-        <li>Gemischte Themen → ungenaue Antworten.</li>
-        <li>Ein Thema pro Chat.</li>
+        <li class="pro"><span class="lbl">Vorteil:</span> Projekt-Kontext — Dateien, oft auch <span lang="en">Rules</span></li>
+        <li class="pro"><span class="lbl">Vorteil:</span> Tabs, Markierung, lokaler Diff</li>
+        <li class="pro"><span class="lbl">Vorteil:</span> schneller vom Prompt zum Commit</li>
+        <li class="con"><span class="lbl">Nachteil:</span> kann sich im Kontext verlieren (zu viele Dateien)</li>
+        <li class="con"><span class="lbl">Nachteil:</span> Tokens verbrennen oft schneller als im Browser</li>
+        <li class="con"><span class="lbl">Nachteil:</span> Auto / ohne Review → Risiko für Bugs</li>
       </ul>
     </article>
   </section>
 
-  <div class="note" style="border-color:var(--all)">
-    <strong>Merke dir:</strong>
-    <ul>
-      <li>Mixst du Kontexte (Feature A + Bug B + Deploy), wird das Ergebnis ungenau.</li>
-      <li>Kleine Tasks → kleine <span lang="en">Commits</span> — je kleiner, desto präziser.</li>
-      <li>Immer Zeile für Zeile reviewen — du entscheidest und testest.</li>
-    </ul>
+  <div class="rule" style="--c:var(--all)">
+    <strong>Goldene Regel:</strong> Beide Orte nutzen — je nach Bedarf.
+    Begrenzen durch gutes Prompten: klar, klein, <span class="code">@</span> nur Nötiges, neuer Chat pro Task.
   </div>
 
-  <div class="rule" style="--c:var(--all)">
-    <strong>Goldene Regel:</strong> KI vorschlagen lassen — <span class="hl">du</span> entscheidest und testest.
+  <div class="tip" style="--c:var(--all)">
+    <strong>Tipp:</strong> Ideen / Formulieren → oft Browser.
+    Code im Repo → <span lang="en">IDE</span> + Diff reviewen.
+  </div>
+
+  <h3>Drei Kernregeln</h3>
+  <section class="grid three">
+    <article class="card" style="--c:var(--all)">
+      <h3><span class="num">1</span>Kontext</h3>
+      <p class="sub">giving context</p>
+      <ul>
+        <li>Ziel nennen</li>
+        <li>Relevante Dateien: oft mit <span class="code">@</span></li>
+        <li>Oder öffnen / markieren / einfügen</li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--all)">
+      <h3><span class="num">2</span>Spezifisch</h3>
+      <p class="sub">being specific</p>
+      <ul>
+        <li>Klar sagen, was raus soll</li>
+        <li>Grenze: „nur Hover“</li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--all)">
+      <h3><span class="num">3</span>Neuer Chat</h3>
+      <p class="sub">neuer Task</p>
+      <ul>
+        <li>Ein Thema pro Chat</li>
+        <li>Spart Tokens</li>
+      </ul>
+    </article>
+  </section>
+
+  <pre class="codeblock" data-lang="Kontext · @" style="--c:var(--all);min-height:6.5rem"><span class="cm"># In Cursor / vielen IDEs: Datei oder Ordner anhängen</span>
+@Pill.astro Mach den Hover gelb — nur Hover, kurzer Diff.</pre>
+
+  <div class="tip" style="--c:var(--all)">
+    <strong>Tipp · <span class="code">@</span>:</strong> Tippe <span class="code">@</span>, wähle Datei / Ordner / Docs.
+    So hängt die KI den echten Code an — ohne Copy-Paste.
+  </div>
+
+  <div class="note" style="border-color:var(--all)">
+    <strong>Merke dir:</strong> KI vorschlagen lassen — <span class="hl">du</span> entscheidest und testest.
   </div>
 
   <div class="pageno">Seite 2 / 12</div>
@@ -277,44 +321,16 @@ a:focus:not(:focus-visible){outline:none}
 </svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
   <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
 
-  <h2>2 · Chat normal vs <span lang="en">IDE</span></h2>
-  <p class="cap">Gleicher KI-Kopf — anderer Arbeitsplatz</p>
-
-  <section class="grid">
-    <article class="card" style="--c:var(--all)">
-      <h3>Normaler Chat</h3>
-      <p class="sub"><span lang="en">ChatGPT</span> · Claude.ai · Browser</p>
-      <ul>
-        <li>Kein Projekt auf der Festplatte — du kopierst Text rein.</li>
-        <li>Sieht deine Dateien nicht, außer du fügst sie ein.</li>
-        <li>Gut für Ideen, Erklären, Formulieren, Lernen.</li>
-        <li>Schlecht für große Umbauten im Repo.</li>
-      </ul>
-    </article>
-    <article class="card" style="--c:var(--all)">
-      <h3>In der <span lang="en">IDE</span></h3>
-      <p class="sub"><span lang="en">Cursor</span> · <span lang="en">Claude Code</span> · <span lang="en">Codex</span> · Copilot</p>
-      <ul>
-        <li>Kann das Projekt lesen, suchen, Dateien ändern.</li>
-        <li>Sieht oft offene Tabs, Markierung, lokalen Diff.</li>
-        <li>Gut für Code bauen, Bugs, Refactor im Repo.</li>
-        <li>Du reviewst jeden Diff — nichts blind übernehmen.</li>
-      </ul>
-    </article>
-  </section>
+  <h2>2 · Chat normal vs <span lang="en">IDE</span> · Rules</h2>
+  <p class="cap">Kurz erinnern — Details zu Vor- / Nachteilen → Kapitel 1</p>
 
   <div class="note" style="border-color:var(--all)">
     <strong>Merke dir:</strong>
     <ul>
-      <li>Normaler Chat = Gespräch über Code (du lieferst den Kontext).</li>
-      <li><span lang="en">IDE</span> = Arbeit <span class="hl">im</span> Projekt (die KI darf Dateien nutzen).</li>
-      <li>Gleiche Prompt-Regeln — aber in der <span lang="en">IDE</span> zählt der echte Code-Kontext.</li>
+      <li>Browser-Chat = Gespräch <span class="hl">über</span> Code (du lieferst den Kontext).</li>
+      <li><span lang="en">IDE</span>-Agent = Arbeit <span class="hl">im</span> Projekt (Dateien lesen / ändern).</li>
+      <li>Gleiche Prompt-Regeln — in der <span lang="en">IDE</span> zählt der echte Code-Kontext.</li>
     </ul>
-  </div>
-
-  <div class="tip" style="--c:var(--all)">
-    <strong>Tipp:</strong> Fragen / Brainstorm → oft normaler Chat.
-    Dateien ändern → <span lang="en">IDE</span> (und passende Datei offen halten).
   </div>
 
   <hr>
