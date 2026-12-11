@@ -122,8 +122,12 @@ a.link{color:var(--link);font-weight:700;text-decoration:underline wavy var(--li
   body{background:#fff;padding:0}
   .sheet{box-shadow:none;margin:0;min-height:auto;break-after:page;border-radius:0}
   .sheet:last-of-type{break-after:auto}
-  .card,.note,.tip,.rule,pre,.cells,.flow{break-inside:avoid}
+  .card,.note,.tip,.rule,pre,.cells,.flow,.gloss div{break-inside:avoid}
 }
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px 18px;margin-top:12px}
+.gloss div{padding:8px 12px;border-left:5px solid var(--c);border-radius:6px;
+  background:color-mix(in srgb,var(--c) 5%,white);font-size:1rem}
+.gloss b{font-family:var(--font-title);font-size:.95rem}
 
 /* === a11y === */
 a{color:var(--link)}
@@ -222,7 +226,7 @@ a:focus:not(:focus-visible){outline:none}
 <span class="k">let</span> punkte = <span class="nu">0</span>;          <span class="cm">// Startwert</span>
 punkte = punkte + <span class="nu">10</span>;      <span class="cm">// jetzt: 10</span></pre>
   <p class="cap">↑ <span class="code">name</span> bleibt fest, <span class="code">punkte</span> darf wachsen.</p>
-  <div class="pageno">Seite 1 / 8</div>
+  <div class="pageno">Seite 1 / 9</div>
 </main>
 
 <!-- ============ SEITE 2 ============ -->
@@ -291,7 +295,7 @@ punkte = punkte + <span class="nu">10</span>;      <span class="cm">// jetzt: 10
   <div class="tip">
     <strong>Boolean im Einsatz:</strong> Wird oft für <span class="hl">Schalter</span> oder <span class="hl">Prüfungen</span> genutzt – z. B. „ist der Nutzer angemeldet?“
   </div>
-  <div class="pageno">Seite 2 / 8</div>
+  <div class="pageno">Seite 2 / 9</div>
 </section>
 
 <!-- ============ SEITE 3 ============ -->
@@ -339,7 +343,7 @@ punkte = punkte + <span class="nu">10</span>;      <span class="cm">// jetzt: 10
     <span class="code">&lt;=</span> kleiner oder gleich ·
     <span class="code">===</span> genau gleich (Wert <em>und</em> Typ)
   </div>
-  <div class="pageno">Seite 3 / 8</div>
+  <div class="pageno">Seite 3 / 9</div>
 </section>
 
 <!-- ============ SEITE 4 ============ -->
@@ -354,6 +358,26 @@ punkte = punkte + <span class="nu">10</span>;      <span class="cm">// jetzt: 10
   <p style="text-align:center"><span class="tag">3. Wiederverwendbare Code-Blöcke</span></p>
 
   <p class="lead">Eine Funktion ist wie ein <span class="hl">kleines Werkzeug</span> oder ein <span class="hl">Rezept</span>. Du schreibst den Code einmal auf und kannst ihn beliebig oft aufrufen – ohne ihn neu zu schreiben.</p>
+
+  <p style="margin:10px 0 0">Es gibt <span class="hl">zwei Arten</span>:</p>
+  <section class="grid">
+    <article class="card" style="--c:var(--c5)">
+      <h2><span class="num">1</span>Fertige Funktionen</h2>
+      <p class="sub">schon eingebaut</p>
+      <ul>
+        <li>JavaScript liefert sie mit – du rufst sie nur auf.</li>
+        <li>Beispiele: <span class="code">console.log</span>, <span class="code">alert</span>, <span class="code">setTimeout</span></li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--c1)">
+      <h2><span class="num">2</span>Eigene Funktionen</h2>
+      <p class="sub">selbst geschrieben</p>
+      <ul>
+        <li>Du definierst Name und Inhalt selbst.</li>
+        <li>Danach rufst du sie auf wie die fertigen.</li>
+      </ul>
+    </article>
+  </section>
 
   <h3>A) Die Funktion definieren</h3>
   <p class="cap">Das Rezept schreiben</p>
@@ -389,7 +413,44 @@ punkte = punkte + <span class="nu">10</span>;      <span class="cm">// jetzt: 10
 
 <span class="k">const</span> summe = <span class="fn">addiere</span>(<span class="nu">2</span>, <span class="nu">3</span>);   <span class="cm">// summe ist 5</span>
 <span class="fn">console.log</span>(summe * <span class="nu">10</span>);        <span class="cm">// 50</span></pre>
-  <div class="pageno">Seite 4 / 8</div>
+
+  <h3>D) <span lang="en">Arrow Function</span> (Pfeilfunktion)</h3>
+  <p class="cap">Die moderne Kurzschreibweise</p>
+  <p style="margin:4px 0 0">Statt <span class="code">function</span> kannst du eine Funktion mit einem <span class="hl">Pfeil</span> <span class="code">=&gt;</span> schreiben. Oft speichert man sie in einer Variable mit <span class="code">const</span>:</p>
+  <pre class="codeblock" data-lang="JavaScript"><span class="cm">// klassisch</span>
+<span class="k">function</span> <span class="fn">addiere</span>(a, b) {
+  <span class="k">return</span> a + b;
+}
+
+<span class="cm">// Arrow Function – gleiche Idee, kürzer</span>
+<span class="k">const</span> addiere = (a, b) =&gt; {
+  <span class="k">return</span> a + b;
+};
+
+<span class="cm">// noch kürzer: eine Zeile = return ist automatisch</span>
+<span class="k">const</span> addiere = (a, b) =&gt; a + b;</pre>
+  <section class="grid three">
+    <article class="card" style="--c:var(--c4)">
+      <h2>(a, b)</h2>
+      <ul><li>Die <span class="hl">Parameter</span> – wie bei der klassischen Funktion.</li></ul>
+    </article>
+    <article class="card" style="--c:var(--c5)">
+      <h2>=&gt;</h2>
+      <ul><li>Der <span class="hl">Pfeil</span>: „nimm die Parameter und führe das hier aus.“</li></ul>
+    </article>
+    <article class="card" style="--c:var(--c6)">
+      <h2>Kurzform</h2>
+      <ul><li>Ohne <span class="code">{ }</span>: das Ergebnis wird <span class="hl">automatisch zurückgegeben</span>.</li></ul>
+    </article>
+  </section>
+  <div class="note">
+    <strong>Merke dir:</strong> <span lang="en">Arrow Functions</span> machen dasselbe wie normale Funktionen – sie sind nur oft <span class="hl">kürzer</span>. Man nutzt sie auch <span class="hl">ohne Namen</span>: der Code läuft direkt dort, wo man ihn braucht (Timer, Listen, …), ohne extra Funktion wie <span class="code">begruesseNutzer</span> anzulegen.
+  </div>
+  <pre class="codeblock" data-lang="JavaScript"><span class="cm">// anonym: kein Funktionsname – Code läuft nach 2 Sekunden</span>
+<span class="fn">setTimeout</span>(() =&gt; {
+  <span class="fn">console.log</span>(<span class="st">"Fertig!"</span>);
+}, <span class="nu">2000</span>);</pre>
+  <div class="pageno">Seite 4 / 9</div>
 </section>
 
 <!-- ============ SEITE 5 ============ -->
@@ -441,7 +502,7 @@ punkte = punkte + <span class="nu">10</span>;      <span class="cm">// jetzt: 10
   <pre class="codeblock out" data-lang="Konsole">Durchlauf Nummer: 1
 Durchlauf Nummer: 2
 Durchlauf Nummer: 3</pre>
-  <div class="pageno">Seite 5 / 8</div>
+  <div class="pageno">Seite 5 / 9</div>
 </section>
 
 <!-- ============ SEITE 6 ============ -->
@@ -506,7 +567,7 @@ Durchlauf Nummer: 3</pre>
       <li>Objekt = Eigenschaften in <span class="code">{ }</span>, Zugriff über den Namen</li>
     </ul>
   </div>
-  <div class="pageno">Seite 6 / 8</div>
+  <div class="pageno">Seite 6 / 9</div>
 </section>
 
 <!-- ============ SEITE 7 ============ -->
@@ -561,7 +622,7 @@ knopf.<span class="fn">addEventListener</span>(<span class="st">"click"</span>, 
       <ul><li>Die <span class="hl">Funktion</span>, die dann läuft</li></ul>
     </article>
   </section>
-  <div class="pageno">Seite 7 / 8</div>
+  <div class="pageno">Seite 7 / 9</div>
 </section>
 
 <!-- ============ SEITE 8 ============ -->
@@ -626,17 +687,40 @@ meldung.textContent = <span class="st">"Bitte gib eine E-Mail-Adresse ein."</spa
     </article>
   </section>
 
+  <div class="pageno">Seite 8 / 9</div>
+</section>
+
+<!-- ============ SEITE 9 ============ -->
+<section class="sheet" aria-label="Seite 9">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <h2>Zusammenfassung &amp; Glossar</h2>
+  <p style="text-align:center"><span class="tag">Zum Merken</span></p>
+
   <p style="margin:18px 0 4px"><span class="tag">Zusammenfassung</span></p>
   <span class="cloud">let / const = Werte merken</span>
   <span class="cloud">if / else = entscheiden</span>
-  <span class="cloud">function = ausführen</span>
+  <span class="cloud">function / =&gt; = ausführen</span>
   <span class="cloud">for = wiederholen</span>
   <span class="cloud">[ ] Liste · { } Objekt = Daten sammeln</span>
   <span class="cloud">HTML-Brücke = Inhalte ändern</span>
   <span class="cloud">Events = reagieren</span>
 
   <div class="banner">Merken · Entscheiden · Wiederholen · Reagieren</div>
-  <div class="pageno">Seite 8 / 8</div>
+
+  <h2>Glossar</h2>
+  <div class="gloss">
+    <div style="--c:var(--c2)"><b><span class="code">console.log</span>:</b> Fertige Funktion. Schreibt eine Meldung in die <span class="hl">Konsole</span> (zum Testen und Debuggen).</div>
+    <div style="--c:var(--c3)"><b><span class="code">alert</span>:</b> Fertige Funktion. Zeigt ein kleines <span class="hl">Popup-Fenster</span> mit Text im Browser.</div>
+    <div style="--c:var(--c5)"><b><span class="code">setTimeout</span>:</b> Fertige Funktion. Führt Code <span class="hl">nach einer Wartezeit</span> aus (Millisekunden).</div>
+    <div style="--c:var(--c1)"><b>Funktion:</b> Wiederverwendbarer Code-Block. Fertig eingebaut oder <span class="hl">selbst definiert</span>.</div>
+    <div style="--c:var(--c4)"><b><span lang="en">Arrow Function</span>:</b> Kurzschreibweise mit <span class="code">=&gt;</span>. Oft <span class="hl">ohne eigenen Namen</span>.</div>
+  </div>
+  <div class="pageno">Seite 9 / 9</div>
 </section>
 
 </body>
