@@ -621,7 +621,7 @@ Kurzes Diff, bitte erklären.</pre>
   <section class="grid">
     <article class="card" style="--c:var(--claude)">
       <h3><span lang="en">Claude Code</span></h3>
-      <p class="sub">Beispiele</p>
+      <p class="sub">Beispiele · eingebaut</p>
       <ul>
         <li><span class="code">/help</span> · <span class="code">/clear</span></li>
         <li><span class="code">/compact</span> — Kontext zusammenfassen</li>
@@ -631,7 +631,7 @@ Kurzes Diff, bitte erklären.</pre>
     </article>
     <article class="card" style="--c:var(--codex)">
       <h3><span lang="en">OpenAI Codex</span></h3>
-      <p class="sub">Beispiele</p>
+      <p class="sub">Beispiele · eingebaut</p>
       <ul>
         <li><span class="code">/permissions</span> — Freigabe umschalten (Auto / Read-only …)</li>
         <li><span class="code">/status</span> — Workspace / Status anzeigen</li>
@@ -639,30 +639,38 @@ Kurzes Diff, bitte erklären.</pre>
         <li>Weitere: <span class="code">/</span> tippen</li>
       </ul>
     </article>
+  </section>
+
+  <section class="grid one">
     <article class="card" style="--c:var(--cursor)">
-      <h3><span lang="en">Cursor</span></h3>
-      <p class="sub">Beispiele</p>
+      <h3><span lang="en">Cursor</span> · eigene Commands</h3>
+      <p class="sub">Meist selbst anlegen — kaum feste Slash-Befehle wie bei <span lang="en">Claude</span> / <span lang="en">Codex</span></p>
       <ul>
-        <li><span class="code">/</span> tippen — eigene Commands erscheinen</li>
-        <li>Datei: <span class="code">.cursor/commands/*.md</span></li>
-        <li>z.&nbsp;B. <span class="code">/review-code</span> · <span class="code">/create-pr</span></li>
-        <li>z.&nbsp;B. <span class="code">/fix-ts-errors</span> · <span class="code">/commit</span></li>
-        <li>Ohne Slash: normal prompten</li>
+        <li><span class="code">/</span> tippen → deine Commands (+ Skills) erscheinen</li>
+        <li>Datei: <span class="code">.cursor/commands/name.md</span> → Slash <span class="code">/name</span></li>
+        <li>Projekt: <span class="code">.cursor/commands/</span> · persönlich: <span class="code">~/.cursor/commands/</span></li>
+        <li>Inhalt der Datei = der Prompt. Ohne Datei: normal prompten.</li>
+        <li>z.&nbsp;B. <span class="code">/review-code</span> · <span class="code">/create-pr</span> · <span class="code">/compact</span> · <span class="code">/clear</span> — nur wenn du sie speicherst</li>
       </ul>
     </article>
   </section>
 
-  <pre class="codeblock" data-lang="Slash · Beispiele" style="--c:var(--all)"><span class="cm"># Claude — Kontext sparen / Plan:</span>
+  <pre class="codeblock" data-lang="Slash · Beispiele" style="--c:var(--all)"><span class="cm"># Claude — Kontext sparen / Plan (eingebaut):</span>
 /compact focus on API and open bugs
 /plan Add yellow hover to nav pills
 
-<span class="cm"># Codex — Freigabe umschalten:</span>
+<span class="cm"># Codex — Freigabe umschalten (eingebaut):</span>
 /permissions
 
-<span class="cm"># Cursor — eigene Commands (.cursor/commands/):</span>
-/review-code
-/create-pr
-/fix-ts-errors</pre>
+<span class="cm"># Cursor — selbst anlegen (.cursor/commands/compact.md → /compact):</span>
+# Compact
+Fasse den Chat kurz zusammen: Ziel, offen, nächste Schritte.
+Vergiss Neben-Themen. Dann mit wenig Kontext weiter.
+
+<span class="cm"># Cursor — (.cursor/commands/clear.md → /clear):</span>
+# Clear
+Starte mental neu: ignoriere den langen Verlauf.
+Frage kurz nach dem aktuellen Ziel und warte.</pre>
 
   <div class="rule" style="--c:var(--all)">
     <strong>Goldene Regel:</strong> Slash = Abkürzung.
