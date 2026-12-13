@@ -385,7 +385,7 @@ a:focus:not(:focus-visible){outline:none}
   <h2>3 · Do’s &amp; Don’ts</h2>
   <p class="cap">Grün = gut prompten · Rot = besser lassen</p>
 
-  <section class="grid">
+  <section class="grid one">
     <article class="card" style="--c:var(--c1)">
       <h3>Do’s</h3>
       <ul>
@@ -641,11 +641,13 @@ Kurzes Diff, bitte erklären.</pre>
     </article>
     <article class="card" style="--c:var(--cursor)">
       <h3><span lang="en">Cursor</span></h3>
-      <p class="sub">Liste anders</p>
+      <p class="sub">Beispiele</p>
       <ul>
-        <li>Namen variieren (z.&nbsp;B. Befehle für Reviews).</li>
-        <li>Ohne Slash: normal prompten.</li>
-        <li>Eigene Commands / Skills je nach Setup.</li>
+        <li><span class="code">/</span> tippen — eigene Commands erscheinen</li>
+        <li>Datei: <span class="code">.cursor/commands/*.md</span></li>
+        <li>z.&nbsp;B. <span class="code">/review-code</span> · <span class="code">/create-pr</span></li>
+        <li>z.&nbsp;B. <span class="code">/fix-ts-errors</span> · <span class="code">/commit</span></li>
+        <li>Ohne Slash: normal prompten</li>
       </ul>
     </article>
   </section>
@@ -655,7 +657,12 @@ Kurzes Diff, bitte erklären.</pre>
 /plan Add yellow hover to nav pills
 
 <span class="cm"># Codex — Freigabe umschalten:</span>
-/permissions</pre>
+/permissions
+
+<span class="cm"># Cursor — eigene Commands (.cursor/commands/):</span>
+/review-code
+/create-pr
+/fix-ts-errors</pre>
 
   <div class="rule" style="--c:var(--all)">
     <strong>Goldene Regel:</strong> Slash = Abkürzung.
@@ -776,6 +783,8 @@ Blockers / Nice-to-have. No fluff.</pre>
 
   <div class="rule" style="--c:var(--all)">
     <strong>Goldene Regel:</strong> Eine Brille = ein Fokus.
+    Mit <span lang="en">Subagents</span>: Auswertung der 5 Ergebnisse läuft automatisch.
+    Ohne <span lang="en">Subagents</span>: die 5 Ergebnisse in einem <span class="hl">neuen Extra-Chat</span> analysieren lassen.
     Am Ende <span class="hl">du</span> priorisierst — nicht alles blind umsetzen.
   </div>
 
@@ -808,7 +817,7 @@ Blockers / Nice-to-have. No fluff.</pre>
   <section class="grid">
     <article class="card dont" style="--c:var(--c6)">
       <h3>Was Token aufbraucht</h3>
-      <p class="sub">Don’t · teuer</p>
+      <p class="sub">teuer</p>
       <ul>
         <li>Langer Chat mit gemischten Themen</li>
         <li>Ganze Dateien / Repo „einfach komplett durchschauen“</li>
@@ -818,9 +827,9 @@ Blockers / Nice-to-have. No fluff.</pre>
         <li>Immer wieder denselben Code einfügen</li>
       </ul>
     </article>
-    <article class="card" style="--c:var(--all)">
+    <article class="card" style="--c:var(--c1)">
       <h3>Token sparen</h3>
-      <p class="sub">Do · günstiger</p>
+      <p class="sub">günstiger</p>
       <ul>
         <li>Neuer Chat / neue Aufgabe (<span class="code">/clear</span>)</li>
         <li><span class="code">/compact</span> statt alles behalten (<span lang="en">Claude</span>)</li>
@@ -840,6 +849,7 @@ Blockers / Nice-to-have. No fluff.</pre>
 
   <div class="rule" style="--c:var(--all)">
     <strong>Goldene Regel:</strong> Weniger Kontext-Müll = bessere Antworten <span class="hl">und</span> weniger Token.
+    Zu volles Kontextfenster = höhere Fehlerquote, schlechtere Ergebnisse.
   </div>
 
   <div class="pageno">Seite 11 / 12</div>
