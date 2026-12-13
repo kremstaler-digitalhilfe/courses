@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timeline · 6 half-days</title>
+<link rel="icon" href="../../favicon.png" type="image/png" sizes="32x32">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Patrick+Hand&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* === THEME : seul bloc à modifier === */
+  --paper:#fffdfa; --grid:#ebe6ee; --ink:#2b2b3a; --page:#f3eef2;
+  --accent:#d44d86; --link:#0B3D91; --accent-soft:#fce4ef; --highlight:#ffe566;
+  --c1:#5faf64; --c2:#5a96d4; --c3:#e0923f;
+  --c4:#9b6fd0; --c5:#3aa89e; --c6:#e06f90;
+  --font-title:'Fredoka',sans-serif;
+  --font-body:'Patrick Hand',sans-serif;
+  --font-hand:'Caveat',cursive;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:var(--page);color:var(--ink);
+  font-family:var(--font-body);font-size:18px;line-height:1.4;max-width:100%;overflow-x:clip}
+.sheet{position:relative;width:100%;max-width:min(794px,100%);min-height:1050px;margin:0 auto 24px;padding:32px 28px 52px;border-radius:6px;box-sizing:border-box;
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),
+                   linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;box-shadow:0 6px 24px #0002}
+h1{font-family:var(--font-title);font-size:1.95rem;text-align:center;margin:0 0 6px}
+h1::after{content:"";display:block;height:6px;width:60%;margin:8px auto 0;
+  background:var(--accent);border-radius:6px;opacity:.7}
+h2{font-family:var(--font-title);font-size:1.3rem;margin:16px 0 6px}
+h3{font-family:var(--font-title);font-size:1.15rem;margin:18px 0 4px;display:inline-block;
+  background:var(--accent-soft);padding:3px 14px;border-radius:8px}
+.tag{display:inline-block;background:var(--accent-soft);padding:4px 14px;
+  border-radius:8px;font-family:var(--font-title);font-size:.95rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));
+  gap:14px;margin-top:14px}
+.grid.one{grid-template-columns:1fr}
+.card{--c:var(--c1);position:relative;border:2px solid var(--c);
+  border-radius:var(--radius);padding:12px 14px;
+  background:color-mix(in srgb,var(--c) 5%,white);overflow-wrap:anywhere;max-width:100%;min-width:0}
+.card::before{content:"";position:absolute;top:-9px;right:18px;width:54px;height:16px;
+  background:color-mix(in srgb,var(--c) 45%,white);opacity:.8;transform:rotate(4deg);border-radius:2px}
+.card h2,.card h3{margin:0 0 4px;font-family:var(--font-title);font-size:1.02rem;background:none;padding:0;display:block}
+.card .sub{font-family:var(--font-hand);font-size:1.1rem;color:color-mix(in srgb,var(--c) 38%,#14141f);margin:0 0 6px;overflow-wrap:anywhere}
+.num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;padding:0;border-radius:50%;box-sizing:border-box;font-family:var(--font-title);font-size:.82rem;font-weight:700;line-height:1;letter-spacing:0;text-align:center;background:color-mix(in srgb,var(--c) 18%,white);color:var(--ink);border:2px solid var(--c);margin-right:6px}
+.card ul{list-style:none;padding:0;margin:0}
+.card li{margin:5px 0;padding-left:2px}
+.card li::before{content:"✓ ";color:color-mix(in srgb,var(--c) 38%,#14141f);font-weight:700}
+.hl{background:linear-gradient(transparent 55%,var(--highlight) 55%)}
+.code{display:inline-block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8rem;
+  background:#fff;border:1.5px dashed var(--c,var(--accent));border-radius:8px;padding:1px 8px;margin:1px 0;max-width:100%;overflow-wrap:anywhere;white-space:nowrap}
+.cloud{display:inline-block;padding:8px 16px;border:2px dashed var(--accent);
+  border-radius:40px;background:#fff;font-family:var(--font-hand);font-size:1.1rem;margin:4px 4px 0 0}
+.note{border:2px solid var(--accent);border-radius:var(--radius);
+  background:#fff;padding:12px 16px;margin-top:14px;max-width:100%;box-sizing:border-box}
+.note ul{list-style:none;padding:0;margin:6px 0 0}
+.note li{margin:4px 0}
+.note li::before{content:"♥ ";color:color-mix(in srgb,var(--accent) 45%,#14141f)}
+.tip{--c:var(--c3);border:2px dashed var(--c);border-radius:var(--radius);
+  background:color-mix(in srgb,var(--c) 6%,white);padding:10px 16px;margin-top:14px;max-width:100%;box-sizing:border-box}
+.tip strong{font-family:var(--font-title);color:color-mix(in srgb,var(--c) 38%,#14141f)}
+.rule{--c:var(--c4);border:2px solid var(--c);border-radius:var(--radius);
+  background:color-mix(in srgb,var(--c) 6%,white);padding:10px 16px;margin-top:14px;max-width:100%;box-sizing:border-box}
+.rule strong{font-family:var(--font-title);color:color-mix(in srgb,var(--c) 38%,#14141f)}
+hr{border:0;border-top:2px dashed var(--accent);opacity:.5;margin:16px 0 4px}
+.banner{margin-top:16px;padding:10px;text-align:center;background:var(--accent-soft);
+  border:2px solid var(--accent);font-family:var(--font-title);
+  text-transform:uppercase;letter-spacing:.04em}
+.pageno{position:absolute;bottom:16px;left:0;right:0;text-align:center;
+  font-family:var(--font-hand);font-size:1.1rem;color:color-mix(in srgb,var(--ink) 72%,white)}
+.lead{margin:12px 0 0}
+.cap{font-family:var(--font-hand);font-size:1.1rem;margin:4px 0 0}
+.arrow{font-size:1.3rem;color:color-mix(in srgb,var(--accent) 45%,#14141f);font-weight:700}
+.demo{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-top:10px;
+  font-family:var(--font-hand);font-size:1.1rem}
+.crumb{font-family:var(--font-hand);font-size:1.05rem;margin:10px 0 0;text-align:center}
+.crumb a{color:var(--link);text-decoration:underline;text-underline-offset:2px}
+
+.slots{display:grid;gap:10px;margin-top:12px}
+.slots .slot{display:grid;grid-template-columns:minmax(7.5rem,auto) minmax(0,1fr);gap:10px;align-items:start;
+  padding:10px 12px;border:2px solid var(--c);border-radius:12px;background:color-mix(in srgb,var(--c) 6%,white)}
+.slots .slot .t{font-family:var(--font-title);font-size:.9rem;white-space:nowrap;
+  padding:2px 10px;border-radius:8px;background:color-mix(in srgb,var(--c) 22%,white);border:1.5px solid var(--c);color:var(--ink);text-align:center}
+.slots .slot .b{min-width:0;overflow-wrap:anywhere}
+.slots .slot .b strong{font-family:var(--font-title);font-size:.98rem}
+.slots .slot ul{list-style:none;padding:0;margin:4px 0 0}
+.slots .slot li{margin:3px 0}
+.slots .slot li::before{content:"✓ ";color:color-mix(in srgb,var(--c) 38%,#14141f);font-weight:700}
+
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px 18px;margin-top:12px}
+.gloss div{padding:8px 12px;border-left:5px solid var(--c);border-radius:6px;background:color-mix(in srgb,var(--c) 5%,white);font-size:1rem}
+.gloss b{font-family:var(--font-title);font-size:.95rem}
+
+.sheet{position:relative}
+.orn{position:absolute;top:16px;display:flex;gap:2px;align-items:flex-start;pointer-events:none}
+.orn.tl{left:18px}
+.orn.tr{right:18px}
+.orn svg{display:block;overflow:visible}
+.orn .big{width:78px;height:88px}
+.orn .bulb{width:38px;height:46px;margin-top:6px}
+.orn .star{width:26px;height:26px}
+.orn .heart{width:28px;height:28px;margin-top:10px}
+.sheet > h1,
+.sheet:not(:has(> h1)) > h2:first-of-type{padding:0 92px;text-align:center;box-sizing:border-box}
+@media (max-width:640px){
+  body{padding:10px}.orn{display:none}.sheet{padding:22px 14px 40px;overflow-x:clip}.sheet > h1,.sheet:not(:has(> h1)) > h2:first-of-type{padding:0}
+  .slots .slot{grid-template-columns:1fr}
+}
+@media print{
+  @page{size:A4;margin:10mm}
+  body{background:#fff;padding:0}
+  .sheet{box-shadow:none;margin:0;min-height:auto;break-after:page;border-radius:0}
+  .sheet:last-child{break-after:auto}
+  .card,.note,.tip,.rule,.slots .slot,.gloss div{break-inside:avoid}
+}
+
+a{color:var(--link)}
+a:hover{color:var(--link);text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+a:focus:not(:focus-visible){outline:none}
+.skip-link{position:absolute;top:0;left:0;transform:translateY(-120%);
+  background:var(--paper);color:var(--link);padding:10px 16px;border:2px solid var(--link);
+  border-radius:8px;font-family:var(--font-title);font-weight:700;text-decoration:underline;z-index:100}
+.skip-link:focus,.skip-link:focus-visible{transform:translateY(0);outline:3px solid var(--link);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0,0,0,0);white-space:nowrap;border:0}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<!-- ============ SEITE 1 ============ -->
+<main id="main" class="sheet" tabindex="-1">
+  <div class="orn tl" aria-hidden="true"><svg class="big" viewBox="0 0 80 90" aria-hidden="true">
+  <g transform="rotate(-8 40 48)">
+    <rect x="16" y="10" width="52" height="68" rx="7" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.5"/>
+    <rect x="28" y="24" width="30" height="16" rx="3" style="fill:#fff;stroke:var(--ink);stroke-width:2"/>
+    <path d="M43 36c-4-3-6-5-6-7a3 3 0 0 1 6-.8 3 3 0 0 1 6 .8c0 2-2 4-6 7z" style="fill:var(--accent)"/>
+    <g style="fill:#fff;stroke:var(--ink);stroke-width:2.2">
+      <circle cx="16" cy="22" r="3.6"/><circle cx="16" cy="34" r="3.6"/><circle cx="16" cy="46" r="3.6"/>
+      <circle cx="16" cy="58" r="3.6"/><circle cx="16" cy="70" r="3.6"/>
+    </g>
+  </g>
+  <path d="M70 4l2.2 4.8 5.2.6-3.9 3.5 1.1 5.1L70 15.4l-4.6 2.6 1.1-5.1-3.9-3.5 5.2-.6z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round"/>
+</svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="big" viewBox="0 0 80 90" aria-hidden="true">
+  <g style="stroke:var(--ink);stroke-width:2;stroke-linejoin:round">
+    <g transform="rotate(-16 28 52)"><rect x="23" y="8" width="9" height="44" style="fill:var(--c3)"/><path d="M23 8L27.5-2 32 8z" style="fill:#f6dcc0"/></g>
+    <g transform="rotate(4 42 52)"><rect x="38" y="4" width="9" height="48" style="fill:var(--accent)"/><path d="M38 4L42.5-6 47 4z" style="fill:#f6dcc0"/></g>
+    <g transform="rotate(20 54 52)"><rect x="50" y="10" width="9" height="42" style="fill:var(--c4)"/><path d="M50 10L54.5 0 59 10z" style="fill:#f6dcc0"/></g>
+    <path d="M14 46h52l-5 36a5 5 0 0 1-5 4H24a5 5 0 0 1-5-4z" style="fill:var(--c5)"/>
+  </g>
+  <path d="M40 70c-3-2.4-4.6-4-4.6-5.6a2.3 2.3 0 0 1 4.6-.6 2.3 2.3 0 0 1 4.6.6c0 1.6-1.6 3.2-4.6 5.6z" style="fill:#fff"/>
+</svg></div>
+
+  <h1>Schedule · 6 half-days</h1>
+  <p style="text-align:center"><span class="tag">10–14 Dec · Prep teacher · do not deploy</span></p>
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="../../">Home</a> <span aria-hidden="true">›</span>
+    <a href="../">English</a> <span aria-hidden="true">›</span>
+    <a href="index.html">Web-PM Project Week</a> <span aria-hidden="true">›</span>
+    <span aria-current="page">Schedule</span>
+  </nav>
+
+  <hr>
+  <h2>Half-day 1 · Kick-off, setup &amp; first Git</h2>
+  <p class="cap">Wed 10 Dec · 8:30 – 12:30 · ~3h20 net</p>
+
+  <div class="slots">
+    <div class="slot" style="--c:var(--c1)">
+      <div class="t">8:30 – 9:00</div>
+      <div class="b">
+        <strong>Start of Project Week</strong>
+        <ul>
+          <li>Pitch, Epic, SMART goals · ground rules</li>
+          <li><span class="hl">Form groups</span>: 3 groups of 4 people</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slot" style="--c:var(--c2)">
+      <div class="t">9:00 – 12:30</div>
+      <div class="b">
+        <strong>Technical setup (incl. first <span class="code">commit</span>)</strong>
+        <ul>
+          <li>Create a GitHub account (if you do not have one yet)</li>
+          <li>Open the starter guide and follow step by step</li>
+          <li>Post <span class="hl">username + email</span> in the Moodle group chat</li>
+          <li>Node, editor, clone, install, dev server</li>
+          <li>See it on <span class="code">localhost</span></li>
+          <li>First <span class="code">commit</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="slot" style="--c:var(--c4)">
+      <div class="t">parallel</div>
+      <div class="b">
+        <strong>Read the technical documentation</strong>
+        <ul>
+          <li>The other group waits and first reads the technical basics:
+            <a class="link" href="https://kremstaler-digitalhilfe.github.io/astro-beginner-cv/structure-explanation" target="_blank" rel="noopener noreferrer">structure-explanation<span class="sr-only"> (opens in a new tab)</span></a>
+            — then you switch.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="pageno">Page 1 / 6</div>
+</main>
+
+<!-- ============ SEITE 2 · Half-day 2 ============ -->
+<section class="sheet" aria-label="Page 2">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <h2>Half-day 2 · Board, estimation &amp; code walkthrough</h2>
+  <p class="cap">Wed 10 Dec · 13:00 – 16:00 · ~2h30 net</p>
+
+  <div class="slots">
+    <div class="slot" style="--c:var(--c1)">
+      <div class="t">13:00 – 14:00</div>
+      <div class="b">
+        <strong>Write and capture User Stories</strong>
+        <ul>
+          <li>Each group creates its GitHub Project (columns: Todo / In Progress / In Review / Done)</li>
+          <li>Create stories <span class="hl">directly</span> as issues: text + DoD — not into Todo yet</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slot" style="--c:var(--c3)">
+      <div class="t">14:00 – 14:30</div>
+      <div class="b">
+        <strong>Estimate (T-shirt sizes)</strong>
+        <ul>
+          <li>Each story: <span class="hl">XS · S · M · L</span> — write the size on the ticket</li>
+          <li>Example <span class="hl">XS</span>: swap the photo + set a useful <span class="code">alt</span> (~15–20&nbsp;min)</li>
+          <li>Estimation reference: only Half-day&nbsp;3 +&nbsp;4 are left for coding — together ~6&nbsp;h net. All stories together should fit that time.</li>
+          <li>Then move them to the Todo column · choose the order of the first tickets</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slot" style="--c:var(--c6)">
+      <div class="t">14:30 – 15:00</div>
+      <div class="b">
+        <strong>Join the solution board &amp; compare</strong>
+        <ul>
+          <li>Join the solution board:
+            <a class="link" href="https://github.com/orgs/kremstaler-digitalhilfe/projects/3/views/1" target="_blank" rel="noopener noreferrer">github.com/orgs/kremstaler-digitalhilfe/projects/3<span class="sr-only"> (opens in a new tab)</span></a>
+          </li>
+          <li>Compare the solution with your own stories</li>
+          <li>Each group member <span class="hl">assigns</span> their User Stories</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slot" style="--c:var(--c2)">
+      <div class="t">15:00 – 16:00</div>
+      <div class="b">
+        <strong>Code walkthrough</strong>
+        <ul>
+          <li>Code tour: folders = drawers · <span class="code">src/pages/index.astro</span>, <span class="code">src/data/cv.json</span>, <span class="code">public/</span>, <span class="code">src/components/</span></li>
+          <li>Link to the tickets · which 1–2 tickets start tomorrow?</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="pageno">Page 2 / 6</div>
+</section>
+
+<!-- ============ SEITE 3 · Half-day 3 ============ -->
+<section class="sheet" aria-label="Page 3">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <h2>Half-day 3 · Sprint Dev 1</h2>
+  <p class="cap">Thu 11 Dec · 8:30 – 12:00 · ~3h net · with Daily</p>
+
+  <div class="slots">
+    <div class="slot" style="--c:var(--c5)">
+      <div class="t">8:30 – 8:50</div>
+      <div class="b">
+        <strong>Daily stand-up (group)</strong>
+        <ul>
+          <li>Yesterday? Today? Blockers?</li>
+          <li>One ticket → In Progress column</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slot" style="--c:var(--c6)">
+      <div class="t">8:50 – 11:40</div>
+      <div class="b">
+        <strong>Development (guided work)</strong>
+        <ul>
+          <li>Easy starter tickets: e.g. JSON, photo + <span class="code">alt</span>, PDF button</li>
+          <li>After <span class="hl">every</span> finished ticket: <span class="code">commit</span> + <span class="code">push</span> — then the next one</li>
+          <li>You walk around; pairing in the group is welcome</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slot" style="--c:var(--c1)">
+      <div class="t">11:40 – 12:00</div>
+      <div class="b">
+        <strong>Sync / end of day</strong>
+        <ul>
+          <li>Board up to date? Everything on GitHub?</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="pageno">Page 3 / 6</div>
+</section>
+
+<!-- ============ SEITE 4 · Half-day 4 ============ -->
+<section class="sheet" aria-label="Page 4">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <h2>Half-day 4 · Sprint Dev 2 &amp; code analysis</h2>
+  <p class="cap">Fri 12 Dec · 8:30 – 12:00 · ~3h net · with Daily</p>
+
+  <div class="slots">
+    <div class="slot" style="--c:var(--c2)">
+      <div class="t">8:30 – 8:45</div>
+      <div class="b">
+        <strong>Daily stand-up (group)</strong>
+        <ul>
+          <li>Done? Planned today? Blockers?</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slot" style="--c:var(--c3)">
+      <div class="t">8:45 – 11:00</div>
+      <div class="b">
+        <strong>Remaining development &amp; bonus</strong>
+        <ul>
+          <li>Rest: nav link, Free Task CSS, open tickets from yesterday</li>
+          <li><span class="hl">Bonus</span>: dynamic navigation — discuss the <span class="code">for</span> loop, briefly explain it to the trainer</li>
+          <li>Git reminder: after each ticket <span class="code">commit</span> + <span class="code">push</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="slot" style="--c:var(--c4)">
+      <div class="t">11:00 – 12:00</div>
+      <div class="b">
+        <strong>Review · end of dev</strong>
+        <ul>
+          <li>Finished tickets → In Review (peer review in your own group)</li>
+          <li>Note: Mon 14 Dec = review + deploy (accounts ready?)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="pageno">Page 4 / 6</div>
+</section>
+
+<!-- ============ SEITE 5 · Half-day 5 ============ -->
+<section class="sheet" aria-label="Page 5">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <h2>Half-day 5 · Code review, DoD &amp; deployment</h2>
+  <p class="cap">Mon 14 Dec · 8:30 – 12:30 · ~3h20 net · with Daily</p>
+
+  <div class="slots">
+    <div class="slot" style="--c:var(--c5)">
+      <div class="t">8:30 – 8:45</div>
+      <div class="b">
+        <strong>Daily stand-up (group)</strong>
+        <ul>
+          <li>Done? Planned today? Blockers?</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slot" style="--c:var(--c6)">
+      <div class="t">8:45 – 10:30</div>
+      <div class="b">
+        <strong>Review + last fixes</strong>
+        <ul>
+          <li>Tickets from In Review — check website + code for each other (in the group — peer review)</li>
+          <li>DoD: PDF opens · photo &lt;&nbsp;150&nbsp;KB incl. <span class="code">alt</span> · JSON complete · dynamic nav understood</li>
+          <li>Last fixes from the review: <span class="code">commit</span> + <span class="code">push</span></li>
+          <li>Then update tickets on the board (accepted → Done)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slot" style="--c:var(--c2)">
+      <div class="t">10:30 – 12:30</div>
+      <div class="b">
+        <strong>Deployment + live test — plan a buffer</strong>
+        <ul>
+          <li>One platform (set in the guide): Netlify <em>or</em> <span>Vercel</em> <em>or</em> GitHub Pages</li>
+          <li>Connect account + repo — 2 devs + guide reduce the queue</li>
+          <li>Test the public URL on laptop and smartphone</li>
+          <li>Note the URL — you need it for the afternoon demo</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="pageno">Page 5 / 6</div>
+</section>
+
+<!-- ============ SEITE 6 · Half-day 6 ============ -->
+<section class="sheet" aria-label="Page 6">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <h2>Half-day 6 · CV presentations, then retro</h2>
+  <p class="cap">Mon 14 Dec · 13:00 – 16:00 · ~2h30 net · closing</p>
+
+  <div class="slots">
+    <div class="slot" style="--c:var(--c3)">
+      <div class="t">13:00 – 14:50</div>
+      <div class="b">
+        <strong>CV presentations (per group)</strong>
+        <ul>
+          <li>Show the live URL · board incl. T-shirt sizes · Free Task CSS</li>
+          <li>Briefly: explain dynamic navigation (if the bonus is done)</li>
+          <li>Timebox: <span class="hl">3 groups</span> → about 30–35&nbsp;min incl. switch / questions</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slot" style="--c:var(--c4)">
+      <div class="t">14:50 – 15:05</div>
+      <div class="b">
+        <strong>Short break</strong>
+      </div>
+    </div>
+    <div class="slot" style="--c:var(--c5)">
+      <div class="t">15:05 – 16:00</div>
+      <div class="b">
+        <strong>Retrospective (retro)</strong>
+        <ul>
+          <li>Format: What went well / What was hard / What we take away</li>
+          <li>Official end of the workshop</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="pageno">Page 6 / 6</div>
+</section>
+
+</body>
+</html>

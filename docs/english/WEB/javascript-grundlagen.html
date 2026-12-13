@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScript Basics</title>
+<link rel="icon" href="../../favicon.png" type="image/png" sizes="32x32">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Patrick+Hand&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* === THEME : seul bloc à modifier === */
+  --paper:#fffdfa; --grid:#ebe6ee; --ink:#2b2b3a; --page:#f3eef2;
+  --accent:#d44d86; --link:#0B3D91; --accent-soft:#fce4ef; --highlight:#ffe566;
+  --c1:#5faf64; --c2:#5a96d4; --c3:#e0923f;
+  --c4:#9b6fd0; --c5:#3aa89e; --c6:#e06f90;
+  --font-title:'Fredoka',sans-serif;
+  --font-body:'Patrick Hand',sans-serif;
+  --font-hand:'Caveat',cursive;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:var(--page);color:var(--ink);
+  font-family:var(--font-body);font-size:18px;line-height:1.4;max-width:100%;overflow-x:clip}
+.sheet{position:relative;width:100%;max-width:min(794px,100%);min-height:1050px;margin:0 auto 24px;padding:32px 28px 52px;border-radius:6px;box-sizing:border-box;
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),
+                   linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;box-shadow:0 6px 24px #0002}
+h1{font-family:var(--font-title);font-size:2.2rem;text-align:center;margin:0 0 6px}
+h1::after{content:"";display:block;height:6px;width:60%;margin:8px auto 0;
+  background:var(--accent);border-radius:6px;opacity:.7}
+h3{font-family:var(--font-title);font-size:1.25rem;margin:22px 0 4px;display:inline-block;
+  background:var(--accent-soft);padding:3px 14px;border-radius:8px}
+.tag{display:inline-block;background:var(--accent-soft);padding:4px 14px;
+  border-radius:8px;font-family:var(--font-title);font-size:.95rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));
+  gap:18px;margin-top:20px}
+.grid.one{grid-template-columns:1fr}
+.grid.three{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.card{--c:var(--c1);position:relative;border:2px solid var(--c);
+  border-radius:var(--radius);padding:14px 16px;
+  background:color-mix(in srgb,var(--c) 5%,white);overflow-wrap:anywhere;max-width:100%;min-width:0}
+.card::before{content:"";position:absolute;top:-9px;right:18px;width:54px;height:16px;
+  background:color-mix(in srgb,var(--c) 45%,white);opacity:.8;transform:rotate(4deg);border-radius:2px}
+.card h2{margin:0 0 4px;font-family:var(--font-title);font-size:1.05rem}
+.card .sub{font-family:var(--font-hand);font-size:1.15rem;color:color-mix(in srgb,var(--c) 38%,#14141f);margin:0 0 8px;overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}
+.num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;padding:0;border-radius:50%;box-sizing:border-box;font-family:var(--font-title);font-size:.82rem;font-weight:700;line-height:1;letter-spacing:0;text-align:center;background:color-mix(in srgb,var(--c) 18%,white);color:var(--ink);border:2px solid var(--c);margin-right:6px}
+.card ul{list-style:none;padding:0;margin:0}
+.card li{margin:6px 0;padding-left:2px}
+.card li::before{content:"✓ ";color:color-mix(in srgb,var(--c) 38%,#14141f);font-weight:700}
+.card li b{font-family:var(--font-title);font-size:.78rem;text-transform:uppercase;
+  background:color-mix(in srgb,var(--c) 22%,white);color:var(--ink);border:1px solid var(--c);padding:1px 8px;border-radius:6px;margin-right:6px}
+.hl{background:linear-gradient(transparent 55%,var(--highlight) 55%)}
+.code{display:inline-block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem;
+  background:#fff;border:1.5px dashed var(--c,var(--accent));border-radius:8px;padding:1px 8px;
+  margin:1px 0;word-break:break-word;max-width:100%;overflow-wrap:anywhere}
+pre.codeblock{--c:var(--c2);display:block;width:100%;max-width:100%;box-sizing:border-box;position:relative;
+  margin:36px 0 8px;padding:32px 28px 24px;background:#fff;min-height:6.5rem;
+  border:2px dashed var(--c);border-radius:var(--radius);overflow:visible;
+  font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem;line-height:1.6;
+  white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere}
+pre.codeblock[data-lang]::after{content:attr(data-lang);position:absolute;top:-14px;left:18px;
+  background:color-mix(in srgb,var(--c) 22%,white);color:var(--ink);border:1.5px solid var(--c);
+  font-family:var(--font-title);font-size:.78rem;letter-spacing:.05em;
+  padding:3px 14px;border-radius:6px;line-height:1.2;white-space:nowrap}
+pre.codeblock.out{--c:var(--c5);background:color-mix(in srgb,var(--c5) 8%,white)}
+.k{color:color-mix(in srgb,var(--c4) 42%,#14141f);font-weight:700}
+.st{color:color-mix(in srgb,var(--c) 42%,#14141f)}
+.nu{color:color-mix(in srgb,var(--c3) 65%,black)}
+.fn{color:color-mix(in srgb,var(--c2) 38%,#14141f)}
+.cm{color:#4a4a58;font-style:italic}
+.cloud{display:inline-block;padding:8px 16px;border:2px dashed var(--accent);
+  border-radius:40px;background:#fff;font-family:var(--font-hand);font-size:1.15rem;margin:4px 4px 0 0}
+.note{border:2px solid var(--accent);border-radius:var(--radius);
+  background:#fff;padding:12px 16px;margin-top:18px;max-width:100%;box-sizing:border-box}
+.note ul{list-style:none;padding:0;margin:6px 0 0}
+.note li::before{content:"♥ ";color:color-mix(in srgb,var(--accent) 45%,#14141f)}
+.tip{--c:var(--c3);border:2px dashed var(--c);border-radius:var(--radius);
+  background:color-mix(in srgb,var(--c) 6%,white);padding:10px 16px;margin-top:18px;max-width:100%;box-sizing:border-box}
+.tip strong{font-family:var(--font-title);color:color-mix(in srgb,var(--c) 38%,#14141f)}
+.rule{--c:var(--c4);border:2px solid var(--c);border-radius:var(--radius);
+  background:color-mix(in srgb,var(--c) 6%,white);padding:10px 16px;margin-top:18px;max-width:100%;box-sizing:border-box}
+.rule strong{font-family:var(--font-title);color:color-mix(in srgb,var(--c) 38%,#14141f)}
+hr{border:0;border-top:2px dashed var(--accent);opacity:.5;margin:20px 0 4px}
+.banner{margin-top:20px;padding:10px;text-align:center;background:var(--accent-soft);
+  border:2px solid var(--accent);font-family:var(--font-title);
+  text-transform:uppercase;letter-spacing:.04em}
+.pageno{position:absolute;bottom:16px;left:0;right:0;text-align:center;
+  font-family:var(--font-hand);font-size:1.1rem;color:color-mix(in srgb,var(--ink) 72%,white)}
+a.link{color:var(--link);font-weight:700;text-decoration:underline wavy var(--link);
+  text-underline-offset:3px;word-break:break-all}
+.lead{margin:16px 0 0}
+.cap{font-family:var(--font-hand);font-size:1.15rem;margin:4px 0 0}
+/* Array cells */
+.cells{display:flex;gap:0;justify-content:center;margin-top:14px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem}
+.cells div{text-align:center}
+.cells b{display:block;padding:8px 18px;border:2px solid var(--ink);background:#fff;margin-left:-2px}
+.cells div:nth-child(1) b{background:color-mix(in srgb,var(--c1) 30%,white)}
+.cells div:nth-child(2) b{background:color-mix(in srgb,var(--c2) 30%,white)}
+.cells div:nth-child(3) b{background:color-mix(in srgb,var(--c3) 35%,white)}
+.cells i{display:block;margin-top:4px;font-style:normal;font-family:var(--font-hand);font-size:1.2rem}
+/* Loop flow */
+.flow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin-top:14px}
+.flow span.step{font-family:var(--font-hand);font-size:1.2rem;padding:6px 14px;border:2px dashed var(--accent);
+  border-radius:30px;background:#fff}
+.flow span.arr{font-size:1.3rem;color:var(--accent);font-weight:700}
+/* === Ornements SVG (carnet, crayons, étoiles...) === */
+.sheet{position:relative}
+nav.crumb{font-family:var(--font-hand);font-size:1.15rem;margin:10px 0 0}
+nav.crumb a{color:var(--link);text-decoration:underline;text-decoration-color:var(--link);text-underline-offset:3px}
+nav.crumb a:hover{text-decoration-thickness:2px}
+.orn{position:absolute;top:16px;display:flex;gap:2px;align-items:flex-start;pointer-events:none}
+.orn.tl{left:18px}
+.orn.tr{right:18px}
+.orn svg{display:block;overflow:visible}
+.orn .big{width:78px;height:88px}
+.orn .bulb{width:38px;height:46px;margin-top:6px}
+.orn .star{width:26px;height:26px}
+.orn .heart{width:28px;height:28px;margin-top:10px}
+.sheet > h1,
+.sheet:not(:has(> h1)) > h2:first-of-type{padding:0 92px;text-align:center;box-sizing:border-box}
+@media (max-width:640px){body{padding:10px}.orn{display:none}.sheet{padding:22px 14px 40px;overflow-x:clip}.sheet > h1,.sheet:not(:has(> h1)) > h2:first-of-type{padding:0}}
+@media print{
+  @page{size:A4;margin:10mm}
+  body{background:#fff;padding:0}
+  .sheet{box-shadow:none;margin:0;min-height:auto;break-after:page;border-radius:0}
+  .sheet:last-of-type{break-after:auto}
+  .card,.note,.tip,.rule,pre,.cells,.flow,.gloss div{break-inside:avoid}
+}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px 18px;margin-top:12px}
+.gloss div{padding:8px 12px;border-left:5px solid var(--c);border-radius:6px;
+  background:color-mix(in srgb,var(--c) 5%,white);font-size:1rem}
+.gloss b{font-family:var(--font-title);font-size:.95rem}
+
+/* === a11y === */
+a{color:var(--link)}
+a:hover{color:var(--link);text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+a:focus:not(:focus-visible){outline:none}
+.skip-link{position:absolute;top:0;left:0;transform:translateY(-120%);
+  background:var(--paper);color:var(--link);padding:10px 16px;border:2px solid var(--link);
+  border-radius:8px;font-family:var(--font-title);font-weight:700;text-decoration:underline;z-index:100}
+.skip-link:focus,.skip-link:focus-visible{transform:translateY(0);outline:3px solid var(--link);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+
+
+
+
+
+
+
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+
+<!-- ============ PAGE 1 ============ -->
+<main id="main" class="sheet" tabindex="-1">
+  <div class="orn tl" aria-hidden="true"><svg class="big" viewBox="0 0 80 90" aria-hidden="true">
+  <g transform="rotate(-8 40 48)">
+    <rect x="16" y="10" width="52" height="68" rx="7" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.5"/>
+    <rect x="28" y="24" width="30" height="16" rx="3" style="fill:#fff;stroke:var(--ink);stroke-width:2"/>
+    <path d="M43 36c-4-3-6-5-6-7a3 3 0 0 1 6-.8 3 3 0 0 1 6 .8c0 2-2 4-6 7z" style="fill:var(--accent)"/>
+    <g style="fill:#fff;stroke:var(--ink);stroke-width:2.2">
+      <circle cx="16" cy="22" r="3.6"/><circle cx="16" cy="34" r="3.6"/><circle cx="16" cy="46" r="3.6"/>
+      <circle cx="16" cy="58" r="3.6"/><circle cx="16" cy="70" r="3.6"/>
+    </g>
+  </g>
+  <path d="M70 4l2.2 4.8 5.2.6-3.9 3.5 1.1 5.1L70 15.4l-4.6 2.6 1.1-5.1-3.9-3.5 5.2-.6z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round"/>
+</svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="big" viewBox="0 0 80 90" aria-hidden="true">
+  <g style="stroke:var(--ink);stroke-width:2;stroke-linejoin:round">
+    <g transform="rotate(-16 28 52)"><rect x="23" y="8" width="9" height="44" style="fill:var(--c3)"/><path d="M23 8L27.5-2 32 8z" style="fill:#f6dcc0"/></g>
+    <g transform="rotate(4 42 52)"><rect x="38" y="4" width="9" height="48" style="fill:var(--accent)"/><path d="M38 4L42.5-6 47 4z" style="fill:#f6dcc0"/></g>
+    <g transform="rotate(20 54 52)"><rect x="50" y="10" width="9" height="42" style="fill:var(--c4)"/><path d="M50 10L54.5 0 59 10z" style="fill:#f6dcc0"/></g>
+    <path d="M14 46h52l-5 36a5 5 0 0 1-5 4H24a5 5 0 0 1-5-4z" style="fill:var(--c5)"/>
+  </g>
+  <path d="M40 70c-3-2.4-4.6-4-4.6-5.6a2.3 2.3 0 0 1 4.6-.6 2.3 2.3 0 0 1 4.6.6c0 1.6-1.6 3.2-4.6 5.6z" style="fill:#fff"/>
+</svg></div>
+  <h1>JavaScript</h1>
+  <p style="text-align:center"><span class="tag">Web development · Basics</span></p>
+
+  <nav class="crumb" aria-label="Breadcrumb"><a href="../../">Home</a> <span aria-hidden="true">›</span> <a href="../">English</a> <span aria-hidden="true">›</span> <a href="index.html">WEB</a> <span aria-hidden="true">›</span> <span aria-current="page">JavaScript</span></nav>
+
+<h2>What is JavaScript?</h2>
+  <section class="grid three">
+    <article class="card" style="--c:var(--c1)">
+      <h2><span class="num">1</span>Programming language</h2>
+      <p class="sub">A real programming language</p>
+      <ul><li>Unlike HTML and CSS, JavaScript can <span class="hl">calculate and decide</span>.</li></ul>
+    </article>
+    <article class="card" style="--c:var(--c2)">
+      <h2><span class="num">2</span>Dynamic</h2>
+      <p class="sub">Websites come alive</p>
+      <ul>
+        <li>Reacts to <span class="hl">input</span></li>
+        <li>Calculates</li>
+        <li>Changes <span class="hl">content</span></li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--c3)">
+      <h2><span class="num">3</span>Without reloading</h2>
+      <p class="sub">Everything live</p>
+      <ul><li>The page does not need to be <span class="hl">reloaded</span>.</li></ul>
+    </article>
+  </section>
+
+  <hr>
+  <h2>1. Variables</h2>
+  <p class="cap">The computer's memory</p>
+  <p style="margin:6px 0 0">Programs need to remember values (e.g. the <span class="hl">score</span> in a game or a logged-in user's <span class="hl">name</span>). For that we use <span class="hl">variables</span>.</p>
+
+  <p style="margin:14px 0 0"><strong>How to create a variable:</strong> with <span class="code">let</span> or <span class="code">const</span></p>
+  <section class="grid">
+    <article class="card" style="--c:var(--c4)">
+      <h2><span class="num">1</span>const</h2>
+      <p class="sub">Fixed value</p>
+      <ul><li>The value must <span class="hl">not change</span> after you set it.</li></ul>
+    </article>
+    <article class="card" style="--c:var(--c5)">
+      <h2><span class="num">2</span>let</h2>
+      <p class="sub">Let us change it</p>
+      <ul><li>The value may <span class="hl">change</span> during the program (e.g. a score that goes up).</li></ul>
+    </article>
+  </section>
+
+  <pre class="codeblock" data-lang="JavaScript"><span class="k">const</span> name = <span class="st">"Anna"</span>;     <span class="cm">// always stays "Anna"</span>
+<span class="k">let</span> score = <span class="nu">0</span>;          <span class="cm">// starting value</span>
+score = score + <span class="nu">10</span>;      <span class="cm">// now: 10</span></pre>
+  <p class="cap">↑ <span class="code">name</span> stays fixed; <span class="code">score</span> may grow.</p>
+  <div class="pageno">Page 1 / 9</div>
+</main>
+
+<!-- ============ PAGE 2 ============ -->
+<section class="sheet" aria-label="Page 2">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <h2>Data types</h2>
+  <p style="text-align:center"><span class="tag">Every value has a type</span></p>
+
+  <p class="lead">Every value in JavaScript has a <span class="hl">specific type</span>. The three most important:</p>
+
+  <section class="grid three">
+    <article class="card" style="--c:var(--c1)">
+      <h2><span class="num">1</span>String</h2>
+      <p class="sub">Text</p>
+      <ul>
+        <li>Always in <span class="hl">quotation marks</span>.</li>
+        <li><span class="code">"Hello World"</span></li>
+        <li><span class="code">'JavaScript'</span></li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--c2)">
+      <h2><span class="num">2</span>Number</h2>
+      <p class="sub">Number</p>
+      <ul>
+        <li>Whole numbers or decimals.</li>
+        <li><span class="code">42</span></li>
+        <li><span class="code">3.14</span></li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--c3)">
+      <h2><span class="num">3</span>Boolean</h2>
+      <p class="sub">Truth value</p>
+      <ul>
+        <li>Only <span class="hl">two states</span>:</li>
+        <li><span class="code">true</span> (true)</li>
+        <li><span class="code">false</span> (false)</li>
+      </ul>
+    </article>
+  </section>
+
+  <pre class="codeblock" data-lang="JavaScript"><span class="k">const</span> text = <span class="st">"Hello World"</span>;     <span class="cm">// String</span>
+<span class="k">const</span> age = <span class="nu">42</span>;              <span class="cm">// Number</span>
+<span class="k">const</span> pi = <span class="nu">3.14</span>;               <span class="cm">// Number (decimal)</span>
+<span class="k">const</span> isLoggedIn = <span class="k">true</span>;   <span class="cm">// Boolean</span></pre>
+
+  <div class="rule">
+    <strong>Important:</strong> Write numbers <span class="hl">without quotation marks</span> — otherwise JavaScript treats them as text!
+  </div>
+
+  <section class="grid">
+    <article class="card" style="--c:var(--c5)">
+      <h2>✓ Correct</h2>
+      <ul><li><span class="code">const age = 42;</span> → Number</li></ul>
+    </article>
+    <article class="card" style="--c:var(--c6)">
+      <h2>✗ Wrong</h2>
+      <ul><li><span class="code">const age = "42";</span> → String (text!)</li></ul>
+    </article>
+  </section>
+
+  <div class="tip">
+    <strong>Boolean in use:</strong> Often used for <span class="hl">switches</span> or <span class="hl">checks</span> — e.g. “is the user logged in?”
+  </div>
+  <div class="pageno">Page 2 / 9</div>
+</section>
+
+<!-- ============ PAGE 3 ============ -->
+<section class="sheet" aria-label="Page 3">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <h2>Conditions</h2>
+  <p style="text-align:center"><span class="tag">2. if / else — decisions in code</span></p>
+
+  <p class="lead">Programs often need to <span class="hl">make decisions</span>: Is the user an adult? If yes, show the content. If no, show an error. For that you use <span class="hl">conditions</span>.</p>
+
+  <pre class="codeblock" data-lang="JavaScript"><span class="k">const</span> score = <span class="nu">75</span>;
+
+<span class="k">if</span> (score &gt;= <span class="nu">90</span>) {
+  <span class="fn">console.log</span>(<span class="st">"Excellent!"</span>);
+} <span class="k">else if</span> (score &gt;= <span class="nu">50</span>) {
+  <span class="fn">console.log</span>(<span class="st">"Passed"</span>);
+} <span class="k">else</span> {
+  <span class="fn">console.log</span>(<span class="st">"Not passed"</span>);
+}</pre>
+  <p class="cap">↑ At 75 points you see “Passed”.</p>
+
+  <h3>Explanation</h3>
+  <section class="grid one">
+    <article class="card" style="--c:var(--c1)">
+      <h2><span class="num">1</span>if (…)</h2>
+      <ul><li>Checks if the condition in the brackets is <span class="code">true</span>. If yes, the code in the <span class="hl">first block</span> runs.</li></ul>
+    </article>
+    <article class="card" style="--c:var(--c2)">
+      <h2><span class="num">2</span>else if</h2>
+      <ul><li>Catches <span class="hl">more conditions</span>.</li></ul>
+    </article>
+    <article class="card" style="--c:var(--c3)">
+      <h2><span class="num">3</span>else</h2>
+      <ul><li>Runs when <span class="hl">none of the earlier conditions</span> matched.</li></ul>
+    </article>
+  </section>
+
+  <div class="tip">
+    <strong>Comparisons:</strong> <span class="code">&gt;=</span> greater than or equal ·
+    <span class="code">&lt;=</span> less than or equal ·
+    <span class="code">===</span> exactly equal (value <em>and</em> type)
+  </div>
+  <div class="pageno">Page 3 / 9</div>
+</section>
+
+<!-- ============ PAGE 4 ============ -->
+<section class="sheet" aria-label="Page 4">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <h2>Functions</h2>
+  <p style="text-align:center"><span class="tag">3. Reusable code blocks</span></p>
+
+  <p class="lead">A function is like a <span class="hl">small tool</span> or a <span class="hl">recipe</span>. You write the code once and call it as often as you like — without rewriting it.</p>
+
+  <p style="margin:10px 0 0">There are <span class="hl">two kinds</span>:</p>
+  <section class="grid">
+    <article class="card" style="--c:var(--c5)">
+      <h2><span class="num">1</span>Built-in functions</h2>
+      <p class="sub">already built in</p>
+      <ul>
+        <li>JavaScript ships them — you just call them.</li>
+        <li>Examples: <span class="code">console.log</span>, <span class="code">alert</span>, <span class="code">setTimeout</span></li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--c1)">
+      <h2><span class="num">2</span>Your own functions</h2>
+      <p class="sub">written yourself</p>
+      <ul>
+        <li>You define the name and body yourself.</li>
+        <li>Then you call them like the built-in ones.</li>
+      </ul>
+    </article>
+  </section>
+
+  <h3>A) Define the function</h3>
+  <p class="cap">Write the recipe</p>
+  <pre class="codeblock" data-lang="JavaScript"><span class="k">function</span> <span class="fn">greetUser</span>(name) {
+  <span class="fn">console.log</span>(<span class="st">"Hello "</span> + name + <span class="st">"!"</span>);
+}</pre>
+  <section class="grid three">
+    <article class="card" style="--c:var(--c1)">
+      <h2>function</h2>
+      <ul><li>The <span class="hl">keyword</span>: “Here comes a function.”</li></ul>
+    </article>
+    <article class="card" style="--c:var(--c2)">
+      <h2>greetUser</h2>
+      <ul><li>The <span class="hl">name you choose</span> for the function.</li></ul>
+    </article>
+    <article class="card" style="--c:var(--c3)">
+      <h2>(name)</h2>
+      <ul><li>A <span class="hl">parameter</span>: placeholder for data we pass in.</li></ul>
+    </article>
+  </section>
+
+  <h3>B) Call the function</h3>
+  <p class="cap">Run the recipe</p>
+  <p style="margin:4px 0 0">A function does <span class="hl">nothing</span> by itself. You activate it by name:</p>
+  <pre class="codeblock" data-lang="JavaScript"><span class="fn">greetUser</span>(<span class="st">"Anna"</span>);   <span class="cm">// Hello Anna!</span>
+<span class="fn">greetUser</span>(<span class="st">"Ben"</span>);    <span class="cm">// Hello Ben!</span></pre>
+
+  <h3>C) The return value (return)</h3>
+  <p style="margin:4px 0 0">Functions can print to the console and also <span class="hl">return a result</span> you can use in further calculations.</p>
+  <pre class="codeblock" data-lang="JavaScript"><span class="k">function</span> <span class="fn">add</span>(a, b) {
+  <span class="k">return</span> a + b;
+}
+
+<span class="k">const</span> sum = <span class="fn">add</span>(<span class="nu">2</span>, <span class="nu">3</span>);   <span class="cm">// sum is 5</span>
+<span class="fn">console.log</span>(sum * <span class="nu">10</span>);        <span class="cm">// 50</span></pre>
+
+  <h3>D) Arrow function</h3>
+  <p class="cap">The modern short syntax</p>
+  <p style="margin:4px 0 0">Instead of <span class="code">function</span>, you can write a function with an <span class="hl">arrow</span> <span class="code">=&gt;</span>. Often you store it in a <span class="code">const</span> variable:</p>
+  <pre class="codeblock" data-lang="JavaScript"><span class="cm">// classic</span>
+<span class="k">function</span> <span class="fn">add</span>(a, b) {
+  <span class="k">return</span> a + b;
+}
+
+<span class="cm">// Arrow function — same idea, shorter</span>
+<span class="k">const</span> add = (a, b) =&gt; {
+  <span class="k">return</span> a + b;
+};
+
+<span class="cm">// even shorter: one line = return is automatic</span>
+<span class="k">const</span> add = (a, b) =&gt; a + b;</pre>
+  <section class="grid three">
+    <article class="card" style="--c:var(--c4)">
+      <h2>(a, b)</h2>
+      <ul><li>The <span class="hl">parameters</span> — like a classic function.</li></ul>
+    </article>
+    <article class="card" style="--c:var(--c5)">
+      <h2>=&gt;</h2>
+      <ul><li>The <span class="hl">arrow</span>: “take the parameters and run this.”</li></ul>
+    </article>
+    <article class="card" style="--c:var(--c6)">
+      <h2>Short form</h2>
+      <ul><li>Without <span class="code">{ }</span>: the result is <span class="hl">returned automatically</span>.</li></ul>
+    </article>
+  </section>
+  <div class="note">
+    <strong>Remember:</strong> Arrow functions do the same as normal functions — they are just often <span class="hl">shorter</span>. You can use them <span class="hl">without a name</span>: the code runs where you need it (timers, lists, …) without an extra function like <span class="code">greetUser</span>.
+  </div>
+  <pre class="codeblock" data-lang="JavaScript"><span class="cm">// anonymous: no function name — code runs after 2 seconds</span>
+<span class="fn">setTimeout</span>(() =&gt; {
+  <span class="fn">console.log</span>(<span class="st">"Done!"</span>);
+}, <span class="nu">2000</span>);</pre>
+  <div class="pageno">Page 4 / 9</div>
+</section>
+
+<!-- ============ PAGE 5 ============ -->
+<section class="sheet" aria-label="Page 5">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <h2>Loops</h2>
+  <p style="text-align:center"><span class="tag">4. for loop — automate repeats</span></p>
+
+  <p class="lead">If you want to run the same command 100 times (e.g. go through every item in a long list), you do not write it 100 times by hand. That is what <span class="hl">loops</span> are for. The <span class="hl">for loop</span> is the classic when you <span class="hl">know exactly how many times</span> to repeat.</p>
+
+  <pre class="codeblock" data-lang="JavaScript"><span class="k">for</span> (<span class="k">let</span> i = <span class="nu">1</span>; i &lt;= <span class="nu">3</span>; i++) {
+  <span class="fn">console.log</span>(<span class="st">"Run number: "</span> + i);
+}</pre>
+
+  <h3>What happens in the brackets?</h3>
+  <p class="cap"><span class="code">(let i = 1; i &lt;= 3; i++)</span></p>
+  <section class="grid three">
+    <article class="card" style="--c:var(--c1)">
+      <h2><span class="num">1</span>Start</h2>
+      <p class="sub"><span class="code">let i = 1;</span></p>
+      <ul><li>A counter variable <span class="code">i</span> (index) — we start at <span class="hl">1</span>.</li></ul>
+    </article>
+    <article class="card" style="--c:var(--c2)">
+      <h2><span class="num">2</span>Condition</h2>
+      <p class="sub"><span class="code">i &lt;= 3;</span></p>
+      <ul><li>Before each run: is <span class="code">i</span> less than or equal to 3? While <span class="code">true</span>, the loop runs. At <span class="code">4</span> it <span class="hl">stops</span>.</li></ul>
+    </article>
+    <article class="card" style="--c:var(--c3)">
+      <h2><span class="num">3</span>Step size</h2>
+      <p class="sub"><span class="code">i++</span></p>
+      <ul><li>After each run, <span class="code">i</span> <span class="hl">increases by 1</span> (<span class="code">++</span> = plus 1).</li></ul>
+    </article>
+  </section>
+
+  <div class="flow" aria-label="Loop flow">
+    <span class="step">i = 1</span><span class="arr">→</span>
+    <span class="step">i &lt;= 3 ?</span><span class="arr">→ yes →</span>
+    <span class="step">Run code</span><span class="arr">→</span>
+    <span class="step">i++</span><span class="arr">↺</span>
+  </div>
+  <p class="cap" style="text-align:center">When “no” (i is 4), the loop ends.</p>
+
+  <p style="margin:14px 0 0"><strong>Output in the console:</strong></p>
+  <pre class="codeblock out" data-lang="Console">Run number: 1
+Run number: 2
+Run number: 3</pre>
+  <div class="pageno">Page 5 / 9</div>
+</section>
+
+<!-- ============ PAGE 6 ============ -->
+<section class="sheet" aria-label="Page 6">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <h2>Arrays &amp; objects</h2>
+  <p style="text-align:center"><span class="tag">5. Store and organize data</span></p>
+
+  <p class="lead">In real programs you rarely have only one variable — you have <span class="hl">collections of data</span>.</p>
+
+  <section class="grid one">
+    <article class="card" style="--c:var(--c1)">
+      <h2><span class="num">1</span>Arrays (lists)</h2>
+      <p class="sub">Square brackets <span class="code">[ ]</span></p>
+      <ul>
+        <li>Store <span class="hl">several values</span> in an ordered list.</li>
+        <li>Each item has a position (<span class="hl">index</span>), starting at <span class="hl">0</span>.</li>
+      </ul>
+    </article>
+  </section>
+
+  <pre class="codeblock" data-lang="JavaScript"><span class="k">const</span> fruits = [<span class="st">"Apple"</span>, <span class="st">"Pear"</span>, <span class="st">"Cherry"</span>];
+
+<span class="fn">console.log</span>(fruits[<span class="nu">0</span>]);   <span class="cm">// "Apple"</span>
+<span class="fn">console.log</span>(fruits[<span class="nu">2</span>]);   <span class="cm">// "Cherry"</span></pre>
+  <div class="cells" aria-label="Array with indices 0, 1, 2">
+    <div><b>"Apple"</b><i>Index 0</i></div>
+    <div><b>"Pear"</b><i>Index 1</i></div>
+    <div><b>"Cherry"</b><i>Index 2</i></div>
+  </div>
+
+  <hr>
+
+  <section class="grid one">
+    <article class="card" style="--c:var(--c4)">
+      <h2><span class="num">2</span>Objects (structures)</h2>
+      <p class="sub">Curly braces <span class="code">{ }</span></p>
+      <ul>
+        <li>Store <span class="hl">related properties</span>.</li>
+        <li>As <span class="hl">key-value pairs</span>.</li>
+      </ul>
+    </article>
+  </section>
+
+  <pre class="codeblock" data-lang="JavaScript"><span class="k">const</span> user = {
+  name: <span class="st">"Anna"</span>,
+  age: <span class="nu">25</span>,
+  isLoggedIn: <span class="k">true</span>
+};
+
+<span class="fn">console.log</span>(user.name);   <span class="cm">// "Anna"</span></pre>
+
+  <div class="note">
+    <strong>Remember:</strong>
+    <ul>
+      <li>Array = list in <span class="code">[ ]</span>, access by number (index from 0)</li>
+      <li>Object = properties in <span class="code">{ }</span>, access by name</li>
+    </ul>
+  </div>
+  <div class="pageno">Page 6 / 9</div>
+</section>
+
+<!-- ============ PAGE 7 ============ -->
+<section class="sheet" aria-label="Page 7">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <h2>DOM &amp; Events</h2>
+  <p style="text-align:center"><span class="tag">6. Interaction with the website</span></p>
+
+  <p class="lead">The <span class="hl">DOM</span> (Document Object Model) is the <span class="hl">bridge</span> between JavaScript and HTML. JavaScript can <span class="hl">read and change</span> HTML or <span class="hl">add new elements</span>.</p>
+
+  <h3>Select and change elements</h3>
+  <pre class="codeblock" data-lang="JavaScript"><span class="k">const</span> title = document.<span class="fn">querySelector</span>(<span class="st">"h1"</span>);   <span class="cm">// select element</span>
+
+title.textContent = <span class="st">"New title"</span>;          <span class="cm">// change text</span>
+title.style.color = <span class="st">"blue"</span>;                <span class="cm">// change color</span></pre>
+  <section class="grid">
+    <article class="card" style="--c:var(--c1)">
+      <h2><span class="num">1</span>Select</h2>
+      <ul><li><span class="code">querySelector("h1")</span> finds an element by its <span class="hl">CSS selector</span>.</li></ul>
+    </article>
+    <article class="card" style="--c:var(--c2)">
+      <h2><span class="num">2</span>Change</h2>
+      <ul><li><span class="code">textContent</span> and <span class="code">style</span> change <span class="hl">text and appearance</span>.</li></ul>
+    </article>
+  </section>
+
+  <hr>
+  <h3>Events: react to the user</h3>
+  <p style="margin:6px 0 0">JavaScript <span class="hl">waits</span> for the user to act (click, key press, scroll). You use <span class="code">addEventListener</span>:</p>
+  <pre class="codeblock" data-lang="JavaScript"><span class="k">const</span> button = document.<span class="fn">querySelector</span>(<span class="st">"button"</span>);
+
+button.<span class="fn">addEventListener</span>(<span class="st">"click"</span>, <span class="k">function</span> () {
+  title.textContent = <span class="st">"You clicked!"</span>;
+});</pre>
+
+  <section class="grid three">
+    <article class="card" style="--c:var(--c3)">
+      <h2>Who?</h2>
+      <ul><li><span class="code">button</span> — the element that listens</li></ul>
+    </article>
+    <article class="card" style="--c:var(--c4)">
+      <h2>What?</h2>
+      <ul><li><span class="code">"click"</span> — the event</li></ul>
+    </article>
+    <article class="card" style="--c:var(--c5)">
+      <h2>Then?</h2>
+      <ul><li>The <span class="hl">function</span> that runs then</li></ul>
+    </article>
+  </section>
+  <div class="pageno">Page 7 / 9</div>
+</section>
+
+<!-- ============ PAGE 8 ============ -->
+<section class="sheet" aria-label="Page 8">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <h2>JS &amp; accessibility</h2>
+  <p style="text-align:center"><span class="tag">7. A11y — no accidental barriers</span></p>
+
+  <p class="lead">Because JavaScript can <span class="hl">change content dynamically</span>, screen reader users often hit accidental barriers here:</p>
+
+  <section class="grid one">
+    <article class="card" style="--c:var(--c1)">
+      <h2><span class="num">1</span>Focus management for popups</h2>
+      <ul>
+        <li>When a menu or dialog opens with JavaScript, focus must <span class="hl">move into that window right away</span>.</li>
+        <li>When it closes, focus must <span class="hl">return to the element that opened it</span>.</li>
+      </ul>
+    </article>
+
+    <article class="card" style="--c:var(--c2)">
+      <h2><span class="num">2</span>Announce changes</h2>
+      <p class="sub">aria-live</p>
+      <ul>
+        <li>When JavaScript changes text (e.g. a form error), blind users <span class="hl">do not notice</span>.</li>
+        <li>With <span class="code">aria-live="polite"</span> you tell the browser: <span class="hl">Read this change aloud.</span></li>
+      </ul>
+    </article>
+
+    <article class="card" style="--c:var(--c3)">
+      <h2><span class="num">3</span>Not only mouse-dependent</h2>
+      <ul>
+        <li>Never attach event listeners <span class="hl">only to</span> <span class="code">click</span>.</li>
+        <li>Every action must also work with the <span class="hl">keyboard</span> (Enter or Space).</li>
+      </ul>
+    </article>
+  </section>
+
+  <pre class="codeblock" data-lang="HTML + JavaScript">&lt;p id="message" aria-live="polite"&gt;&lt;/p&gt;
+
+<span class="k">const</span> message = document.<span class="fn">querySelector</span>(<span class="st">"#message"</span>);
+message.textContent = <span class="st">"Please enter an email address."</span>;  <span class="cm">// will be read aloud</span></pre>
+
+  <div class="tip">
+    <strong>Tip:</strong> Real <span class="code">&lt;button&gt;</span> elements respond to click, Enter, and Space automatically — a <span class="code">&lt;div&gt;</span> does not.
+  </div>
+
+  <hr>
+  <h3>Keep learning</h3>
+  <section class="grid">
+    <article class="card" style="--c:var(--c5)">
+      <h2>Edabit</h2>
+      <ul><li><a class="link" href="https://edabit.com/tutorial/javascript" target="_blank" rel="noopener noreferrer">edabit.com/tutorial/javascript<span class="sr-only"> (opens in a new tab)</span></a></li></ul>
+    </article>
+    <article class="card" style="--c:var(--c6)">
+      <h2>CheckiO</h2>
+      <ul><li><a class="link" href="https://js.checkio.org/" target="_blank" rel="noopener noreferrer">js.checkio.org<span class="sr-only"> (opens in a new tab)</span></a></li></ul>
+    </article>
+  </section>
+
+  <div class="pageno">Page 8 / 9</div>
+</section>
+
+<!-- ============ PAGE 9 ============ -->
+<section class="sheet" aria-label="Page 9">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <h2>Summary &amp; Glossary</h2>
+  <p style="text-align:center"><span class="tag">To remember</span></p>
+
+  <p style="margin:18px 0 4px"><span class="tag">Summary</span></p>
+  <span class="cloud">let / const = remember values</span>
+  <span class="cloud">if / else = decide</span>
+  <span class="cloud">function / =&gt; = run</span>
+  <span class="cloud">for = repeat</span>
+  <span class="cloud">[ ] list · { } object = collect data</span>
+  <span class="cloud">HTML bridge = change content</span>
+  <span class="cloud">Events = react</span>
+
+  <div class="banner">Remember · Decide · Repeat · React</div>
+
+  <h2>Glossary</h2>
+  <div class="gloss">
+    <div style="--c:var(--c2)"><b><span class="code">console.log</span>:</b> Built-in function. Writes a message to the <span class="hl">console</span> (for testing and debugging).</div>
+    <div style="--c:var(--c3)"><b><span class="code">alert</span>:</b> Built-in function. Shows a small <span class="hl">popup</span> with text in the browser.</div>
+    <div style="--c:var(--c5)"><b><span class="code">setTimeout</span>:</b> Built-in function. Runs code <span class="hl">after a delay</span> (milliseconds).</div>
+    <div style="--c:var(--c1)"><b>Function:</b> Reusable code block. Built in or <span class="hl">defined yourself</span>.</div>
+    <div style="--c:var(--c4)"><b>Arrow Function:</b> Short syntax with <span class="code">=&gt;</span>. Often <span class="hl">without its own name</span>.</div>
+  </div>
+  <div class="pageno">Page 9 / 9</div>
+</section>
+
+</body>
+</html>

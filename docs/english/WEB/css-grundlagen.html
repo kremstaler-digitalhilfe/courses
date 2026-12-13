@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSS Basics</title>
+<link rel="icon" href="../../favicon.png" type="image/png" sizes="32x32">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Patrick+Hand&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* === THEME : seul bloc à modifier === */
+  --paper:#fffdfa; --grid:#ebe6ee; --ink:#2b2b3a; --page:#f3eef2;
+  --accent:#d44d86; --link:#0B3D91; --accent-soft:#fce4ef; --highlight:#ffe566;
+  --c1:#5faf64; --c2:#5a96d4; --c3:#e0923f;
+  --c4:#9b6fd0; --c5:#3aa89e; --c6:#e06f90;
+  --font-title:'Fredoka',sans-serif;
+  --font-body:'Patrick Hand',sans-serif;
+  --font-hand:'Caveat',cursive;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:var(--page);color:var(--ink);
+  font-family:var(--font-body);font-size:18px;line-height:1.4;max-width:100%;overflow-x:clip}
+.sheet{position:relative;width:100%;max-width:min(794px,100%);min-height:1050px;margin:0 auto 24px;padding:32px 28px 52px;border-radius:6px;box-sizing:border-box;
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),
+                   linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;box-shadow:0 6px 24px #0002}
+h1{font-family:var(--font-title);font-size:2.2rem;text-align:center;margin:0 0 6px}
+h1::after{content:"";display:block;height:6px;width:60%;margin:8px auto 0;
+  background:var(--accent);border-radius:6px;opacity:.7}
+h3{font-family:var(--font-title);font-size:1.25rem;margin:22px 0 4px;display:inline-block;
+  background:var(--accent-soft);padding:3px 14px;border-radius:8px}
+.tag{display:inline-block;background:var(--accent-soft);padding:4px 14px;
+  border-radius:8px;font-family:var(--font-title);font-size:.95rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));
+  gap:18px;margin-top:20px}
+.grid.one{grid-template-columns:1fr}
+.card{--c:var(--c1);position:relative;border:2px solid var(--c);
+  border-radius:var(--radius);padding:14px 16px;
+  background:color-mix(in srgb,var(--c) 5%,white);overflow-wrap:anywhere;max-width:100%;min-width:0}
+.card::before{content:"";position:absolute;top:-9px;right:18px;width:54px;height:16px;
+  background:color-mix(in srgb,var(--c) 45%,white);opacity:.8;transform:rotate(4deg);border-radius:2px}
+.card h2{margin:0 0 4px;font-family:var(--font-title);font-size:1.05rem}
+.card .sub{font-family:var(--font-hand);font-size:1.15rem;color:color-mix(in srgb,var(--c) 38%,#14141f);margin:0 0 8px;overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}
+.num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;padding:0;border-radius:50%;box-sizing:border-box;font-family:var(--font-title);font-size:.82rem;font-weight:700;line-height:1;letter-spacing:0;text-align:center;background:color-mix(in srgb,var(--c) 18%,white);color:var(--ink);border:2px solid var(--c);margin-right:6px}
+.card ul{list-style:none;padding:0;margin:0}
+.card li{margin:6px 0;padding-left:2px}
+.card li::before{content:"✓ ";color:color-mix(in srgb,var(--c) 38%,#14141f);font-weight:700}
+.card li b{font-family:var(--font-title);font-size:.78rem;text-transform:uppercase;
+  background:color-mix(in srgb,var(--c) 22%,white);color:var(--ink);border:1px solid var(--c);padding:1px 8px;border-radius:6px;margin-right:6px}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px 18px;margin-top:12px}
+.gloss div{padding:8px 12px;border-left:5px solid var(--c);border-radius:6px;
+  background:color-mix(in srgb,var(--c) 5%,white);font-size:1rem}
+.gloss b{font-family:var(--font-title);font-size:.95rem}
+.hl{background:linear-gradient(transparent 55%,var(--highlight) 55%)}
+.code{display:inline-block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem;
+  background:#fff;border:1.5px dashed var(--c,var(--accent));border-radius:8px;padding:1px 8px;
+  margin:1px 0;word-break:break-word;max-width:100%;overflow-wrap:anywhere}
+pre.codeblock{--c:var(--c2);display:block;width:100%;max-width:100%;box-sizing:border-box;position:relative;
+  margin:36px 0 8px;padding:32px 28px 24px;background:#fff;min-height:6.5rem;
+  border:2px dashed var(--c);border-radius:var(--radius);overflow:visible;
+  font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem;line-height:1.6;
+  white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere}
+pre.codeblock[data-lang]::after{content:attr(data-lang);position:absolute;top:-14px;left:18px;
+  background:color-mix(in srgb,var(--c) 22%,white);color:var(--ink);border:1.5px solid var(--c);
+  font-family:var(--font-title);font-size:.78rem;letter-spacing:.05em;
+  padding:3px 14px;border-radius:6px;line-height:1.2;white-space:nowrap}
+.s,.p,.v{padding:1px 4px;border-radius:5px}
+.s{background:color-mix(in srgb,var(--c1) 35%,white)}
+.p{background:color-mix(in srgb,var(--c2) 35%,white)}
+.v{background:color-mix(in srgb,var(--c3) 40%,white)}
+.cloud{display:inline-block;padding:8px 16px;border:2px dashed var(--accent);
+  border-radius:40px;background:#fff;font-family:var(--font-hand);font-size:1.15rem;margin:4px 4px 0 0}
+.note{border:2px solid var(--accent);border-radius:var(--radius);
+  background:#fff;padding:12px 16px;margin-top:18px;max-width:100%;box-sizing:border-box}
+.note ul{list-style:none;padding:0;margin:6px 0 0}
+.note li::before{content:"♥ ";color:color-mix(in srgb,var(--accent) 45%,#14141f)}
+.tip{--c:var(--c3);border:2px dashed var(--c);border-radius:var(--radius);
+  background:color-mix(in srgb,var(--c) 6%,white);padding:10px 16px;margin-top:18px;max-width:100%;box-sizing:border-box}
+.tip strong{font-family:var(--font-title);color:color-mix(in srgb,var(--c) 38%,#14141f)}
+.rule{--c:var(--c4);border:2px solid var(--c);border-radius:var(--radius);
+  background:color-mix(in srgb,var(--c) 6%,white);padding:10px 16px;margin-top:18px;max-width:100%;box-sizing:border-box}
+.rule strong{font-family:var(--font-title);color:color-mix(in srgb,var(--c) 38%,#14141f)}
+hr{border:0;border-top:2px dashed var(--accent);opacity:.5;margin:20px 0 4px}
+.banner{margin-top:20px;padding:10px;text-align:center;background:var(--accent-soft);
+  border:2px solid var(--accent);font-family:var(--font-title);
+  text-transform:uppercase;letter-spacing:.04em}
+.pageno{position:absolute;bottom:16px;left:0;right:0;text-align:center;
+  font-family:var(--font-hand);font-size:1.1rem;color:color-mix(in srgb,var(--ink) 72%,white)}
+a.link{color:var(--link);font-weight:700;text-decoration:underline wavy var(--link);
+  text-underline-offset:3px;word-break:break-all}
+/* Legend */
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.legend span{font-family:var(--font-hand);font-size:1.15rem;padding:2px 12px;border-radius:20px}
+/* Box-Model */
+.bm{max-width:400px;margin:14px auto 0;font-family:var(--font-title);font-size:.8rem}
+.bm .lbl{display:block;margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em}
+.bm-margin{padding:10px 18px 18px;border:2px dashed var(--c3);background:color-mix(in srgb,var(--c3) 16%,white);border-radius:6px}
+.bm-border{padding:10px 18px 18px;border:5px solid var(--c2);background:#fff;border-radius:4px}
+.bm-padding{padding:10px 18px 18px;background:color-mix(in srgb,var(--c1) 22%,white)}
+.bm-content{padding:16px;text-align:center;background:var(--accent-soft);border-radius:4px;
+  font-family:var(--font-hand);font-size:1.3rem}
+/* Flex-Demo */
+.demo{margin-top:12px;font-family:var(--font-hand);font-size:1.15rem}
+.demo .cap{font-family:var(--font-title);font-size:.78rem;text-transform:uppercase;margin-bottom:4px}
+.flexdemo{display:flex;gap:8px;padding:10px;border:2px dashed var(--c5);border-radius:10px;background:#fff}
+.flexdemo i{font-style:normal;flex:1;min-width:0;text-align:center;padding:8px 0;border-radius:8px;color:var(--ink);font-weight:700}
+.flexdemo i:nth-child(1){background:color-mix(in srgb,var(--c5) 28%,white)}
+.flexdemo i:nth-child(2){background:color-mix(in srgb,var(--c2) 28%,white)}
+.flexdemo i:nth-child(3){background:color-mix(in srgb,var(--c4) 28%,white)}
+.griddemo{display:grid;grid-template-columns:1fr 2fr;grid-template-rows:auto auto auto;gap:6px;
+  padding:10px;border:2px dashed var(--c6);border-radius:10px;background:#fff;text-align:center}
+.griddemo i{font-style:normal;padding:8px 0;border-radius:8px;color:var(--ink);font-weight:700}
+.griddemo .h{grid-column:1 / 3;background:color-mix(in srgb,var(--c6) 28%,white)}
+.griddemo .sb{background:color-mix(in srgb,var(--c3) 28%,white)}
+.griddemo .m{background:color-mix(in srgb,var(--c2) 28%,white)}
+.griddemo .f{grid-column:1 / 3;background:color-mix(in srgb,var(--c4) 28%,white)}
+
+/* === Ornements SVG (carnet, crayons, étoiles...) === */
+.sheet{position:relative}
+nav.crumb{font-family:var(--font-hand);font-size:1.15rem;margin:10px 0 0}
+nav.crumb a{color:var(--link);text-decoration:underline;text-decoration-color:var(--link);text-underline-offset:3px}
+nav.crumb a:hover{text-decoration-thickness:2px}
+.orn{position:absolute;top:16px;display:flex;gap:2px;align-items:flex-start;pointer-events:none}
+.orn.tl{left:18px}
+.orn.tr{right:18px}
+.orn svg{display:block;overflow:visible}
+.orn .big{width:78px;height:88px}
+.orn .bulb{width:38px;height:46px;margin-top:6px}
+.orn .star{width:26px;height:26px}
+.orn .heart{width:28px;height:28px;margin-top:10px}
+.sheet > h1,
+.sheet:not(:has(> h1)) > h2:first-of-type{padding:0 92px;text-align:center;box-sizing:border-box}
+@media (max-width:640px){body{padding:10px}.orn{display:none}.sheet{padding:22px 14px 40px;overflow-x:clip}.sheet > h1,.sheet:not(:has(> h1)) > h2:first-of-type{padding:0}}
+@media print{
+  @page{size:A4;margin:10mm}
+  body{background:#fff;padding:0}
+  .sheet{box-shadow:none;margin:0;min-height:auto;break-after:page;border-radius:0}
+  .sheet:last-of-type{break-after:auto}
+  .card,.note,.tip,.rule,pre,.demo,.bm,.gloss div{break-inside:avoid}
+}
+
+/* === a11y === */
+a{color:var(--link)}
+a:hover{color:var(--link);text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+a:focus:not(:focus-visible){outline:none}
+.skip-link{position:absolute;top:0;left:0;transform:translateY(-120%);
+  background:var(--paper);color:var(--link);padding:10px 16px;border:2px solid var(--link);
+  border-radius:8px;font-family:var(--font-title);font-weight:700;text-decoration:underline;z-index:100}
+.skip-link:focus,.skip-link:focus-visible{transform:translateY(0);outline:3px solid var(--link);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+
+
+
+
+
+
+
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+
+<!-- ============ PAGE 1 ============ -->
+<main id="main" class="sheet" tabindex="-1">
+  <div class="orn tl" aria-hidden="true"><svg class="big" viewBox="0 0 80 90" aria-hidden="true">
+  <g transform="rotate(-8 40 48)">
+    <rect x="16" y="10" width="52" height="68" rx="7" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.5"/>
+    <rect x="28" y="24" width="30" height="16" rx="3" style="fill:#fff;stroke:var(--ink);stroke-width:2"/>
+    <path d="M43 36c-4-3-6-5-6-7a3 3 0 0 1 6-.8 3 3 0 0 1 6 .8c0 2-2 4-6 7z" style="fill:var(--accent)"/>
+    <g style="fill:#fff;stroke:var(--ink);stroke-width:2.2">
+      <circle cx="16" cy="22" r="3.6"/><circle cx="16" cy="34" r="3.6"/><circle cx="16" cy="46" r="3.6"/>
+      <circle cx="16" cy="58" r="3.6"/><circle cx="16" cy="70" r="3.6"/>
+    </g>
+  </g>
+  <path d="M70 4l2.2 4.8 5.2.6-3.9 3.5 1.1 5.1L70 15.4l-4.6 2.6 1.1-5.1-3.9-3.5 5.2-.6z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round"/>
+</svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="big" viewBox="0 0 80 90" aria-hidden="true">
+  <g style="stroke:var(--ink);stroke-width:2;stroke-linejoin:round">
+    <g transform="rotate(-16 28 52)"><rect x="23" y="8" width="9" height="44" style="fill:var(--c3)"/><path d="M23 8L27.5-2 32 8z" style="fill:#f6dcc0"/></g>
+    <g transform="rotate(4 42 52)"><rect x="38" y="4" width="9" height="48" style="fill:var(--accent)"/><path d="M38 4L42.5-6 47 4z" style="fill:#f6dcc0"/></g>
+    <g transform="rotate(20 54 52)"><rect x="50" y="10" width="9" height="42" style="fill:var(--c4)"/><path d="M50 10L54.5 0 59 10z" style="fill:#f6dcc0"/></g>
+    <path d="M14 46h52l-5 36a5 5 0 0 1-5 4H24a5 5 0 0 1-5-4z" style="fill:var(--c5)"/>
+  </g>
+  <path d="M40 70c-3-2.4-4.6-4-4.6-5.6a2.3 2.3 0 0 1 4.6-.6 2.3 2.3 0 0 1 4.6.6c0 1.6-1.6 3.2-4.6 5.6z" style="fill:#fff"/>
+</svg></div>
+
+  <h1>CSS</h1>
+  <p style="text-align:center"><span class="tag">Web development · Basics</span></p>
+
+  <nav class="crumb" aria-label="Breadcrumb"><a href="../../">Home</a> <span aria-hidden="true">›</span> <a href="../">English</a> <span aria-hidden="true">›</span> <a href="index.html">WEB</a> <span aria-hidden="true">›</span> <span aria-current="page">CSS</span></nav>
+
+<h2>What is CSS?</h2>
+  <section class="grid">
+    <article class="card" style="--c:var(--c1)">
+      <h2><span class="num">1</span>The abbreviation</h2>
+      <p class="sub">Cascading Style Sheets</p>
+      <ul><li>In English: <span class="hl">cascading style sheets</span></li></ul>
+    </article>
+    <article class="card" style="--c:var(--c2)">
+      <h2><span class="num">2</span>Not a programming language!</h2>
+      <p class="sub">A design language instead</p>
+      <ul><li>CSS <span class="hl">styles</span>; it does not calculate.</li></ul>
+    </article>
+    <article class="card" style="--c:var(--c3)">
+      <h2><span class="num">3</span>Its job</h2>
+      <p class="sub">Look and layout</p>
+      <ul><li>Colors, fonts, spacing, layout</li></ul>
+    </article>
+    <article class="card" style="--c:var(--c4)">
+      <h2><span class="num">4</span>HTML + CSS</h2>
+      <p class="sub">A strong team</p>
+      <ul>
+        <li>HTML = the <span class="hl">skeleton</span></li>
+        <li>CSS = the <span class="hl">color, clothing, and design</span></li>
+      </ul>
+    </article>
+  </section>
+
+  <hr>
+  <h2>1. CSS vocabulary (syntax)</h2>
+  <p style="margin:6px 0 0">A CSS rule always follows the same <span class="hl">fixed pattern</span>:</p>
+  <pre class="codeblock"><span class="s">selector</span> {
+  <span class="p">property</span>: <span class="v">value</span>;
+}</pre>
+
+  <section class="grid">
+    <article class="card" style="--c:var(--c1)">
+      <h2><span class="num">1</span>Selector</h2>
+      <p class="sub">What should be styled?</p>
+      <ul>
+        <li>Says <span class="hl">which HTML element</span> is styled.</li>
+        <li><span class="code">p</span> = all paragraphs, <span class="code">h1</span> = headings</li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--c2)">
+      <h2><span class="num">2</span>Property</h2>
+      <p class="sub">Property — what should change?</p>
+      <ul>
+        <li><span class="code">color</span> = text color</li>
+        <li><span class="code">font-size</span> = font size</li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--c3)">
+      <h2><span class="num">3</span>Value</h2>
+      <p class="sub">Value — what should it change to?</p>
+      <ul>
+        <li><span class="code">blue</span> = blue</li>
+        <li><span class="code">16px</span> = size</li>
+      </ul>
+    </article>
+  </section>
+
+  <p style="margin:18px 0 0"><strong>Example:</strong></p>
+  <pre class="codeblock"><span class="s">h1</span> {
+  <span class="p">color</span>: <span class="v">blue</span>;
+  <span class="p">font-size</span>: <span class="v">24px</span>;
+}</pre>
+  <p style="margin:4px 0 0;font-family:var(--font-hand);font-size:1.15rem">↑ This makes all main headings blue and 24 pixels large.</p>
+  <div class="legend">
+    <span style="background:color-mix(in srgb,var(--c1) 35%,white)">Selector</span>
+    <span style="background:color-mix(in srgb,var(--c2) 35%,white)">Property</span>
+    <span style="background:color-mix(in srgb,var(--c3) 40%,white)">Value</span>
+  </div>
+  <div class="pageno">Page 1 / 7</div>
+</main>
+
+<!-- ============ PAGE 2 ============ -->
+<section class="sheet" aria-label="Page 2">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <h2>CSS selectors</h2>
+  <p style="text-align:center"><span class="tag">1b. Which element gets styled?</span></p>
+
+  <p style="margin:16px 0 0">Think of people — that helps you remember the three selectors:</p>
+  <p style="margin:8px 0 0">
+    <span class="cloud"># · one person</span>
+    <span class="cloud">. · a group</span>
+    <span class="cloud">Tag · everyone</span>
+  </p>
+
+  <section class="grid one">
+    <article class="card" style="--c:var(--c2)">
+      <h2><span class="num">1</span>ID selector</h2>
+      <p class="sub">One person · with #</p>
+      <ul>
+        <li>Like <span class="hl">one specific person</span> — unique.</li>
+        <li>In HTML: <span class="code">id="logo"</span> — only <span class="hl">once</span> per page.</li>
+        <li>In CSS: <span class="code">#logo</span> (hash + name).</li>
+      </ul>
+    </article>
+
+    <article class="card" style="--c:var(--c4)">
+      <h2><span class="num">2</span>Class selector</h2>
+      <p class="sub">A group · with .</p>
+      <ul>
+        <li>Like <span class="hl">a group</span> (e.g. the soccer team).</li>
+        <li>In HTML: <span class="code">class="btn"</span> — as often as you like.</li>
+        <li>In CSS: <span class="code">.btn</span> (dot + name).</li>
+      </ul>
+    </article>
+
+    <article class="card" style="--c:var(--c1)">
+      <h2><span class="num">3</span>Element selector</h2>
+      <p class="sub">Everyone · the tag name</p>
+      <ul>
+        <li>Like <span class="hl">everyone in the world</span> of this type.</li>
+        <li>Write the tag: <span class="code">p</span>, <span class="code">h1</span>, <span class="code">a</span></li>
+        <li>Selects <span class="hl">every</span> element of that type on the page.</li>
+      </ul>
+    </article>
+  </section>
+
+  <div class="rule">
+    <strong>Golden Rule:</strong> For styles, usually use the <span class="hl">group</span> (class).
+    Use <span class="hl">one person</span> (<span class="code">id</span>) more for anchors and JavaScript.
+  </div>
+  <div class="tip">
+    <strong>Tip:</strong> Memory aid —
+    <span class="code">#</span> = one person ·
+    <span class="code">.</span> = a group ·
+    <span class="code">p</span> = everyone
+  </div>
+  <div class="pageno">Page 2 / 7</div>
+</section>
+
+<!-- ============ PAGE 3 ============ -->
+<section class="sheet" aria-label="Page 3">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <h2>Linking CSS</h2>
+  <p style="text-align:center"><span class="tag">2. How does CSS get into the website?</span></p>
+
+  <p style="margin:16px 0 0">There are <span class="hl">three ways</span> to link CSS. The best and most important is an <span class="hl">external file</span>.</p>
+
+  <section class="grid one">
+    <article class="card" style="--c:var(--c1)">
+      <h2><span class="num">1</span>External file</h2>
+      <p class="sub">The standard ★</p>
+      <ul>
+        <li>A separate <span class="code">.css</span> file, e.g. <span class="code">style.css</span></li>
+        <li>Link it in the <span class="code">&lt;head&gt;</span> of the HTML file:</li>
+        <li><span class="code">&lt;link rel="stylesheet" href="style.css"&gt;</span></li>
+        <li>Keeps the code <span class="hl">clean and clear</span>.</li>
+      </ul>
+    </article>
+
+    <article class="card" style="--c:var(--c2)">
+      <h2><span class="num">2</span>Internal block</h2>
+      <p class="sub">Directly in the HTML file</p>
+      <ul>
+        <li>Inside a <span class="code">&lt;style&gt;</span> tag</li>
+        <li>The tag goes in the <span class="code">&lt;head&gt;</span>.</li>
+      </ul>
+    </article>
+
+    <article class="card" style="--c:var(--c6)">
+      <h2><span class="num">3</span>Inline-CSS</h2>
+      <p class="sub">Avoid! ✗</p>
+      <ul>
+        <li>Directly on the HTML element:</li>
+        <li><span class="code">&lt;p style="color: red;"&gt;</span></li>
+        <li>Makes the code <span class="hl">hard to read</span> and <span class="hl">hard to maintain</span>.</li>
+      </ul>
+    </article>
+  </section>
+
+  <div class="rule">
+    <strong>Golden Rule:</strong> Use an external file — avoid inline CSS!
+  </div>
+
+  <h3>For comparison</h3>
+  <section class="grid">
+    <article class="card" style="--c:var(--c1)">
+      <h2>External</h2>
+      <ul>
+        <li>Clean ✓</li>
+        <li>Clear ✓</li>
+        <li>Standard ✓</li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--c2)">
+      <h2>Internal</h2>
+      <ul>
+        <li>In the &lt;style&gt; tag</li>
+        <li>In the &lt;head&gt;</li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--c6)">
+      <h2>Inline</h2>
+      <ul>
+        <li>On the element</li>
+        <li>Hard to maintain</li>
+      </ul>
+    </article>
+  </section>
+  <div class="pageno">Page 3 / 7</div>
+</section>
+
+<!-- ============ PAGE 4 ============ -->
+<section class="sheet" aria-label="Page 4">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <h2>CSS basics</h2>
+  <p style="text-align:center"><span class="tag">3. The most important properties</span></p>
+
+  <section class="grid">
+    <article class="card" style="--c:var(--c1)">
+      <h2><span class="num">1</span>Colors</h2>
+      <p class="sub">color &amp; background-color</p>
+      <ul>
+        <li><span class="code">color</span> changes the <span class="hl">text color</span>.</li>
+        <li><span class="code">background-color</span> changes the <span class="hl">background color</span>.</li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--c2)">
+      <h2><span class="num">2</span>Typography</h2>
+      <p class="sub">font-family &amp; font-size</p>
+      <ul>
+        <li><span class="code">font-family</span> sets the <span class="hl">font family</span> (e.g. Arial, sans-serif).</li>
+        <li><span class="code">font-size</span> sets the <span class="hl">font size</span>.</li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--c3)">
+      <h2><span class="num">3</span>The rem unit</h2>
+      <p class="sub">root em · relative to the root</p>
+      <ul>
+        <li><span class="code">rem</span> (root em) is a <span class="hl">relative unit</span>.</li>
+        <li>Its value depends only on the font size on the root element — the <span class="code">&lt;html&gt;</span> tag.</li>
+      </ul>
+      <p class="sub" style="margin-top:10px">Why rem instead of px or em?</p>
+      <ul>
+        <li><b>Accessibility</b> If someone increases the default font in the browser, all <span class="code">rem</span> sizes <span class="hl">adjust automatically</span>. Pixels (<span class="code">px</span>) stay fixed.</li>
+        <li><b>Predictable</b> (compared to <span class="code">em</span>): <span class="code">em</span> refers to the direct parent — nesting causes a <span class="hl">multiplier effect</span>. <span class="code">rem</span> always points to <span class="code">&lt;html&gt;</span>, no matter how deep the element is.</li>
+      </ul>
+      <p class="sub" style="margin-top:10px">Not only for fonts!</p>
+      <ul>
+        <li><span class="code">rem</span> is not only for <span class="code">font-size</span> — for <span class="hl">every length property</span>:</li>
+        <li><span class="code">padding</span> and <span class="code">margin</span> (spacing)</li>
+        <li><span class="code">width</span> and <span class="code">height</span> (widths and heights)</li>
+        <li><span class="code">line-height</span>, <span class="code">border-radius</span> and more</li>
+      </ul>
+    </article>
+  </section>
+
+  <hr>
+  <h3>The box model</h3>
+  <p style="margin:6px 0 0">Every HTML element in the browser is an <span class="hl">invisible box</span>. You control it with:</p>
+
+  <div class="bm">
+    <div class="bm-margin">
+      <span class="lbl" style="color:color-mix(in srgb,var(--c3) 35%,#14141f)">margin · outer spacing</span>
+      <div class="bm-border">
+        <span class="lbl" style="color:color-mix(in srgb,var(--c2) 35%,#14141f)">border · frame</span>
+        <div class="bm-padding">
+          <span class="lbl" style="color:color-mix(in srgb,var(--c1) 35%,#14141f)">padding · inner spacing</span>
+          <div class="bm-content">Text / content</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="grid">
+    <article class="card" style="--c:var(--c1)">
+      <h2><span class="num">1</span>padding</h2>
+      <ul><li>The <span class="hl">inner spacing</span> — between text and border.</li></ul>
+    </article>
+    <article class="card" style="--c:var(--c3)">
+      <h2><span class="num">2</span>margin</h2>
+      <ul><li>The <span class="hl">outer spacing</span> — space to other elements.</li></ul>
+    </article>
+    <article class="card" style="--c:var(--c2)">
+      <h2><span class="num">3</span>border</h2>
+      <ul><li>A <span class="hl">visible border</span> around the element.</li></ul>
+    </article>
+  </section>
+  <div class="pageno">Page 4 / 7</div>
+</section>
+
+<!-- ============ PAGE 5 ============ -->
+<section class="sheet" aria-label="Page 5">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <h2>Flexbox</h2>
+  <p style="text-align:center"><span class="tag">Layout · 1-dimensional</span></p>
+
+  <section class="grid one">
+    <article class="card" style="--c:var(--c5)">
+      <h2><span class="num">1</span>What is Flexbox?</h2>
+      <p class="sub">Flexible Box Layout</p>
+      <ul>
+        <li>A modern tool to <span class="hl">arrange and align items flexibly</span>.</li>
+        <li>It used to be hard to place boxes side by side or center them perfectly.</li>
+        <li>Flexbox fixes that: a container decides how its items <span class="hl">automatically fit the available space</span>.</li>
+      </ul>
+    </article>
+  </section>
+
+  <h3>The two parts</h3>
+  <section class="grid">
+    <article class="card" style="--c:var(--c2)">
+      <h2><span class="num">1</span>Flex-Container</h2>
+      <ul><li>The outer <span class="hl">parent element</span> that enables Flexbox.</li></ul>
+    </article>
+    <article class="card" style="--c:var(--c4)">
+      <h2><span class="num">2</span>Flex-Items</h2>
+      <ul><li>The inner items that can now be <span class="hl">moved flexibly</span>.</li></ul>
+    </article>
+  </section>
+
+  <div class="demo">
+    <div class="cap">What it looks like — one row</div>
+    <div class="flexdemo"><i>Item 1</i><i>Item 2</i><i>Item 3</i></div>
+    <div style="margin-top:4px">↑ Flex container (dashed) with three flex items</div>
+  </div>
+
+  <div class="note">
+    <strong>Remember:</strong> Flexbox is made for <span class="hl">either one row OR one column</span>.
+  </div>
+
+  <section class="grid">
+    <article class="card" style="--c:var(--c1)">
+      <h2>How it works</h2>
+      <ul><li>Items are placed in <span class="hl">one direction</span> (e.g. side by side) and flex to fit the space.</li></ul>
+    </article>
+    <article class="card" style="--c:var(--c3)">
+      <h2>Typical uses</h2>
+      <ul>
+        <li>Navigation bars (links side by side)</li>
+        <li>Small groups of buttons or icons</li>
+        <li>Center items</li>
+      </ul>
+    </article>
+  </section>
+
+  <div class="tip">
+    <strong>Practice:</strong> Learn Flexbox with
+    <a class="link" href="https://flexboxfroggy.com/" target="_blank" rel="noopener noreferrer">flexboxfroggy.com<span class="sr-only"> (opens in a new tab)</span></a><br>
+    <strong>Look up:</strong> CSS-Tricks guide:
+    <a class="link" href="https://css-tricks.com/snippets/css/a-guide-to-flexbox/" target="_blank" rel="noopener noreferrer">css-tricks.com/…/a-guide-to-flexbox<span class="sr-only"> (opens in a new tab)</span></a>
+  </div>
+  <div class="pageno">Page 5 / 7</div>
+</section>
+
+<!-- ============ PAGE 6 ============ -->
+<section class="sheet" aria-label="Page 6">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <h2>CSS Grid</h2>
+  <p style="text-align:center"><span class="tag">Layout · 2-dimensional</span></p>
+
+  <section class="grid one">
+    <article class="card" style="--c:var(--c6)">
+      <h2><span class="num">2</span>What is CSS Grid?</h2>
+      <p class="sub">Like a chessboard or squared notebook paper</p>
+      <ul>
+        <li>Made for <span class="hl">rows AND columns at once</span>.</li>
+        <li><b>How it works</b>You define a fixed <span class="hl">grid</span> of columns and rows and place content exactly where you want it.</li>
+      </ul>
+    </article>
+  </section>
+
+  <div class="demo">
+    <div class="cap">What it looks like — a grid</div>
+    <div class="griddemo"><i class="h">Header</i><i class="sb">Sidebar</i><i class="m">Main content</i><i class="f">Footer</i></div>
+  </div>
+
+  <section class="grid">
+    <article class="card" style="--c:var(--c6)">
+      <h2>Typical uses</h2>
+      <ul>
+        <li>The <span class="hl">full layout</span> of a website (header, sidebar, main content, footer)</li>
+        <li>Image galleries with many tiles</li>
+        <li>Complex forms or dashboards</li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--c2)">
+      <h2>Practice &amp; look up</h2>
+      <ul>
+        <li><a class="link" href="https://cssgridgarden.com/" target="_blank" rel="noopener noreferrer">cssgridgarden.com<span class="sr-only"> (opens in a new tab)</span></a></li>
+        <li><a class="link" href="https://css-tricks.com/complete-guide-css-grid-layout/" target="_blank" rel="noopener noreferrer">CSS-Tricks: Complete Guide to Grid<span class="sr-only"> (opens in a new tab)</span></a></li>
+      </ul>
+    </article>
+  </section>
+
+  <h3>4. Rule of thumb</h3>
+  <section class="grid">
+    <article class="card" style="--c:var(--c5)">
+      <h2>Use Flexbox when …</h2>
+      <ul><li>Items should flow in <span class="hl">one direction</span> (horizontal or vertical).</li></ul>
+    </article>
+    <article class="card" style="--c:var(--c6)">
+      <h2>Use Grid when …</h2>
+      <ul><li>you need to split a <span class="hl">whole area</span> into rows and columns.</li></ul>
+    </article>
+  </section>
+
+  <div class="tip">
+    <strong>Tip:</strong> In practice the two do not exclude each other. Usually you use
+    <span class="hl">Grid for the big layout</span> of the whole site and
+    <span class="hl">Flexbox for small details</span> inside (e.g. logo and menu items side by side in the header).
+  </div>
+  <div class="pageno">Page 6 / 7</div>
+</section>
+
+<!-- ============ PAGE 7 ============ -->
+<section class="sheet" aria-label="Page 7">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <h2>CSS &amp; accessibility</h2>
+  <p style="text-align:center"><span class="tag">4. Remove barriers instead of creating them</span></p>
+
+  <p style="margin:16px 0 0">With CSS you can <span class="hl">create or remove barriers for users</span>:</p>
+
+  <section class="grid one">
+    <article class="card" style="--c:var(--c1)">
+      <h2><span class="num">1</span>Keep the focus outline</h2>
+      <p class="sub">Never remove it without a replacement!</p>
+      <ul>
+        <li>Never use <span class="code">outline: none;</span> without your own <span class="hl">clearly visible focus outline</span>.</li>
+        <li>Keyboard users must always see <span class="hl">which element they are on</span>.</li>
+      </ul>
+    </article>
+
+    <article class="card" style="--c:var(--c2)">
+      <h2><span class="num">2</span>Good contrast</h2>
+      <p class="sub">Separate text and background clearly</p>
+      <ul>
+        <li>Text and background must <span class="hl">stand out clearly from each other</span>.</li>
+        <li>People with visual impairments can read everything easily.</li>
+      </ul>
+    </article>
+
+    <article class="card" style="--c:var(--c3)">
+      <h2><span class="num">3</span>Scalable font size</h2>
+      <p class="sub">rem instead of px</p>
+      <ul>
+        <li>Best: <span class="hl">relative units</span> (like <span class="code">rem</span>) instead of fixed pixels (<span class="code">px</span>).</li>
+        <li>Users can <span class="hl">zoom text easily</span> in the browser.</li>
+      </ul>
+    </article>
+  </section>
+
+  <hr>
+  <p style="margin:12px 0 4px"><span class="tag">Summary</span></p>
+  <span class="cloud">CSS = design, not programming</span>
+  <span class="cloud"># person · . group · tag = all</span>
+  <span class="cloud">External file = standard</span>
+  <span class="cloud">Flexbox 1D · Grid 2D</span>
+
+  <div class="note">
+    <strong>Remember:</strong> Good CSS …
+    <ul>
+      <li>lives in an external file</li>
+      <li>picks selectors like people: one person (#), group (.), all (tag)</li>
+      <li>uses Flexbox for one direction and Grid for areas</li>
+      <li>keeps the focus outline and ensures good contrast</li>
+      <li>uses rem instead of px for font sizes</li>
+    </ul>
+  </div>
+
+  <h3>Glossary</h3>
+  <div class="gloss">
+    <div style="--c:var(--c2)"><b>ID selector (#):</b> Like <span class="hl">one person</span> — exactly one element.</div>
+    <div style="--c:var(--c4)"><b>Class selector (.):</b> Like <span class="hl">a group</span> — several elements with the same class.</div>
+    <div style="--c:var(--c1)"><b>Element selector:</b> Like <span class="hl">everyone</span> of this type — e.g. all <span class="code">p</span>.</div>
+    <div style="--c:var(--c3)"><b>Selector:</b> Says which HTML element is styled.</div>
+    <div style="--c:var(--c5)"><b>Flexbox:</b> Layout in one direction (row or column).</div>
+    <div style="--c:var(--c6)"><b>Grid:</b> Layout in rows and columns at once.</div>
+  </div>
+
+  <div class="banner">Style · Arrange · Stay accessible</div>
+  <div class="pageno">Page 7 / 7</div>
+</section>
+
+</body>
+</html>

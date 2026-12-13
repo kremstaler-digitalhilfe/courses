@@ -1,0 +1,1021 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI &amp; Prompting in the IDE</title>
+<link rel="icon" href="../../favicon.png" type="image/png" sizes="32x32">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Patrick+Hand&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* === THEME : seul bloc à modifier === */
+  --paper:#fffdfa; --grid:#ebe6ee; --ink:#2b2b3a; --page:#f3eef2;
+  --accent:#d44d86; --link:#0B3D91; --accent-soft:#fce4ef; --highlight:#ffe566;
+  --c1:#5faf64; --c2:#5a96d4; --c3:#e0923f;
+  --c4:#9b6fd0; --c5:#3aa89e; --c6:#e06f90;
+  /* Tool-Farben */
+  --cursor:#5a96d4; --claude:#9b6fd0; --codex:#3aa89e; --all:#7a7f8c;
+  --font-title:'Fredoka',sans-serif;
+  --font-body:'Patrick Hand',sans-serif;
+  --font-hand:'Caveat',cursive;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:var(--page);color:var(--ink);
+  font-family:var(--font-body);font-size:18px;line-height:1.4;max-width:100%;overflow-x:clip}
+.sheet{position:relative;width:100%;max-width:min(794px,100%);min-height:1050px;margin:0 auto 24px;padding:32px 28px 52px;border-radius:6px;box-sizing:border-box;
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),
+                   linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;box-shadow:0 6px 24px #0002}
+h1{font-family:var(--font-title);font-size:1.95rem;text-align:center;margin:0 0 6px;padding:0 92px}
+h1::after{content:"";display:block;height:6px;width:60%;margin:8px auto 0;
+  background:var(--accent);border-radius:6px;opacity:.7}
+h2{font-family:var(--font-title);font-size:1.25rem;margin:20px 0 4px}
+h3{font-family:var(--font-title);font-size:1.15rem;margin:18px 0 4px;display:inline-block;
+  background:var(--accent-soft);padding:3px 14px;border-radius:8px}
+.tag{display:inline-block;background:var(--accent-soft);padding:4px 14px;
+  border-radius:8px;font-family:var(--font-title);font-size:.95rem}
+nav.crumb{font-family:var(--font-hand);font-size:1.15rem;margin:10px 0 0;text-align:center}
+nav.crumb a{color:var(--link);text-decoration:underline;text-underline-offset:3px}
+nav.crumb a:hover{text-decoration-thickness:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:14px}
+.grid.one{grid-template-columns:1fr}
+.grid.three{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.card{--c:var(--c1);position:relative;border:2px solid var(--c);border-radius:var(--radius);
+  padding:14px 16px;background:color-mix(in srgb,var(--c) 5%,white);overflow-wrap:anywhere;max-width:100%;min-width:0}
+.card::before{content:"";position:absolute;top:-9px;right:18px;width:54px;height:16px;
+  background:color-mix(in srgb,var(--c) 45%,white);opacity:.8;transform:rotate(4deg);border-radius:2px}
+/* „applies to all“: Washi-Tape gelb (Surligneur) */
+.card[style*="--all"]::before{background:var(--highlight);opacity:.9}
+.card h2,.card h3{margin:0 0 4px;font-family:var(--font-title);font-size:1.05rem;background:none;padding:0;display:block}
+.card .sub{font-family:var(--font-hand);font-size:1.15rem;color:color-mix(in srgb,var(--c) 38%,#14141f);margin:0 0 8px;overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}
+.num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;padding:0;border-radius:50%;box-sizing:border-box;font-family:var(--font-title);font-size:.82rem;font-weight:700;line-height:1;letter-spacing:0;text-align:center;background:color-mix(in srgb,var(--c) 18%,white);color:var(--ink);border:2px solid var(--c);margin-right:6px}
+.card ul{list-style:none;padding:0;margin:0}
+.card li{margin:6px 0}
+.card li::before{content:"✓ ";color:color-mix(in srgb,var(--c) 38%,#14141f);font-weight:700}
+.card.dont li::before{content:"✗ ";color:color-mix(in srgb,var(--c) 42%,#14141f)}
+.card li.pro::before{content:"✓ ";color:var(--c1)}
+.card li.con::before{content:"✗ ";color:var(--c6)}
+.card li.pro .lbl{color:var(--c1);font-family:var(--font-title);font-weight:700}
+.card li.con .lbl{color:var(--c6);font-family:var(--font-title);font-weight:700}
+.card ol{padding-left:22px;margin:0}
+.card ol li{margin:6px 0}
+.card ol li::before{content:none}
+.hl{background:linear-gradient(transparent 55%,var(--highlight) 55%)}
+.code{display:inline-block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem;
+  background:#fff;border:1.5px dashed var(--c,var(--accent));border-radius:8px;padding:1px 8px;max-width:100%;overflow-wrap:anywhere}
+pre.codeblock{--c:var(--c2);display:block;width:100%;max-width:100%;box-sizing:border-box;position:relative;
+  margin:36px 0 8px;padding:32px 28px 24px;background:#fff;min-height:6.5rem;
+  border:2px dashed var(--c);border-radius:var(--radius);overflow:visible;
+  font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem;line-height:1.6;
+  white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere}
+pre.codeblock[data-lang]::after{content:attr(data-lang);position:absolute;top:-14px;left:18px;
+  background:color-mix(in srgb,var(--c) 22%,white);color:var(--ink);border:1.5px solid var(--c);
+  font-family:var(--font-title);font-size:.78rem;letter-spacing:.05em;
+  padding:3px 14px;border-radius:6px;line-height:1.2;white-space:nowrap}
+pre.codeblock .cm{color:var(--ink);font-style:italic}
+.cloud{display:inline-block;padding:8px 16px;border:2px dashed var(--accent);border-radius:40px;
+  background:#fff;font-family:var(--font-hand);font-size:1.15rem;margin:4px 4px 0 0}
+.note{border:2px solid var(--accent);border-radius:var(--radius);background:#fff;padding:12px 16px;margin-top:16px;max-width:100%;box-sizing:border-box}
+.note ul{list-style:none;padding:0;margin:6px 0 0}
+.note li{margin:4px 0}
+.note li::before{content:"♥ ";color:color-mix(in srgb,var(--accent) 45%,#14141f)}
+.tip{--c:var(--c3);border:2px dashed var(--c);border-radius:var(--radius);
+  background:color-mix(in srgb,var(--c) 6%,white);padding:10px 16px;margin-top:14px;max-width:100%;box-sizing:border-box}
+.tip strong{font-family:var(--font-title);color:color-mix(in srgb,var(--c) 38%,#14141f)}
+.rule{--c:var(--c4);border:3px solid var(--c);border-radius:var(--radius);
+  background:color-mix(in srgb,var(--c) 8%,white);padding:12px 16px;margin-top:14px;max-width:100%;box-sizing:border-box}
+.rule strong{font-family:var(--font-title);color:color-mix(in srgb,var(--c) 38%,#14141f)}
+.banner{margin-top:18px;padding:10px;text-align:center;background:var(--accent-soft);
+  border:2px solid var(--accent);font-family:var(--font-title);text-transform:uppercase;letter-spacing:.04em}
+hr{border:0;border-top:2px dashed var(--accent);opacity:.5;margin:18px 0 4px}
+.pageno{position:absolute;bottom:16px;left:0;right:0;text-align:center;
+  font-family:var(--font-hand);font-size:1.1rem;color:color-mix(in srgb,var(--ink) 72%,white)}
+.lead{margin:14px 0 0}
+.cap{font-family:var(--font-hand);font-size:1.15rem;margin:4px 0 0}
+.flow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin-top:14px}
+.flow .st{padding:5px 14px;border-radius:20px;border:2px solid var(--c);
+  background:color-mix(in srgb,var(--c) 16%,white);font-family:var(--font-title);font-size:.9rem;color:color-mix(in srgb,var(--c) 38%,#14141f)}
+.arrow{font-size:1.3rem;color:color-mix(in srgb,var(--accent) 45%,#14141f);font-weight:700}
+a.link{color:var(--link);font-weight:700;text-decoration:underline wavy var(--link);text-underline-offset:3px;
+  word-break:break-all}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px 18px;margin-top:14px}
+.gloss div{padding:8px 12px;border-left:5px solid var(--c);border-radius:6px;background:color-mix(in srgb,var(--c) 5%,white);font-size:1rem}
+.gloss b{font-family:var(--font-title);font-size:.95rem}
+.toc{list-style:none;padding:0;margin:14px 0 0}
+.toc li{margin:8px 0;padding-left:2px}
+.toc a{color:var(--link);text-decoration:underline;text-underline-offset:3px;font-family:var(--font-title);font-size:1.02rem}
+.toc .toc-n{display:inline-flex;align-items:center;justify-content:center;width:1.6rem;height:1.6rem;margin-right:8px;
+  border-radius:50%;font-size:.8rem;font-weight:700;border:2px solid var(--c,var(--accent));
+  background:color-mix(in srgb,var(--c,var(--accent)) 18%,white);color:var(--ink);vertical-align:middle}
+.orn{position:absolute;top:16px;display:flex;gap:2px;align-items:flex-start;pointer-events:none}
+.orn.tl{left:18px}.orn.tr{right:18px}
+.orn svg{display:block;overflow:visible}
+.orn .big{width:78px;height:88px}
+.orn .bulb{width:38px;height:46px;margin-top:6px}
+.orn .star{width:26px;height:26px}
+.orn .heart{width:28px;height:28px;margin-top:10px}
+.sheet > h1,
+.sheet:not(:has(> h1)) > h2:first-of-type{padding:0 92px;text-align:center;box-sizing:border-box}
+@media (max-width:640px){body{padding:10px}.orn{display:none}.sheet{padding:22px 14px 40px;overflow-x:clip}.sheet > h1,.sheet:not(:has(> h1)) > h2:first-of-type{padding:0}}
+@media print{
+  @page{size:A4;margin:10mm}
+  body{background:#fff;padding:0}
+  .sheet{box-shadow:none;margin:0;min-height:auto;break-after:page;border-radius:0}
+  .sheet:last-of-type{break-after:auto}
+  .card,.tip,.rule,.note,.flow,pre,.gloss div{break-inside:avoid}
+}
+
+
+.legend{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 0}
+.legend .chip{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:20px;
+  border:2px solid var(--c);background:color-mix(in srgb,var(--c) 14%,white);
+  font-family:var(--font-title);font-size:.88rem;color:var(--ink)}
+.legend .sw{width:12px;height:12px;border-radius:50%;background:var(--c);border:1.5px solid color-mix(in srgb,var(--c) 40%,#14141f);flex-shrink:0}
+
+/* === a11y === */
+a{color:var(--link)}
+a:hover{color:var(--link);text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+a:focus:not(:focus-visible){outline:none}
+.skip-link{position:absolute;top:0;left:0;transform:translateY(-120%);
+  background:var(--paper);color:var(--link);padding:10px 16px;border:2px solid var(--link);
+  border-radius:8px;font-family:var(--font-title);font-weight:700;text-decoration:underline;z-index:100}
+.skip-link:focus,.skip-link:focus-visible{transform:translateY(0);outline:3px solid var(--link);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0,0,0,0);white-space:nowrap;border:0}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<!-- ============ SEITE 1 · Einstieg + TOC ============ -->
+<main id="main" class="sheet" tabindex="-1">
+  <div class="orn tl" aria-hidden="true"><svg class="big" viewBox="0 0 80 90" aria-hidden="true">
+  <g transform="rotate(-8 40 48)">
+    <rect x="16" y="10" width="52" height="68" rx="7" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.5"/>
+    <rect x="28" y="24" width="30" height="16" rx="3" style="fill:#fff;stroke:var(--ink);stroke-width:2"/>
+    <path d="M43 36c-4-3-6-5-6-7a3 3 0 0 1 6-.8 3 3 0 0 1 6 .8c0 2-2 4-6 7z" style="fill:var(--accent)"/>
+    <g style="fill:#fff;stroke:var(--ink);stroke-width:2.2">
+      <circle cx="16" cy="22" r="3.6"/><circle cx="16" cy="34" r="3.6"/><circle cx="16" cy="46" r="3.6"/>
+      <circle cx="16" cy="58" r="3.6"/><circle cx="16" cy="70" r="3.6"/>
+    </g>
+  </g>
+  <path d="M70 4l2.2 4.8 5.2.6-3.9 3.5 1.1 5.1L70 15.4l-4.6 2.6 1.1-5.1-3.9-3.5 5.2-.6z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round"/>
+</svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="big" viewBox="0 0 80 90" aria-hidden="true">
+  <g style="stroke:var(--ink);stroke-width:2;stroke-linejoin:round">
+    <g transform="rotate(-16 28 52)"><rect x="23" y="8" width="9" height="44" style="fill:var(--c3)"/><path d="M23 8L27.5-2 32 8z" style="fill:#f6dcc0"/></g>
+    <g transform="rotate(4 42 52)"><rect x="38" y="4" width="9" height="48" style="fill:var(--accent)"/><path d="M38 4L42.5-6 47 4z" style="fill:#f6dcc0"/></g>
+    <g transform="rotate(20 54 52)"><rect x="50" y="10" width="9" height="42" style="fill:var(--c4)"/><path d="M50 10L54.5 0 59 10z" style="fill:#f6dcc0"/></g>
+    <path d="M14 46h52l-5 36a5 5 0 0 1-5 4H24a5 5 0 0 1-5-4z" style="fill:var(--c5)"/>
+  </g>
+  <path d="M40 70c-3-2.4-4.6-4-4.6-5.6a2.3 2.3 0 0 1 4.6-.6 2.3 2.3 0 0 1 4.6.6c0 1.6-1.6 3.2-4.6 5.6z" style="fill:#fff"/>
+</svg></div>
+
+  <h1>AI &amp; Prompting in the IDE</h1>
+  <p style="text-align:center">
+    <span class="tag">Web-PM Project Week · Cursor · Claude · Codex</span>
+  </p>
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="../../">Home</a> <span aria-hidden="true">›</span>
+    <a href="../">English</a> <span aria-hidden="true">›</span>
+    <a href="index.html">Web-PM Project Week</a> <span aria-hidden="true">›</span>
+    <span aria-current="page">AI &amp; Prompting</span>
+  </nav>
+
+  <p class="lead">AI in the editor helps — when mode, approval and <span class="hl">prompt</span> fit. Examples: Cursor, Claude Code, OpenAI Codex.</p>
+
+  <div class="legend" role="group" aria-label="Colour legend for tools">
+    <span class="chip" style="--c:var(--cursor)"><span class="sw" aria-hidden="true"></span>Cursor</span>
+    <span class="chip" style="--c:var(--claude)"><span class="sw" aria-hidden="true"></span>Claude</span>
+    <span class="chip" style="--c:var(--codex)"><span class="sw" aria-hidden="true"></span>Codex</span>
+    <span class="chip" style="--c:var(--all)"><span class="sw" style="background:var(--highlight)" aria-hidden="true"></span>applies to all</span>
+  </div>
+
+
+  <h2>Table of contents</h2>
+  <ol class="toc">
+    <li style="--c:var(--all)"><a href="#how"><span class="toc-n" aria-hidden="true">1</span>How to prompt</a></li>
+    <li style="--c:var(--all)"><a href="#codechat"><span class="toc-n" aria-hidden="true">2</span>Chat normal vs IDE · Rules</a></li>
+    <li style="--c:var(--all)"><a href="#dos"><span class="toc-n" aria-hidden="true">3</span>Do’s &amp; Don’ts</a></li>
+    <li style="--c:var(--all)"><a href="#real"><span class="toc-n" aria-hidden="true">4</span>Real-Life · Prompt Do / Don’t</a></li>
+    <li style="--c:var(--cursor)"><a href="#modi"><span class="toc-n" aria-hidden="true">5</span>Modes · Cursor</a></li>
+    <li style="--c:var(--all)"><a href="#freigabe"><span class="toc-n" aria-hidden="true">6</span>Approval · Claude &amp; Codex</a></li>
+    <li style="--c:var(--all)"><a href="#slash"><span class="toc-n" aria-hidden="true">7</span>Slash-Commands</a></li>
+    <li style="--c:var(--all)"><a href="#reviews"><span class="toc-n" aria-hidden="true">8</span>Code review · 5 roles</a></li>
+    <li style="--c:var(--all)"><a href="#tokens"><span class="toc-n" aria-hidden="true">9</span>Tokens · save</a></li>
+    <li style="--c:var(--cursor)"><a href="#skills-memory"><span class="toc-n" aria-hidden="true">10</span>Skills vs Memory</a></li>
+    <li style="--c:var(--all)"><a href="#wo"><span class="toc-n" aria-hidden="true">11</span>What is where · Paths</a></li>
+    <li style="--c:var(--all)"><a href="#glossary"><span class="toc-n" aria-hidden="true">12</span>Glossary</a></li>
+  </ol>
+
+  <div class="tip">
+    <strong>Tip · try it:</strong>
+    <a class="link" href="https://github.com/features/codespaces?locale=de-de" target="_blank" rel="noopener noreferrer">GitHub Codespaces + Copilot<span class="sr-only"> (opens in a new tab)</span></a>
+    — Cloud IDE, if you have no local tool yet.
+  </div>
+
+  <div class="pageno">Page 1 / 14</div>
+</main>
+<!-- ============ SEITE 2 · How to prompt ============ -->
+<section class="sheet" aria-label="Page 2" id="how">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <h2>1 · How to prompt</h2>
+  <p class="cap">First: where does the agent work? Then: three core rules</p>
+
+  <p class="lead">You can use AI in the <span class="hl">browser</span> next to the editor
+    (ChatGPT, Claude.ai …) or <span class="hl">in the IDE</span>
+    (Cursor, Claude Code, Codex …). Same prompt ideas — different workplace.</p>
+
+  <section class="grid">
+    <article class="card" style="--c:var(--all)">
+      <h3>Agent in the browser</h3>
+      <p class="sub">next to the IDE · tab / window</p>
+      <ul>
+        <li class="pro"><span class="lbl">Pro:</span> start fast, no setup, good for ideas &amp; explaining</li>
+        <li class="pro"><span class="lbl">Pro:</span> separate from the code — less “change by accident”</li>
+        <li class="con"><span class="lbl">Con:</span> no project context — no files, no rules</li>
+        <li class="con"><span class="lbl">Con:</span> project details are missing unless you add them</li>
+        <li class="con"><span class="lbl">Con:</span> awkward for big refactors / many files</li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--all)">
+      <h3>Agent in the IDE</h3>
+      <p class="sub">in the project · Diff &amp; files</p>
+      <ul>
+        <li class="pro"><span class="lbl">Pro:</span> project context — files, often also rules</li>
+        <li class="pro"><span class="lbl">Pro:</span> tabs, selection, local diff</li>
+        <li class="pro"><span class="lbl">Pro:</span> faster from prompt to commit</li>
+        <li class="con"><span class="lbl">Con:</span> can get lost in context (too many files)</li>
+        <li class="con"><span class="lbl">Con:</span> tokens are used up faster than in the browser</li>
+        <li class="con"><span class="lbl">Con:</span> automatic mode — without review → risk of bugs</li>
+      </ul>
+    </article>
+  </section>
+
+  <div class="rule" style="--c:var(--all)">
+    <strong>Golden Rule:</strong> Use both places — as needed.
+    Limit with good prompting: clear, small, <span class="code">@</span> only what is needed, new chat per task.
+  </div>
+
+  <div class="tip" style="--c:var(--all)">
+    <strong>Tip:</strong> Ideas / wording → often browser.
+    Code in the repo → IDE + check the changes.
+  </div>
+
+  <h3>Three core rules</h3>
+  <section class="grid three">
+    <article class="card" style="--c:var(--all)">
+      <h3><span class="num">1</span>Context</h3>
+      <p class="sub">giving context</p>
+      <ul>
+        <li>Relevant files: often with <span class="code">@</span></li>
+        <li>Or open / select / paste</li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--all)">
+      <h3><span class="num">2</span>Specific</h3>
+      <p class="sub">being specific</p>
+      <ul>
+        <li>State the goal clearly</li>
+        <li>Set a limit: e.g. only change the hover — nothing else</li>
+        <li>Show and explain the changes</li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--all)">
+      <h3><span class="num">3</span>New chat</h3>
+      <p class="sub">new task</p>
+      <ul>
+        <li>One topic per chat</li>
+        <li>Saves tokens</li>
+      </ul>
+    </article>
+  </section>
+
+  <pre class="codeblock" data-lang="Context · @" style="--c:var(--all);min-height:6.5rem"><span class="cm"># In Cursor / many IDEs: attach a file or folder</span>
+@Pill.astro Make the hover yellow — only change the hover, nothing else. Short diff.</pre>
+
+  <div class="tip" style="--c:var(--all)">
+    <strong>Tip · <span class="code">@</span>:</strong> Type <span class="code">@</span>, choose file / folder / docs.
+    Then the AI attaches the real code — without copy-paste.
+  </div>
+
+  <div class="note" style="border-color:var(--all)">
+    <strong>Remember:</strong> Let the AI suggest — <span class="hl">you</span> decide and test.
+  </div>
+
+  <div class="pageno">Page 2 / 14</div>
+</section>
+<!-- ============ SEITE 3 · Chat vs IDE ============ -->
+<section class="sheet" aria-label="Page 3" id="codechat">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <h2>2 · Chat normal vs IDE · Rules</h2>
+  <p class="cap">Short reminder — details on pros / cons → chapter 1</p>
+
+  <div class="note" style="border-color:var(--all)">
+    <strong>Remember:</strong>
+    <ul>
+      <li>Browser chat = conversation <span class="hl">about</span> code (you provide the context).</li>
+      <li>IDE agent = work <span class="hl">in</span> the project (read / change files).</li>
+      <li>Same prompt rules — in the IDE the real code context counts (open files, selection, diff).</li>
+    </ul>
+  </div>
+
+  <hr>
+  <h2 id="rules">Rules in <span class="code">.md</span> files</h2>
+  <p class="cap">Fixed rules — location depends on the IDE / agent</p>
+
+  <section class="grid three">
+    <article class="card" style="--c:var(--cursor)">
+      <h3>Cursor</h3>
+      <p class="sub"><span class="code">.cursor/rules/*.mdc</span></p>
+    </article>
+    <article class="card" style="--c:var(--claude)">
+      <h3>Claude</h3>
+      <p class="sub"><span class="code">CLAUDE.md</span> / <span class="code">.claude/</span></p>
+    </article>
+    <article class="card" style="--c:var(--codex)">
+      <h3>Codex</h3>
+      <p class="sub"><span class="code">AGENTS.md</span></p>
+    </article>
+  </section>
+  <section class="grid">
+    <article class="card" style="--c:var(--all)">
+      <h3>What to put in? · applies to all</h3>
+      <ul>
+        <li><span class="hl">Clean Code</span> / Best Practices</li>
+        <li><span class="hl">Accessibility</span> (a11y)</li>
+        <li>Language / stack conventions</li>
+      </ul>
+    </article>
+  </section>
+
+  <div class="tip" style="--c:var(--all)">
+    <strong>Tip · learning sheets as a template:</strong>
+    <a class="link" href="../WEB/clean-code-prinzipien.html">Clean Code principles</a>
+    ·
+    <a class="link" href="../WEB/barrierefreiheit-a11y.html">Accessibility (A11y)</a>
+  </div>
+
+  
+  <div class="pageno">Page 3 / 14</div>
+</section>
+
+<!-- ============ SEITE 4 · Do’s & Don’ts ============ -->
+<section class="sheet" aria-label="Page 4" id="dos">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <h2>3 · Do’s &amp; Don’ts</h2>
+  <p class="cap">Green = good prompting · Red = better avoid</p>
+
+  <section class="grid one">
+    <article class="card" style="--c:var(--c1)">
+      <h3>Do’s</h3>
+      <ul>
+        <li>Define a clear goal</li>
+        <li>Context / “look in the project”</li>
+        <li>One task per prompt</li>
+        <li>Clear and concrete — set a limit</li>
+        <li>Check &amp; test the result</li>
+        <li>Choose a fitting mode</li>
+      </ul>
+    </article>
+    <article class="card dont" style="--c:var(--c6)">
+      <h3>Don’ts</h3>
+      <ul>
+        <li>Too vague (“make it better”)</li>
+        <li>Everything at once</li>
+        <li>Leave out context</li>
+        <li>Accept blindly</li>
+        <li>Mix topics in one chat</li>
+        <li>Use the agent for pure questions (for that: Ask)</li>
+        <li>automatic mode without reviewing the changes</li>
+      </ul>
+    </article>
+  </section>
+
+  <div class="pageno">Page 4 / 14</div>
+</section>
+<!-- ============ SEITE 5 · Real-Life ============ -->
+<section class="sheet" aria-label="Page 5" id="real">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <h2>4 · Real-Life · Prompt Do / Don’t</h2>
+  <p class="cap">Reference:
+    <a class="link" href="https://github.com/kremstaler-digitalhilfe/astro-beginner-cv/tree/loesungsvorschlag/src" target="_blank" rel="noopener noreferrer">astro-beginner-cv · src<span class="sr-only"> (opens in a new tab)</span></a>
+  </p>
+
+  <h3>Neue Komponente</h3>
+  <pre class="codeblock" data-lang="Prompt · Don’t" style="--c:var(--c6)">Make a new component for hobbies.</pre>
+  <pre class="codeblock" data-lang="Prompt · Do" style="--c:var(--c1)">I need a hobby list as its own component.
+Please look in the project how other components
+are built and included, and do it the same way.
+Change only what is needed. Short diff, please explain.</pre>
+
+  <h3>Pill-Hover gelb</h3>
+  <pre class="codeblock" data-lang="Prompt · Don’t" style="--c:var(--c6)">Make the pill hover yellow.</pre>
+  <pre class="codeblock" data-lang="Prompt · Do" style="--c:var(--c1)">The nav pills should turn yellow on hover.
+Please look in the project if there is already a yellow
+colour / CSS variable, and use it.
+Text must stay readable. Only change the hover.
+Short diff, please explain.</pre>
+
+  <div class="tip">
+    <strong>Tip:</strong> The prompt holds goal + “look in the project” + limit — not finished file paths.
+  </div>
+
+  <div class="pageno">Page 5 / 14</div>
+</section>
+<!-- ============ SEITE 6 · Cursor-Modi ============ -->
+<section class="sheet" aria-label="Page 6" id="modi">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <h2>5 · Modes · Cursor</h2>
+  <p class="cap">Chat modes — what the AI may do and how it works</p>
+
+  <section class="grid">
+    <article class="card" style="--c:var(--cursor)">
+      <h3><span class="num">1</span>Ask · Questions</h3>
+      <p class="sub">Explain · understand</p>
+      <ul>
+        <li>Answer questions about the code — without making changes.</li>
+        <li>Good for learning and looking things up.</li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--cursor)">
+      <h3><span class="num">2</span>Plan · Planning</h3>
+      <p class="sub">Steps before the code</p>
+      <ul>
+        <li>Plan the implementation / change in concrete terms.</li>
+        <li>Compare approaches for the concrete implementation.</li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--cursor)">
+      <h3><span class="num">3</span>Agent · Implement</h3>
+      <p class="sub">Read &amp; change files</p>
+      <ul>
+        <li>Clear task → write / adapt code.</li>
+        <li>You check the changes line by line.</li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--cursor)">
+      <h3><span class="num">4</span>Debug · Errors</h3>
+      <p class="sub">Find &amp; fix</p>
+      <ul>
+        <li>If something is broken: find the cause.</li>
+        <li>Add the error message / steps to reproduce.</li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--cursor)">
+      <h3><span class="num">5</span>Multitask</h3>
+      <p class="sub">Several sub-tasks</p>
+      <ul>
+        <li>Work on several tasks in parallel.</li>
+        <li>Works well when the tasks are well separated.</li>
+      </ul>
+    </article>
+  </section>
+
+  <div class="flow" aria-label="Useful order">
+    <span class="st" style="--c:var(--cursor)">Ask</span>
+    <span class="arrow" aria-hidden="true">→</span>
+    <span class="st" style="--c:var(--cursor)">Plan</span>
+    <span class="arrow" aria-hidden="true">→</span>
+    <span class="st" style="--c:var(--cursor)">Agent</span>
+  </div>
+  <p class="cap" style="text-align:center">Often useful: understand / plan first, then build</p>
+
+  <div class="rule" style="--c:var(--cursor)">
+    <strong>Golden Rule:</strong> Wrong mode = poor result.
+    Question → Ask. Plan the implementation / unclear → Plan. Change code → Agent. Bug → Debug.
+  </div>
+
+  <div class="pageno">Page 6 / 14</div>
+</section>
+<!-- ============ SEITE 7 · Freigabe ============ -->
+<section class="sheet" aria-label="Page 7" id="freigabe">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <h2>6 · Approval · Claude &amp; Codex</h2>
+  <p class="cap">Names differ — same idea: how much may the AI do without you?</p>
+
+  <h3 style="background:color-mix(in srgb,var(--claude) 22%,white);border:2px solid var(--claude)">Claude Code</h3>
+  <section class="grid">
+    <article class="card" style="--c:var(--claude)">
+      <h3>Plan</h3>
+      <p class="sub"><span class="code">/plan</span> · Shift+Tab</p>
+      <ul>
+        <li>Read &amp; suggest.</li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--claude)">
+      <h3>Manual</h3>
+      <p class="sub">You confirm</p>
+      <ul>
+        <li>Code changes / terminal commands often with a question.</li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--claude)">
+      <h3>Accept Edits</h3>
+      <p class="sub">File changes faster</p>
+      <ul>
+        <li>File changes usually automatic; for terminal commands it still asks more often here.</li>
+      </ul>
+    </article>
+    <article class="card dont" style="--c:var(--c6)">
+      <h3>Auto / Bypass</h3>
+      <p class="sub">Few prompts</p>
+      <ul>
+        <li>Fast — risky without reviewing the changes.</li>
+      </ul>
+    </article>
+  </section>
+
+  <h3 style="background:color-mix(in srgb,var(--codex) 22%,white);border:2px solid var(--codex)">OpenAI Codex</h3>
+  <section class="grid">
+    <article class="card" style="--c:var(--codex)">
+      <h3>read-only</h3>
+      <p class="sub">Sandbox · look only</p>
+      <ul>
+        <li>Read / plan — writing needs approval.</li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--codex)">
+      <h3>Auto (Workspace)</h3>
+      <p class="sub">More open in the project</p>
+      <ul>
+        <li>Code changes + local commands in the project are ok.</li>
+        <li>Outside the project / network → often asks.</li>
+      </ul>
+    </article>
+    <article class="card dont" style="--c:var(--c6)">
+      <h3>Full access / YOLO</h3>
+      <p class="sub">No sandbox protection</p>
+      <ul>
+        <li><span class="code">danger-full-access</span> + no approvals.</li>
+        <li>Only with conscious review — otherwise better use another mode.</li>
+      </ul>
+    </article>
+  </section>
+
+  <div class="tip" style="--c:var(--all)">
+    <strong>Tip:</strong> Codex: change approval with <span class="code">/permissions</span>.
+    Claude: often <span class="code">Shift+Tab</span> / <span class="code">/plan</span>.
+  </div>
+
+  <div class="rule" style="--c:var(--all)">
+    <strong>Golden Rule:</strong> More automation = more risk — whether Claude, Codex or Cursor.
+  </div>
+
+  <div class="pageno">Page 7 / 14</div>
+</section>
+<!-- ============ SEITE 8 · Slash-Commands ============ -->
+<section class="sheet" aria-label="Page 8" id="slash">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <h2>7 · Slash-Commands</h2>
+  <p class="cap">Type <span class="code">/</span> — the list depends on the tool / model</p>
+
+  <div class="tip" style="--c:var(--all)">
+    <strong>Important:</strong> Not every command exists everywhere.
+    Always type <span class="code">/</span> — the list depends on Claude / Codex / Cursor.
+  </div>
+
+  <section class="grid">
+    <article class="card" style="--c:var(--claude)">
+      <h3>Claude Code</h3>
+      <p class="sub">Examples · built-in</p>
+      <ul>
+        <li><span class="code">/help</span> · <span class="code">/clear</span></li>
+        <li><span class="code">/compact</span> — summarise context</li>
+        <li><span class="code">/plan</span> · <span class="code">/context</span></li>
+        <li><span class="code">/agents</span></li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--codex)">
+      <h3>OpenAI Codex</h3>
+      <p class="sub">Examples · built-in</p>
+      <ul>
+        <li><span class="code">/permissions</span> — switch approval (Auto / Read-only …)</li>
+        <li><span class="code">/status</span> — show workspace / status</li>
+        <li><span class="code">/agents</span> — switch agents</li>
+        <li>More: type <span class="code">/</span></li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="grid one">
+    <article class="card" style="--c:var(--cursor)">
+      <h3>Cursor · custom commands</h3>
+      <p class="sub">Usually create them yourself — few fixed slash commands like Claude / Codex</p>
+      <ul>
+        <li><span class="code">/</span> type → your commands (+ skills) appear</li>
+        <li>File: <span class="code">.cursor/commands/name.md</span> → Slash <span class="code">/name</span></li>
+        <li>Project: <span class="code">.cursor/commands/</span> · personal: <span class="code">~/.cursor/commands/</span></li>
+        <li>File content = the prompt. Without a file: prompt normally.</li>
+        <li>e.g. <span class="code">/review-code</span> · <span class="code">/create-pr</span> · <span class="code">/compact</span> · <span class="code">/clear</span> — only if you save them</li>
+      </ul>
+    </article>
+  </section>
+
+  <pre class="codeblock" data-lang="Slash · Examples" style="--c:var(--all)"><span class="cm"># Claude — Save context / Plan (built-in):</span>
+/compact focus on API and open bugs
+/plan Add yellow hover to nav pills
+
+<span class="cm"># Codex — switch approval (built-in):</span>
+/permissions
+
+<span class="cm"># Cursor — create yourself (.cursor/commands/compact.md → /compact):</span>
+# Compact
+Summarise the chat briefly: goal, open, next steps.
+Forget side topics. Then continue with little context.
+
+<span class="cm"># Cursor — (.cursor/commands/clear.md → /clear):</span>
+# Clear
+Start fresh mentally: ignore the long history.
+Ask briefly for the current goal and wait.</pre>
+
+  <div class="rule" style="--c:var(--all)">
+    <strong>Golden Rule:</strong> Slash = shortcut.
+    If you do not know the command → <span class="code">/</span> or <span class="code">/help</span>, do not guess.
+  </div>
+
+  <div class="pageno">Page 8 / 14</div>
+</section>
+<!-- ============ SEITE 9 · Code-Review ============ -->
+<section class="sheet" aria-label="Page 9" id="reviews">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <h2>8 · Code review · 5 roles</h2>
+  <p class="cap">Five senior viewpoints on the same changes: with subagents let all five work in parallel — or without subagents: one prompt for all roles, or five separate chats</p>
+
+  <section class="grid">
+    <article class="card" style="--c:var(--all)">
+      <h3><span class="num">1</span>Bug Hunter</h3>
+      <p class="sub">Skeptic</p>
+      <ul>
+        <li>Edge cases, timing problems</li>
+        <li>Sicherheit, stille Fehler</li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--all)">
+      <h3><span class="num">2</span>New Teammate</h3>
+      <p class="sub">Outsider</p>
+      <ul>
+        <li>Unklare Logik / Namen</li>
+        <li>Fehlender Context / Kommentare</li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--all)">
+      <h3><span class="num">3</span>Maintainer</h3>
+      <p class="sub">Editor</p>
+      <ul>
+        <li>Ungenutzten Code streichen</li>
+        <li>Complexity ↓, readability ↑</li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--all)">
+      <h3><span class="num">4</span>Domain Architect</h3>
+      <p class="sub">Specialist</p>
+      <ul>
+        <li>Performance, Skalierung</li>
+        <li>Usual patterns / best practices</li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--all)">
+      <h3><span class="num">5</span>Pragmatist</h3>
+      <p class="sub">Executor</p>
+      <ul>
+        <li>Concrete refactors with big benefit</li>
+        <li>Missing tests before release</li>
+      </ul>
+    </article>
+  </section>
+
+  <div class="tip">
+    <strong>Tip · course extra:</strong> Additionally your own rules —
+    <a class="link" href="../WEB/clean-code-prinzipien.html">Clean Code</a> ·
+    <a class="link" href="../WEB/barrierefreiheit-a11y.html">A11y</a>
+    — as a 6th focus or build into roles 2–3.
+  </div>
+
+  <div class="flow" aria-label="After the review">
+    <span class="st" style="--c:var(--all)">Ask</span>
+    <span class="arrow" aria-hidden="true">→</span>
+    <span class="st" style="--c:var(--all)">Plan</span>
+    <span class="arrow" aria-hidden="true">→</span>
+    <span class="st" style="--c:var(--all)">Agent</span>
+    <span class="arrow" aria-hidden="true">→</span>
+    <span class="st" style="--c:var(--all)">5-role review</span>
+  </div>
+
+  <div class="pageno">Page 9 / 14</div>
+</section>
+<!-- ============ SEITE 10 · Review-Prompt ============ -->
+<section class="sheet" aria-label="Page 10">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <h2>Prompt · 5 senior reviews</h2>
+  <p class="cap">Attach diff / code · Answer: blocker vs nice-to-have per role (Must / Can)</p>
+
+  <pre class="codeblock" data-lang="Prompt · Do · EN" style="--c:var(--c1);min-height:14rem">Act as five separate senior engineers
+reviewing the code below:
+1. Bug Hunter (Skeptic): edge cases, race
+   conditions, security, silent failures.
+2. New Teammate (Outsider): confusing logic,
+   unclear naming, missing comments/context.
+3. Maintainer (Editor): cut dead code, reduce
+   complexity, readability &amp; structure.
+4. Domain Architect (Specialist): performance,
+   scalability, idiomatic patterns, best practices.
+5. Pragmatist (Executor): concrete high-impact
+   refactors &amp; missing tests before shipping.
+
+For each role: short list —
+Blockers / Nice-to-have. No fluff.</pre>
+
+  <div class="tip" style="--c:var(--all)">
+    <strong>Tip · Subagents:</strong> With Cursor / Claude / Codex (<span class="code">/agents</span>, if available):
+    five subagents with <span class="hl">one</span> role each (same changes).
+    Without subagents: this prompt once — or five short chats.
+  </div>
+
+  <pre class="codeblock" data-lang="Prompt · Don’t" style="--c:var(--c6)">Look at the code and say if it is good.</pre>
+
+  <div class="rule" style="--c:var(--all)">
+    <strong>Golden Rule:</strong> One lens = one focus.
+    With subagents: evaluating the 5 results runs automatically.
+    Without subagents: have the 5 results analysed in one <span class="hl">new extra chat</span>.
+    In the end <span class="hl">you</span> prioritise — do not apply everything blindly.
+  </div>
+
+  <div class="pageno">Page 10 / 14</div>
+</section>
+<!-- ============ SEITE 11 · Tokens ============ -->
+<section class="sheet" aria-label="Page 11" id="tokens">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <h2>9 · Token</h2>
+  <p class="cap">What matters, what uses many tokens, what saves tokens?</p>
+
+  <section class="grid one">
+    <article class="card" style="--c:var(--all)">
+      <h3>What is a token?</h3>
+      <p class="sub">Piece of text for the AI</p>
+      <ul>
+        <li>Prompt + answer + files + chat history = amount of tokens.</li>
+        <li>More tokens ≈ more cost / slower / fuller context window.</li>
+        <li>When the window is full: errors, forgetting, or automatic summarising (<span class="code">/compact</span>).</li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="grid">
+    <article class="card dont" style="--c:var(--c6)">
+      <h3>What uses tokens</h3>
+      <p class="sub">expensive</p>
+      <ul>
+        <li>Long chat with mixed topics</li>
+        <li>Whole files / repo “just look through everything”</li>
+        <li>Many irrelevant tabs / big diff</li>
+        <li>Images, logs, huge JSON without need</li>
+        <li>Many subagents with the same huge context</li>
+        <li>Paste the same code again and again</li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--c1)">
+      <h3>Save tokens</h3>
+      <p class="sub">cheaper</p>
+      <ul>
+        <li>New chat / new task (<span class="code">/clear</span>)</li>
+        <li><span class="code">/compact</span> instead of keeping everything (Claude)</li>
+        <li>Small, clear prompts + a limit</li>
+        <li>Only needed files / selected code</li>
+        <li>“Look in the project” — do not dump everything in</li>
+        <li>One focus per pass / subagent</li>
+      </ul>
+    </article>
+  </section>
+
+  <div class="tip" style="--c:var(--all)">
+    <strong>Tip:</strong> Context full?
+    Claude: <span class="code">/compact</span> or <span class="code">/context</span>.
+    Else: new chat + short status (“We make pill hover yellow”).
+  </div>
+
+  <div class="rule" style="--c:var(--all)">
+    <strong>Golden Rule:</strong> Less context junk = better answers <span class="hl">and</span> fewer tokens.
+    A too-full context window = higher error rate, worse results.
+  </div>
+
+  <div class="pageno">Page 11 / 14</div>
+</section>
+<!-- ============ SEITE 12 · Skills vs Memory ============ -->
+<section class="sheet" aria-label="Page 12" id="skills-memory">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <h2>10 · Skills vs Memory</h2>
+  <p class="cap">Two ways to keep knowledge — use them differently</p>
+
+  <section class="grid">
+    <article class="card" style="--c:var(--cursor)">
+      <h3>Skill</h3>
+      <p class="sub">Flow on demand</p>
+      <ul>
+        <li>Multi-step <span class="hl">how-to</span> (Deploy, Review, PR …)</li>
+        <li>Place: <span class="code">.cursor/skills/…/SKILL.md</span></li>
+        <li>Start: <span class="code">/</span> + name — or the agent chooses when needed</li>
+        <li>Saves tokens: only loaded when needed</li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--all)">
+      <h3>Memory</h3>
+      <p class="sub">Keep short facts</p>
+      <ul>
+        <li>Small hints: stack, preferences, “we use Astro”</li>
+        <li>Often per project / person — not as a team playbook</li>
+        <li>Chat history ≠ lasting memory</li>
+        <li>Important lasting things → prefer Rules</li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="grid one">
+    <article class="card" style="--c:var(--c1)">
+      <h3>What goes where?</h3>
+      <p class="sub">Quick decision</p>
+      <ul>
+        <li><span class="hl">Always apply</span> (style, a11y, Clean Code) → Rules</li>
+        <li><span class="hl">Repeatable process</span> (steps 1–2–3) → Skill</li>
+        <li><span class="hl">Short personal fact</span> → Memory / User-Rules</li>
+        <li>Do not put a long workflow in Memory — do not inflate short facts as a Skill</li>
+      </ul>
+    </article>
+  </section>
+
+  <div class="tip" style="--c:var(--cursor)">
+    <strong>Tip · Cursor:</strong>
+    Create a skill with <span class="code">/create-skill</span> or folder
+    <span class="code">.cursor/skills/my-skill/SKILL.md</span>.
+    Share with the team = commit the files.
+  </div>
+
+  <div class="rule" style="--c:var(--all)">
+    <strong>Golden Rule:</strong>
+    Skill = <span class="hl">how</span> to do something.
+    Memory = <span class="hl">what</span> to remember.
+    Lasting for everyone → Rules.
+  </div>
+
+  <div class="pageno">Page 12 / 14</div>
+</section>
+<!-- ============ SEITE 13 · Was ist wo ============ -->
+<section class="sheet" aria-label="Page 13" id="wo">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <h2>11 · What is where · Paths</h2>
+  <p class="cap">Same principles — different folders per tool. Not everything lives in the same place.</p>
+
+  <section class="grid">
+    <article class="card" style="--c:var(--cursor)">
+      <h3>Cursor</h3>
+      <p class="sub">Project · often <span class="code">.cursor/</span></p>
+      <ul>
+        <li>Rules: <span class="code">.cursor/rules/*.mdc</span></li>
+        <li>Skills: <span class="code">.cursor/skills/…/SKILL.md</span></li>
+        <li>Commands: <span class="code">.cursor/commands/*.md</span></li>
+        <li>Memory: Settings (no repo folder) → Team: Rules</li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--claude)">
+      <h3>Claude Code</h3>
+      <p class="sub">Project · often <span class="code">CLAUDE.md</span> / <span class="code">.claude/</span></p>
+      <ul>
+        <li>Rules: <span class="code">CLAUDE.md</span> · <span class="code">.claude/CLAUDE.md</span></li>
+        <li>Personal: <span class="code">~/.claude/CLAUDE.md</span></li>
+        <li>Skills: <span class="code">.claude/skills/…/SKILL.md</span></li>
+        <li>Memory: Auto under <span class="code">~/.claude/projects/…</span> — Team: <span class="code">CLAUDE.md</span></li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--codex)">
+      <h3>OpenAI Codex</h3>
+      <p class="sub">Project · often <span class="code">AGENTS.md</span> / <span class="code">.agents/</span></p>
+      <ul>
+        <li>Rules: <span class="code">AGENTS.md</span> (root or subfolder)</li>
+        <li>Personal: <span class="code">~/.codex/AGENTS.md</span></li>
+        <li>Skills: <span class="code">.agents/skills/</span> · <span class="code">~/.agents/skills/</span></li>
+        <li>Memory: <span class="code">~/.codex/memories/</span> — Team: <span class="code">AGENTS.md</span></li>
+      </ul>
+    </article>
+  </section>
+
+  <div class="note" style="border-color:var(--all)">
+    <strong>Remember:</strong>
+    <ul>
+      <li>File name counts: Skill = folder + <span class="code">SKILL.md</span> · Cursor rule = <span class="code">.mdc</span> · Command = file name = <span class="code">/</span> name.</li>
+      <li>Personal (<span class="code">~/…</span>) ≠ team — for the team, <span class="hl">commit</span> the files.</li>
+      <li>Principle stays: always apply → Rules · process → Skill · short fact → Memory.</li>
+    </ul>
+  </div>
+
+  <div class="pageno">Page 13 / 14</div>
+</section>
+<!-- ============ SEITE 14 · Glossar ============ -->
+<section class="sheet" aria-label="Page 14" id="glossary">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <h2>12 · Glossary</h2>
+  <p class="cap">Short explanations</p>
+
+  <div class="gloss">
+    <div style="--c:var(--all)"><b>IDE:</b> Editor with tools (e.g. Cursor, VS Code).</div>
+    <div style="--c:var(--all)"><b>Prompt:</b> Your request to the AI.</div>
+    <div style="--c:var(--cursor)"><b>Cursor:</b> IDE with modes Ask / Plan / Agent / Debug …</div>
+    <div style="--c:var(--claude)"><b>Claude Code:</b> Agent CLI from Anthropic — Plan / Manual / Auto …</div>
+    <div style="--c:var(--codex)"><b>Codex:</b> Coding agent from OpenAI — Sandbox + Approvals (<span class="code">/permissions</span>).</div>
+    <div style="--c:var(--all)"><b>Manual:</b> You confirm actions — safer start.</div>
+    <div style="--c:var(--all)"><b>Auto:</b> Automatic mode — few prompts, riskier without review.</div>
+    <div style="--c:var(--all)"><b>Sandbox:</b> Technical limit (what the AI may write or do on the network).</div>
+    <div style="--c:var(--all)"><b>Slash-Command:</b> Shortcut with <span class="code">/</span> — list depends on the tool.</div>
+    <div style="--c:var(--all)"><b>Token:</b> Piece of text for the AI (prompt, answer, files, history).</div>
+    <div style="--c:var(--claude)"><b><span class="code">/compact</span>:</b> Summarise the conversation (Claude) — save tokens.</div>
+    <div style="--c:var(--all)"><b>Rule:</b> Fixed instruction in text form — path and format depend on the tool.</div>
+    <div style="--c:var(--cursor)"><b>Skill:</b> Multi-step how-to on demand (<span class="code">.cursor/skills/…/SKILL.md</span>).</div>
+    <div style="--c:var(--all)"><b>Memory:</b> Keep short facts — for lasting team use prefer Rules.</div>
+    <div style="--c:var(--all)"><b>Subagent:</b> Extra AI with one role; function depends on the agent.</div>
+  </div>
+
+  <div class="pageno">Page 14 / 14</div>
+</section>
+
+</body>
+</html>

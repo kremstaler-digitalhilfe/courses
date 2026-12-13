@@ -1,0 +1,124 @@
+Coding · Musterlösung · Web-PM Project Week
+---
+Coding · Musterlösung
+---
+Web-PM · Branch loesungsvorschlag
+---
+JSON · Daten füllen
+---
+Was ändern?
+---
+— Browser-Titel
+---
+Foto-Datei kommt in User Story&nbsp;4. Der
+---
+-Text gehört trotzdem schon in die JSON.
+---
+Nur zum Verstehen — nichts kopieren. Platzhalter mit euren Daten ersetzen.
+---
+← Komma: noch ein Feld danach
+---
+← Komma: noch ein Objekt
+---
+Noch etwas kommt danach → Komma. Letztes Element vor
+---
+= ein Objekt (Felder mit Kommas dazwischen).
+---
+= Liste; Objekte darin mit Komma trennen — außer dem letzten.
+---
+Nach dem Speichern die Seite neu laden — oder Auto Save aktivieren (File → Auto Save). Die Texte kommen nur aus der JSON — kein HTML-Edit nötig.
+---
+schreiben.
+    Im Browser wirkt das nur, wenn das Element Zeilenumbrüche anzeigt — Klasse
+---
+auf das Text-Element:
+---
+) oder im Component setzen, das den Text rendert — und
+---
+Nav-Pill · 2 Möglichkeiten
+---
+Neuen Eintrag anhängen
+---
+ein Objekt hinzufügen
+---
+Label ist frei (z.&nbsp;B. CV Download)
+---
+ist optional (Bonus)
+---
+Vor dem neuen Objekt braucht das
+---
+Array-Element ein Komma. Das neue (letzte) endet
+---
+Möglichkeit 1, kopiere nur das was du brauchst:
+---
+Möglichkeit 2, ersetze den ganzen Block durch diesen Code.
+---
+hängen (Komma am vorherigen Eintrag nicht vergessen).
+---
+Vorheriges Array-Element braucht ein Komma. Das neue (letzte) endet
+---
+DownloadButton · 2 Möglichkeiten
+---
+Datei unter
+---
+Sieht aus wie ein
+---
+(Farbe, Padding, Hover), ist aber ein
+---
+Zielbild · sieht aus wie ein Button, bleibt ein Link
+---
+Es führt irgendwohin (PDF) →
+---
+. Nur Aktion auf der Seite →
+---
+Weiß auf dunklem Violett → Kontrast AA.
+---
+nicht nötig
+---
+Kein Client-JavaScript nötig — der Link öffnet das PDF allein.
+---
+DownloadButton · Möglichkeit 2
+---
+Möglichkeit 2, ersetze die ganze Component durch diesen Code.
+---
+· 2 Möglichkeiten
+---
+in der JSON setzen.
+---
+Kurz beschreiben, was auf dem Foto zu sehen ist.
+---
+Bei JPG müssen Dateiname und
+---
+an mehreren Stellen passen.
+---
+Beispiele · 2 Möglichkeiten
+---
+meist unverändert
+---
+Astro-Frontmatter nur anfassen, wenn Props/Imports nötig sind.
+---
+Free Task = meist nur CSS. Markup nur ändern, wenn euer Look es braucht.
+---
+— gleiche Pill-Farbe, andere Datei.
+---
+meist nicht nötig
+---
+Nur ändern, wenn euer Look Client-JS braucht.
+---
+Möglichkeit 2, ersetze den ganzen CSS-Block durch diesen Code.
+---
+Auf dem Branch stehen weitere Beispiele (Pill-Hover, Foto-Shimmer). Eine sichtbare, responsive Änderung reicht für die DoD.
+---
+Erst selbst lösen — diese Seite nur zum Abgleich oder wenn ihr steckt.
+---
+— Pfad-Präfix der Site (z.&nbsp;B.
+---
+), wichtig für Links und PDF.
+---
+— Array der Nav-Pills in der JSON.
+---
+— öffnet den Link in einem neuen Tab.
+---
+— Textalternative für Bilder (Screenreader).
+---
+— Definition of Done: wann die Story fertig ist.

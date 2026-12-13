@@ -1,0 +1,746 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 1 Agile Setup</title>
+<link rel="icon" href="../../favicon.png" type="image/png" sizes="32x32">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Patrick+Hand&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* === THEME : seul bloc à modifier === */
+  --paper:#fffdfa; --grid:#ebe6ee; --ink:#2b2b3a; --page:#f3eef2;
+  --accent:#d44d86; --link:#0B3D91; --accent-soft:#fce4ef; --highlight:#ffe566;
+  --c1:#5faf64; --c2:#5a96d4; --c3:#e0923f;
+  --c4:#9b6fd0; --c5:#3aa89e; --c6:#e06f90;
+  --font-title:'Fredoka',sans-serif;
+  --font-body:'Patrick Hand',sans-serif;
+  --font-hand:'Caveat',cursive;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:var(--page);color:var(--ink);
+  font-family:var(--font-body);font-size:18px;line-height:1.4;max-width:100%;overflow-x:clip}
+.sheet{position:relative;width:100%;max-width:min(794px,100%);min-height:1050px;margin:0 auto 24px;padding:32px 28px 52px;border-radius:6px;box-sizing:border-box;
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),
+                   linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;box-shadow:0 6px 24px #0002}
+h1{font-family:var(--font-title);font-size:2.2rem;text-align:center;margin:0 0 6px}
+h1::after{content:"";display:block;height:6px;width:60%;margin:8px auto 0;
+  background:var(--accent);border-radius:6px;opacity:.7}
+h3{font-family:var(--font-title);font-size:1.25rem;margin:22px 0 4px;display:inline-block;
+  background:var(--accent-soft);padding:3px 14px;border-radius:8px}
+.tag{display:inline-block;background:var(--accent-soft);padding:4px 14px;
+  border-radius:8px;font-family:var(--font-title);font-size:.95rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));
+  gap:18px;margin-top:20px}
+.grid.one{grid-template-columns:1fr}
+.grid.three{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.card{--c:var(--c1);position:relative;border:2px solid var(--c);
+  border-radius:var(--radius);padding:14px 16px;
+  background:color-mix(in srgb,var(--c) 5%,white);overflow-wrap:anywhere;max-width:100%;min-width:0}
+.card::before{content:"";position:absolute;top:-9px;right:18px;width:54px;height:16px;
+  background:color-mix(in srgb,var(--c) 45%,white);opacity:.8;transform:rotate(4deg);border-radius:2px}
+.card h2{margin:0 0 4px;font-family:var(--font-title);font-size:1.05rem}
+.card .sub{font-family:var(--font-hand);font-size:1.15rem;color:color-mix(in srgb,var(--c) 38%,#14141f);margin:0 0 8px;overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}
+.num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;padding:0;border-radius:50%;box-sizing:border-box;font-family:var(--font-title);font-size:.82rem;font-weight:700;line-height:1;letter-spacing:0;text-align:center;background:color-mix(in srgb,var(--c) 18%,white);color:var(--ink);border:2px solid var(--c);margin-right:6px}
+.card ul{list-style:none;padding:0;margin:0}
+.card li{margin:6px 0;padding-left:2px}
+.card li::before{content:"✓ ";color:color-mix(in srgb,var(--c) 38%,#14141f);font-weight:700}
+.card li b{font-family:var(--font-title);font-size:.78rem;text-transform:uppercase;
+  background:color-mix(in srgb,var(--c) 22%,white);color:var(--ink);border:1px solid var(--c);padding:1px 8px;border-radius:6px;margin-right:6px}
+.card ul.plain li::before{content:""}
+.hl{background:linear-gradient(transparent 55%,var(--highlight) 55%)}
+.code{display:inline-block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem;
+  background:#fff;border:1.5px dashed var(--c,var(--accent));border-radius:8px;padding:1px 8px;margin:1px 0;max-width:100%;overflow-wrap:anywhere}
+.cloud{display:inline-block;padding:8px 16px;border:2px dashed var(--accent);
+  border-radius:40px;background:#fff;font-family:var(--font-hand);font-size:1.15rem;margin:4px 4px 0 0}
+.note{border:2px solid var(--accent);border-radius:var(--radius);
+  background:#fff;padding:12px 16px;margin-top:18px;max-width:100%;box-sizing:border-box}
+.note ul{list-style:none;padding:0;margin:6px 0 0}
+.note li{margin:4px 0}
+.note li::before{content:"♥ ";color:color-mix(in srgb,var(--accent) 45%,#14141f)}
+.tip{--c:var(--c3);border:2px dashed var(--c);border-radius:var(--radius);
+  background:color-mix(in srgb,var(--c) 6%,white);padding:10px 16px;margin-top:18px;max-width:100%;box-sizing:border-box}
+.tip strong{font-family:var(--font-title);color:color-mix(in srgb,var(--c) 38%,#14141f)}
+.rule{--c:var(--c4);border:2px solid var(--c);border-radius:var(--radius);
+  background:color-mix(in srgb,var(--c) 6%,white);padding:10px 16px;margin-top:18px;max-width:100%;box-sizing:border-box}
+.rule strong{font-family:var(--font-title);color:color-mix(in srgb,var(--c) 38%,#14141f)}
+hr{border:0;border-top:2px dashed var(--accent);opacity:.5;margin:20px 0 4px}
+.banner{margin-top:20px;padding:10px;text-align:center;background:var(--accent-soft);
+  border:2px solid var(--accent);font-family:var(--font-title);
+  text-transform:uppercase;letter-spacing:.04em}
+.pageno{position:absolute;bottom:16px;left:0;right:0;text-align:center;
+  font-family:var(--font-hand);font-size:1.1rem;color:color-mix(in srgb,var(--ink) 72%,white)}
+.lead{margin:16px 0 0}
+.cap{font-family:var(--font-hand);font-size:1.15rem;margin:4px 0 0}
+.arrow{font-size:1.3rem;color:color-mix(in srgb,var(--accent) 45%,#14141f);font-weight:700}
+.demo{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-top:12px;
+  font-family:var(--font-hand);font-size:1.15rem}
+
+/* ---- Diagramme ---- */
+.diagram{width:100%;height:auto;margin-top:10px}
+.diagram text{font-family:var(--font-hand);font-size:19px;fill:var(--ink)}
+.diagram .t{font-family:var(--font-title);font-size:16px}
+.diagram .b{font-family:var(--font-title);font-size:15px}
+.fig{display:block;width:100%;max-width:100%;height:auto;margin:14px auto 0;
+  border-radius:var(--radius);border:2px solid color-mix(in srgb,var(--c4) 55%,white);
+  background:#fff;box-sizing:border-box}
+
+/* ---- Lernziele ---- */
+.check{list-style:none;padding:0;margin:0}
+.check li{margin:8px 0;padding-left:34px;position:relative}
+.check li::before{content:"";position:absolute;left:0;top:2px;width:22px;height:22px;
+  border:2.5px solid var(--accent);border-radius:6px;background:#fff}
+.check li b{font-family:var(--font-title)}
+
+/* ---- Haus vs. Kochen ---- */
+.big{font-size:2.4rem;line-height:1;display:block;margin-bottom:4px}
+
+/* ---- Tabellen (Termine, PM vs PO) ---- */
+.table{display:grid;gap:6px;margin-top:16px}
+.table.t3{grid-template-columns:minmax(0,0.9fr) minmax(0,1.2fr) minmax(0,1.2fr)}
+.table.t3b{grid-template-columns:minmax(0,0.8fr) minmax(0,1fr) minmax(0,1.4fr)}
+.table > div{min-width:0;overflow-wrap:anywhere;padding:8px 10px;border-radius:10px;border:2px solid var(--ink);background:#fff;font-size:1rem}
+.table .h{background:var(--accent-soft);border-color:var(--accent);font-family:var(--font-title);font-size:.9rem;text-align:center}
+.table .r{font-family:var(--font-title);font-size:.95rem;background:color-mix(in srgb,var(--c2) 15%,white);border-color:var(--c2)}
+.table .pm{background:color-mix(in srgb,var(--c3) 16%,white);border-color:var(--c3)}
+.table .po{background:color-mix(in srgb,var(--c1) 16%,white);border-color:var(--c1)}
+.table .e1{background:color-mix(in srgb,var(--c1) 16%,white);border-color:var(--c1)}
+.table .e2{background:color-mix(in srgb,var(--c2) 16%,white);border-color:var(--c2)}
+.table .e3{background:color-mix(in srgb,var(--c3) 16%,white);border-color:var(--c3)}
+.table .e4{background:color-mix(in srgb,var(--c4) 16%,white);border-color:var(--c4)}
+.table .ev{font-family:var(--font-title);font-size:.95rem}
+
+/* ---- SMART ---- */
+.smart{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,88px),1fr));gap:8px;margin-top:16px}
+.smart div{text-align:center;padding:10px 4px;border:2px solid var(--ink);border-radius:12px;background:#fff;
+  font-family:var(--font-hand);font-size:1.1rem;line-height:1.15}
+.smart strong{display:block;font-family:var(--font-title);font-size:2rem;line-height:1}
+.smart .s1{background:color-mix(in srgb,var(--c1) 18%,white)}
+.smart .s2{background:color-mix(in srgb,var(--c2) 18%,white)}
+.smart .s3{background:color-mix(in srgb,var(--c3) 18%,white)}
+.smart .s4{background:color-mix(in srgb,var(--c4) 18%,white)}
+.smart .s5{background:color-mix(in srgb,var(--c6) 18%,white)}
+.mk{padding:0 3px;border-radius:5px}
+.mk.s{background:color-mix(in srgb,var(--c1) 40%,white)}
+.mk.m{background:color-mix(in srgb,var(--c2) 40%,white)}
+.mk.t{background:color-mix(in srgb,var(--c6) 40%,white)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;font-family:var(--font-hand);font-size:1.1rem}
+.legend span{padding:1px 12px;border-radius:20px}
+.quote{font-size:1.05rem;line-height:1.55}
+
+/* ---- Glossar ---- */
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px 18px;margin-top:14px}
+.gloss div{padding:8px 12px;border-left:5px solid var(--c);border-radius:6px;background:color-mix(in srgb,var(--c) 5%,white);font-size:1rem}
+.gloss b{font-family:var(--font-title);font-size:.95rem}
+/* === Ornements SVG (carnet, crayons, étoiles...) === */
+.sheet{position:relative}
+.orn{position:absolute;top:16px;display:flex;gap:2px;align-items:flex-start;pointer-events:none}
+.orn.tl{left:18px}
+.orn.tr{right:18px}
+.orn svg{display:block;overflow:visible}
+.orn .big{width:78px;height:88px}
+.orn .bulb{width:38px;height:46px;margin-top:6px}
+.orn .star{width:26px;height:26px}
+.orn .heart{width:28px;height:28px;margin-top:10px}
+.sheet > h1,
+.sheet:not(:has(> h1)) > h2:first-of-type{padding:0 92px;text-align:center;box-sizing:border-box}
+@media (max-width:640px){body{padding:10px}.orn{display:none}.sheet{padding:22px 14px 40px;overflow-x:clip}.sheet > h1,.sheet:not(:has(> h1)) > h2:first-of-type{padding:0}}
+@media print{
+  @page{size:A4;margin:10mm}
+  body{background:#fff;padding:0}
+  .sheet{box-shadow:none;margin:0;min-height:auto;break-after:page;border-radius:0}
+  .sheet:last-of-type{break-after:auto}
+  .card,.note,.tip,.rule,.table,.smart,.diagram,.fig,.gloss div{break-inside:avoid}
+}
+
+/* === a11y === */
+a{color:var(--link)}
+a:hover{color:var(--link);text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+a:focus:not(:focus-visible){outline:none}
+.skip-link{position:absolute;top:0;left:0;transform:translateY(-120%);
+  background:var(--paper);color:var(--link);padding:10px 16px;border:2px solid var(--link);
+  border-radius:8px;font-family:var(--font-title);font-weight:700;text-decoration:underline;z-index:100}
+.skip-link:focus,.skip-link:focus-visible{transform:translateY(0);outline:3px solid var(--link);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+
+
+
+
+
+
+
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+
+<!-- ============ PAGE 1 ============ -->
+<main id="main" class="sheet" tabindex="-1">
+  <div class="orn tl" aria-hidden="true"><svg class="big" viewBox="0 0 80 90" aria-hidden="true">
+  <g transform="rotate(-8 40 48)">
+    <rect x="16" y="10" width="52" height="68" rx="7" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.5"/>
+    <rect x="28" y="24" width="30" height="16" rx="3" style="fill:#fff;stroke:var(--ink);stroke-width:2"/>
+    <path d="M43 36c-4-3-6-5-6-7a3 3 0 0 1 6-.8 3 3 0 0 1 6 .8c0 2-2 4-6 7z" style="fill:var(--accent)"/>
+    <g style="fill:#fff;stroke:var(--ink);stroke-width:2.2">
+      <circle cx="16" cy="22" r="3.6"/><circle cx="16" cy="34" r="3.6"/><circle cx="16" cy="46" r="3.6"/>
+      <circle cx="16" cy="58" r="3.6"/><circle cx="16" cy="70" r="3.6"/>
+    </g>
+  </g>
+  <path d="M70 4l2.2 4.8 5.2.6-3.9 3.5 1.1 5.1L70 15.4l-4.6 2.6 1.1-5.1-3.9-3.5 5.2-.6z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round"/>
+</svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="big" viewBox="0 0 80 90" aria-hidden="true">
+  <g style="stroke:var(--ink);stroke-width:2;stroke-linejoin:round">
+    <g transform="rotate(-16 28 52)"><rect x="23" y="8" width="9" height="44" style="fill:var(--c3)"/><path d="M23 8L27.5-2 32 8z" style="fill:#f6dcc0"/></g>
+    <g transform="rotate(4 42 52)"><rect x="38" y="4" width="9" height="48" style="fill:var(--accent)"/><path d="M38 4L42.5-6 47 4z" style="fill:#f6dcc0"/></g>
+    <g transform="rotate(20 54 52)"><rect x="50" y="10" width="9" height="42" style="fill:var(--c4)"/><path d="M50 10L54.5 0 59 10z" style="fill:#f6dcc0"/></g>
+    <path d="M14 46h52l-5 36a5 5 0 0 1-5 4H24a5 5 0 0 1-5-4z" style="fill:var(--c5)"/>
+  </g>
+  <path d="M40 70c-3-2.4-4.6-4-4.6-5.6a2.3 2.3 0 0 1 4.6-.6 2.3 2.3 0 0 1 4.6.6c0 1.6-1.6 3.2-4.6 5.6z" style="fill:#fff"/>
+</svg></div>
+  <h1>Module 1: Agile setup</h1>
+  <p style="text-align:center"><span class="tag">Roles and goals · Crash course</span></p>
+
+  <section class="grid one">
+    <article class="card" style="--c:var(--c5)">
+      <h2>After this module you can …</h2>
+      <ul class="check">
+        <li>explain the difference between <span class="hl">classic and agile ways of working</span></li>
+        <li>roughly tell <span class="hl">Scrum</span> and <span class="hl">Kanban</span> apart</li>
+        <li>name the <span class="hl">three Scrum roles</span> and their tasks</li>
+        <li>describe the <span class="hl">flow of a Sprint</span> with its meetings</li>
+        <li>tell <span class="hl">project manager (PM)</span> and <span class="hl">Product Owner (PO)</span> apart</li>
+        <li>write a goal with the <span class="hl">SMART method</span></li>
+      </ul>
+    </article>
+  </section>
+
+  <hr>
+  <h2>1.1 Classic and agile</h2>
+  <p class="cap">Two ways to approach a project</p>
+
+  <p class="lead"><strong>Analogy:</strong></p>
+  <section class="grid">
+    <article class="card" style="--c:var(--c3)">
+      <h2><span class="big">🏠</span>Building a house = Classic</h2>
+      <ul>
+        <li>You plan <span class="hl">everything in detail</span> first (floor plan, structure, pipes).</li>
+        <li>Changing something later is <span class="hl">very expensive</span>.</li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--c1)">
+      <h2><span class="big">🍳</span>Cooking = Agile</h2>
+      <ul>
+        <li>You <span class="hl">taste along the way</span> and adjust the seasoning.</li>
+        <li>… until it tastes right.</li>
+      </ul>
+    </article>
+  </section>
+  <div class="demo">
+    <span class="cloud">House: plan → build</span>
+    <span class="arrow">vs.</span>
+    <span class="cloud">Cooking: taste ↻ season again</span>
+  </div>
+  <div class="pageno">Page 1 / 10</div>
+</main>
+
+<!-- ============ PAGE 2 ============ -->
+<section class="sheet" aria-label="Page 2">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <h2>Waterfall vs. Agile</h2>
+  <p style="text-align:center"><span class="tag">1.1 The two approaches</span></p>
+
+  <section class="grid">
+    <article class="card" style="--c:var(--c3)">
+      <h2><span class="num">1</span>Classic (Waterfall)</h2>
+      <ul>
+        <li>All phases run <span class="hl">one after another</span>.</li>
+        <li>First plan fully, then design, build, and test.</li>
+        <li>Like a waterfall, work flows <span class="hl">in one direction only</span>.</li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--c1)">
+      <h2><span class="num">2</span>Agile</h2>
+      <ul>
+        <li>Work in <span class="hl">short, repeating phases</span>.</li>
+        <li>One phase is called a <span class="hl">Sprint</span> (usually 1 to 4 weeks).</li>
+        <li>At the end there is a <span class="hl">usable partial result</span> that you get feedback on.</li>
+      </ul>
+    </article>
+  </section>
+
+  <h3>How to read the picture</h3>
+  <svg class="diagram" viewBox="0 0 700 345" role="img" aria-label="Top: waterfall in one direction, customer sees a result only at the end. Bottom: three Sprints, customer gives feedback after each.">
+    <defs>
+      <marker id="arrw" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" fill="#e8639a"/>
+      </marker>
+    </defs>
+    <text class="t" x="10" y="20">Classic (Waterfall)</text>
+    <g stroke="#2b2b3a" stroke-width="2" fill="#fde7cf">
+      <rect x="10"  y="34"  width="124" height="34" rx="9"/>
+      <rect x="146" y="56"  width="124" height="34" rx="9"/>
+      <rect x="282" y="78"  width="124" height="34" rx="9"/>
+      <rect x="418" y="100" width="124" height="34" rx="9"/>
+      <rect x="554" y="122" width="124" height="34" rx="9" fill="#f9c58a"/>
+    </g>
+    <g class="b" text-anchor="middle">
+      <text class="b" x="72"  y="56">Plan</text>
+      <text class="b" x="208" y="78">Design</text>
+      <text class="b" x="344" y="100">Build</text>
+      <text class="b" x="480" y="122">Test</text>
+      <text class="b" x="616" y="144">Release</text>
+    </g>
+    <g stroke="#e8639a" stroke-width="2.5" fill="none" marker-end="url(#arrw)">
+      <line x1="134" y1="51" x2="146" y2="66"/>
+      <line x1="270" y1="73" x2="282" y2="88"/>
+      <line x1="406" y1="95" x2="418" y2="110"/>
+      <line x1="542" y1="117" x2="554" y2="132"/>
+    </g>
+    <text x="690" y="182" text-anchor="end">Customer sees a result only at the end →</text>
+
+    <line x1="10" y1="205" x2="690" y2="205" stroke="#e8639a" stroke-width="2" stroke-dasharray="6 5" opacity=".6"/>
+
+    <text class="t" x="10" y="232">Agile</text>
+    <g stroke="#2b2b3a" stroke-width="2" fill="#d7efd9">
+      <rect x="10"  y="246" width="190" height="58" rx="14"/>
+      <rect x="255" y="246" width="190" height="58" rx="14"/>
+      <rect x="500" y="246" width="190" height="58" rx="14"/>
+    </g>
+    <g text-anchor="middle">
+      <text class="b" x="105" y="270">Sprint 1 ↻</text><text x="105" y="292">Transfer ready</text>
+      <text class="b" x="350" y="270">Sprint 2 ↻</text><text x="350" y="292">next feature</text>
+      <text class="b" x="595" y="270">Sprint 3 ↻</text><text x="595" y="292">next feature</text>
+    </g>
+    <g stroke="#e8639a" stroke-width="2.5" fill="none" marker-end="url(#arrw)">
+      <line x1="200" y1="275" x2="255" y2="275"/>
+      <line x1="445" y1="275" x2="500" y2="275"/>
+    </g>
+    <g text-anchor="middle">
+      <text x="105" y="330">Customer: Feedback ✓</text>
+      <text x="350" y="330">Customer: Feedback ✓</text>
+      <text x="595" y="330">Customer: Feedback ✓</text>
+    </g>
+  </svg>
+  <p class="cap">At the top everything runs <span class="hl">once from left to right</span>. At the bottom <span class="hl">the loop repeats</span> — the customer sees something after every cycle.</p>
+
+  <div class="rule">
+    <strong>Golden Rule:</strong> Agile is <span class="hl">not automatically better</span>. With fixed rules (e.g. legal duties) classic work often fits well. Many companies use mixed forms (<span class="hl">hybrid</span>).
+  </div>
+  <div class="pageno">Page 2 / 10</div>
+</section>
+
+<!-- ============ PAGE 3 ============ -->
+<section class="sheet" aria-label="Page 3">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <h2>Example banking app</h2>
+  <p style="text-align:center"><span class="tag">1.1 Classic or agile in practice</span></p>
+
+  <section class="grid">
+    <article class="card" style="--c:var(--c3)">
+      <h2>Classic</h2>
+      <ul>
+        <li>All features (<span class="hl">transfer, portfolio, credit card</span>) are planned <span class="hl">12 months ahead</span>.</li>
+        <li>Only at the very end does the app appear as <span class="hl">one big release</span> (the publication for customers).</li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--c1)">
+      <h2>Agile</h2>
+      <ul>
+        <li>After <span class="hl">2 weeks</span> the most important feature is ready: the <span class="hl">transfer</span>.</li>
+        <li>It is <span class="hl">shown to customers right away</span> and tested.</li>
+        <li>In the next Sprint the next feature follows.</li>
+      </ul>
+    </article>
+  </section>
+
+  <div class="demo" style="margin-top:20px">
+    <span class="cloud">Classic: 12 months</span><span class="arrow">→</span><span class="cloud">1 big release</span>
+  </div>
+  <div class="demo">
+    <span class="cloud">Agile: 2 weeks</span><span class="arrow">→</span><span class="cloud">Transfer</span><span class="arrow">→</span><span class="cloud">Feedback</span><span class="arrow">→</span><span class="cloud">next feature</span>
+  </div>
+  <div class="pageno">Page 3 / 10</div>
+</section>
+
+<!-- ============ PAGE 4 ============ -->
+<section class="sheet" aria-label="Page 4">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <h2>1.2 Agile methods</h2>
+  <p style="text-align:center"><span class="tag">Scrum · Kanban</span></p>
+
+  <p class="lead"><span class="hl">Scrum</span> and <span class="hl">Kanban</span> are both popular agile methods to steer projects and improve teamwork. They share principles like <span class="hl">transparency</span> and <span class="hl">continuous improvement</span> — but they differ a lot in structure and flow.</p>
+
+  <section class="grid one">
+    <article class="card" style="--c:var(--c2)">
+      <h2><span class="num">1</span>Scrum</h2>
+      <p class="sub">Fixed cycles · fixed roles · clear meetings</p>
+      <ul>
+        <li>Complex projects in short <span class="hl">Sprints</span> (1–4 weeks).</li>
+        <li>Roles: Product Owner, Scrum Master, Team.</li>
+        <li>Meetings: Planning, Daily, Review, Retrospective.</li>
+        <li>During a Sprint the goals stay <span class="hl">stable</span>.</li>
+      </ul>
+    </article>
+  </section>
+
+  <img class="fig" src="colorful-scrum-board.png" width="700" height="400" alt="Scrum board with columns Todo, In Progress, Review, and Done">
+
+  <section class="grid one">
+    <article class="card" style="--c:var(--c3)">
+      <h2><span class="num">2</span>Kanban</h2>
+      <p class="sub">Continuous flow · no fixed cycles</p>
+      <ul>
+        <li>No fixed Sprint rhythm, no required roles.</li>
+        <li>Focus: fewer tasks at the same time (<span class="hl">WIP limits</span>).</li>
+        <li>This creates fewer bottlenecks in the workflow.</li>
+      </ul>
+    </article>
+  </section>
+
+  <img class="fig" src="buntes-kanban-board.png" width="700" height="400" alt="Kanban board with columns Prioritized Backlog, Ready, In Progress, Blocked, Testing, and Done">
+
+  <div class="rule">
+    <strong>In short:</strong> Scrum = structure and a fixed rhythm (complex product development).
+    Kanban = maximum flexibility (support, maintenance, ongoing tasks).
+  </div>
+  <div class="tip">
+    <strong>Tip:</strong> In classic IT and software development, <span class="hl">Scrum</span> is much more common than Kanban — often the established standard.
+  </div>
+  <div class="pageno">Page 4 / 10</div>
+</section>
+
+<!-- ============ PAGE 5 ============ -->
+<section class="sheet" aria-label="Page 5">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <h2>Where do the names come from?</h2>
+  <p style="text-align:center"><span class="tag">1.2 Not acronyms</span></p>
+
+  <p class="lead">Neither <span class="hl">Scrum</span> nor <span class="hl">Kanban</span> are acronyms where each letter stands for a word. Both are standalone terms from other fields:</p>
+
+  <section class="grid one">
+    <article class="card" style="--c:var(--c2)">
+      <h2>Scrum · from rugby</h2>
+      <p class="sub">German: “Gedränge” (scrum / huddle)</p>
+      <ul>
+        <li>In rugby players lock tightly together to move the ball forward as a group.</li>
+        <li>Metaphor: The team works <span class="hl">closely together</span> on one shared goal.</li>
+      </ul>
+    </article>
+
+    <article class="card" style="--c:var(--c3)">
+      <h2>Kanban · from Japanese</h2>
+      <p class="sub">literally “signal card” / “visual card”</p>
+      <ul>
+        <li><span lang="ja">kan</span> = visible / sign · <span lang="ja">ban</span> = card / board</li>
+        <li>From production control (known through Toyota).</li>
+        <li>Earlier: physical cards showed when new material had to be produced again.</li>
+      </ul>
+    </article>
+  </section>
+
+  <div class="pageno">Page 5 / 10</div>
+</section>
+
+<!-- ============ PAGE 6 ============ -->
+<section class="sheet" aria-label="Page 6">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <h2>Scrum roles at a glance</h2>
+  <p style="text-align:center"><span class="tag">1.2 The team without a classic boss</span></p>
+  <p class="lead">The work sits with <span class="hl">three roles</span> — without a classic boss.</p>
+
+  <svg class="diagram" viewBox="0 0 700 300" role="img" aria-label="Three Scrum roles around the Scrum Team: Product Owner, Scrum Master, Developers">
+    <g stroke="#e8639a" stroke-width="2.5" fill="none" marker-end="url(#arrw)" opacity=".85">
+      <line x1="220" y1="90" x2="290" y2="128"/>
+      <line x1="480" y1="90" x2="410" y2="128"/>
+      <line x1="350" y1="212" x2="350" y2="192"/>
+    </g>
+    <ellipse cx="350" cy="160" rx="120" ry="40" fill="#fbd3e4" stroke="#e8639a" stroke-width="2.5"/>
+    <text class="t" x="350" y="158" text-anchor="middle">Scrum-Team</text>
+    <text x="350" y="178" text-anchor="middle">without a classic boss</text>
+    <rect x="30" y="14" width="250" height="76" rx="16" fill="#d7efd9" stroke="#7bc47f" stroke-width="2.5"/>
+    <text class="t" x="155" y="40" text-anchor="middle">Product Owner (PO)</text>
+    <text x="155" y="62" text-anchor="middle">What matters most?</text>
+    <text x="155" y="82" text-anchor="middle">→ Product Backlog</text>
+    <rect x="420" y="14" width="250" height="76" rx="16" fill="#cfe2fb" stroke="#6fa8e8" stroke-width="2.5"/>
+    <text class="t" x="545" y="40" text-anchor="middle">Scrum Master (SM)</text>
+    <text x="545" y="62" text-anchor="middle">Follow the rules</text>
+    <text x="545" y="82" text-anchor="middle">→ remove blockers</text>
+    <rect x="225" y="212" width="250" height="76" rx="16" fill="#fde7cf" stroke="#f2a65a" stroke-width="2.5"/>
+    <text class="t" x="350" y="238" text-anchor="middle">Developers</text>
+    <text x="350" y="260" text-anchor="middle">Coding, design, tests</text>
+    <text x="350" y="280" text-anchor="middle">→ build the product</text>
+  </svg>
+
+  <div class="note">
+    <strong>Remember:</strong>
+    <ul>
+      <li>PO = <span class="hl">What</span> comes first?</li>
+      <li>SM = <span class="hl">How</span> does the process run, what is blocked?</li>
+      <li>Developers = <span class="hl">delivery</span> — build and test</li>
+    </ul>
+  </div>
+  <div class="pageno">Page 6 / 10</div>
+</section>
+
+<!-- ============ PAGE 7 ============ -->
+<section class="sheet" aria-label="Page 7">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <h2>The three Scrum roles</h2>
+  <p style="text-align:center"><span class="tag">1.2 Tasks and examples</span></p>
+
+  <section class="grid one">
+    <article class="card" style="--c:var(--c1)">
+      <h2><span class="num">1</span>Product Owner (PO)</h2>
+      <p class="sub">Represents customers and the business</p>
+      <ul>
+        <li>Maintains the <span class="hl">Product Backlog</span> (an ordered wish list of all work).</li>
+        <li>Decides <span class="hl">what matters most</span>.</li>
+        <li><b>Example</b> The PO decides that the <span class="hl">transfer is built before the profile picture</span> because it matters more for revenue.</li>
+      </ul>
+    </article>
+
+    <article class="card" style="--c:var(--c2)">
+      <h2><span class="num">2</span>Scrum Master (SM)</h2>
+      <p class="sub">Guardian of the rules and helper of the team</p>
+      <ul>
+        <li>Makes sure the <span class="hl">rules are followed</span>.</li>
+        <li>Clears <span class="hl">blockers</span> (impediments) out of the way.</li>
+        <li><b>Example</b> The team lacks a <span class="hl">test environment</span> (a protected test server). The SM arranges access.</li>
+      </ul>
+    </article>
+
+    <article class="card" style="--c:var(--c3)">
+      <h2><span class="num">3</span>Developers (dev team)</h2>
+      <p class="sub">The group that builds the product</p>
+      <ul>
+        <li>Coding, design, tests.</li>
+        <li>In the official rule book (<span class="hl">Scrum Guide</span>) they are simply called “Developers”.</li>
+        <li><b>Example</b> The team builds the <span class="hl">transfer screen</span> and checks that everything works without errors.</li>
+      </ul>
+    </article>
+  </section>
+  <div class="pageno">Page 7 / 10</div>
+</section>
+
+<!-- ============ PAGE 8 ============ -->
+<section class="sheet" aria-label="Page 8">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <h2>Sprint &amp; meetings</h2>
+  <p style="text-align:center"><span class="tag">1.3 The flow</span></p>
+
+  <p class="lead">A Sprint follows a <span class="hl">fixed rhythm</span> with <span class="hl">four fixed meetings</span> (events):</p>
+
+  <svg class="diagram" viewBox="0 0 700 230" role="img" aria-label="Timeline of a Sprint: Planning at the start, daily Daily Scrums, Review at the end, then Retrospective">
+    <defs>
+      <marker id="arrs" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" fill="#e8639a"/>
+      </marker>
+    </defs>
+    <rect x="30" y="104" width="470" height="32" rx="16" fill="#d7efd9" stroke="#2b2b3a" stroke-width="2"/>
+    <text class="b" x="265" y="125" text-anchor="middle">Sprint (usually 1–4 weeks)</text>
+    <g fill="#fff" stroke="#e8639a" stroke-width="2">
+      <circle cx="60" cy="150" r="5"/><circle cx="95" cy="150" r="5"/><circle cx="130" cy="150" r="5"/><circle cx="165" cy="150" r="5"/>
+      <circle cx="200" cy="150" r="5"/><circle cx="235" cy="150" r="5"/><circle cx="270" cy="150" r="5"/><circle cx="305" cy="150" r="5"/>
+      <circle cx="340" cy="150" r="5"/><circle cx="375" cy="150" r="5"/><circle cx="410" cy="150" r="5"/><circle cx="445" cy="150" r="5"/>
+      <circle cx="480" cy="150" r="5"/>
+    </g>
+    <text x="265" y="184" text-anchor="middle">Daily Scrum – daily, about 15 minutes</text>
+
+    <rect x="10" y="14" width="160" height="50" rx="14" fill="#cfe2fb" stroke="#6fa8e8" stroke-width="2.5"/>
+    <text class="b" x="90" y="35" text-anchor="middle">Sprint Planning</text>
+    <text x="90" y="55" text-anchor="middle">at the start</text>
+    <line x1="60" y1="64" x2="46" y2="102" stroke="#e8639a" stroke-width="2.5" marker-end="url(#arrs)"/>
+
+    <rect x="340" y="14" width="160" height="50" rx="14" fill="#fde7cf" stroke="#f2a65a" stroke-width="2.5"/>
+    <text class="b" x="420" y="35" text-anchor="middle">Sprint Review</text>
+    <text x="420" y="55" text-anchor="middle">at the end</text>
+    <line x1="470" y1="64" x2="484" y2="102" stroke="#e8639a" stroke-width="2.5" marker-end="url(#arrs)"/>
+
+    <rect x="530" y="96" width="160" height="50" rx="14" fill="#e6d8f5" stroke="#b58be0" stroke-width="2.5"/>
+    <text class="b" x="610" y="117" text-anchor="middle">Retrospective</text>
+    <text x="610" y="137" text-anchor="middle">after the Review</text>
+    <line x1="500" y1="120" x2="528" y2="120" stroke="#e8639a" stroke-width="2.5" marker-end="url(#arrs)"/>
+
+    <text x="500" y="218" text-anchor="end">→ Result: Increment (usable partial result)</text>
+  </svg>
+
+  <div class="table t3b" role="group" aria-label="Scrum events">
+    <div class="h">Meeting</div><div class="h">When</div><div class="h">Purpose</div>
+    <div class="e2 ev">Sprint Planning</div><div class="e2">At the start of the Sprint</div><div class="e2">The team picks from the Product Backlog what it can finish in the Sprint.</div>
+    <div class="e1 ev">Daily Scrum</div><div class="e1">Daily, about 15 minutes</div><div class="e1">Short sync: What is going on, where is it stuck?</div>
+    <div class="e3 ev">Sprint Review</div><div class="e3">At the end of the Sprint</div><div class="e3">The team shows the result; stakeholders give feedback.</div>
+    <div class="e4 ev">Sprint Retro</div><div class="e4">After the Review</div><div class="e4">The team discusses how it can work together better.</div>
+  </div>
+
+  <div class="tip">
+    <strong>Tip:</strong> Review = <span class="hl">What</span> did we build? · Retrospective = <span class="hl">How</span> did we work together?
+  </div>
+  <div class="pageno">Page 8 / 10</div>
+</section>
+
+<!-- ============ PAGE 9 ============ -->
+<section class="sheet" aria-label="Page 9">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <h2>Terms, PM &amp; PO, SMART</h2>
+  <p style="text-align:center"><span class="tag">1.3 – 1.5</span></p>
+
+  <h3>Important terms in the flow</h3>
+  <section class="grid three">
+    <article class="card" style="--c:var(--c2)">
+      <h2>Sprint Backlog</h2>
+      <ul class="plain"><li>Work the team has taken on <span class="hl">specifically for the current Sprint</span>.</li></ul>
+    </article>
+    <article class="card" style="--c:var(--c1)">
+      <h2>Inkrement</h2>
+      <ul class="plain"><li>The <span class="hl">working Increment</span> at the end of a Sprint.</li></ul>
+    </article>
+    <article class="card" style="--c:var(--c4)">
+      <h2>Definition of Done</h2>
+      <ul class="plain"><li>Shared <span class="hl">checklist</span>: When is work truly “done”? (coded, tested, checked)</li></ul>
+    </article>
+  </section>
+  <div class="demo">
+    <span class="cloud">Product Backlog</span><span class="arrow">→ Planning →</span>
+    <span class="cloud">Sprint Backlog</span><span class="arrow">→ Sprint →</span>
+    <span class="cloud">Inkrement</span>
+  </div>
+
+  <hr>
+  <h3>1.4 Project Manager (PM) vs. Product Owner (PO)</h3>
+  <p class="cap">In many companies both roles exist side by side — with different focuses.</p>
+  <div class="table t3" role="group" aria-label="PM and PO compared">
+    <div></div><div class="h">Project Manager (PM)</div><div class="h">Product Owner (PO)</div>
+    <div class="r">Focus</div><div class="pm">Watches <b>time and money</b></div><div class="po">Watches <b>value for the customer</b></div>
+    <div class="r">Typical question</div><div class="pm">Will we make it on time and in budget?</div><div class="po">Are we building the right thing?</div>
+    <div class="r">Term</div><div class="pm">Milestone (mid-goal with a fixed date)</div><div class="po">Product Backlog (ordered wish list)</div>
+  </div>
+
+  <hr>
+  <h3>1.5 SMART goals</h3>
+  <p class="cap">Unclear goals lead to conflict and disappointment. SMART is a memory aid for good goals:</p>
+  <div class="smart" role="list">
+    <div class="s1" role="listitem"><strong>S</strong>Specific<br>clear and unambiguous</div>
+    <div class="s2" role="listitem"><strong>M</strong>Measurable<br>with a number or measure</div>
+    <div class="s3" role="listitem"><strong>A</strong>Achievable<br>sensible, accepted</div>
+    <div class="s4" role="listitem"><strong>R</strong>Realistic<br>reachable</div>
+    <div class="s5" role="listitem"><strong>T</strong>Time-bound<br>with a date</div>
+  </div>
+  <div class="pageno">Page 9 / 10</div>
+</section>
+
+<!-- ============ PAGE 10 ============ -->
+<section class="sheet" aria-label="Page 10">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <h2>SMART in practice</h2>
+  <p style="text-align:center"><span class="tag">1.5 Example &amp; Summary</span></p>
+
+  <section class="grid one">
+    <article class="card" style="--c:var(--c6)">
+      <h2>✗ Not SMART</h2>
+      <ul class="plain"><li class="quote">“The website must get faster.”</li></ul>
+    </article>
+    <article class="card" style="--c:var(--c1)">
+      <h2>✓ SMART</h2>
+      <ul class="plain">
+        <li class="quote">“<span class="mk s">The two frontend developers</span> (they build the visible part in the browser) bring <span class="mk s">the home page load time</span> <span class="mk t">in the next Sprint by October 25</span> <span class="mk m">down to under 1.5 seconds</span>. <span class="mk m">Measured with Google Lighthouse</span> (a free audit tool).”</li>
+      </ul>
+      <div class="legend">
+        <span style="background:color-mix(in srgb,var(--c1) 40%,white)">S = who &amp; what exactly</span>
+        <span style="background:color-mix(in srgb,var(--c2) 40%,white)">M = number &amp; measure method</span>
+        <span style="background:color-mix(in srgb,var(--c6) 40%,white)">T = deadline</span>
+      </div>
+    </article>
+  </section>
+
+  <hr>
+  <h3>Summary Module 1</h3>
+  <section class="grid one">
+    <article class="card" style="--c:var(--c5)">
+      <ul>
+        <li><span class="hl">Classic</span> plans everything upfront. <span class="hl">Agile</span> works in short Sprints with early feedback.</li>
+        <li><span class="hl">Scrum</span> = fixed rhythm; <span class="hl">Kanban</span> = flowing work with WIP limits. Both are <span class="hl">not acronyms</span>.</li>
+        <li>Scrum has <span class="hl">three roles</span>: Product Owner (product value), Scrum Master (process &amp; help), and Developers (delivery).</li>
+        <li>A Sprint has <span class="hl">four meetings</span>: Planning, Daily, Review, and Retrospective.</li>
+        <li>The PM watches <span class="hl">time and money</span>; the PO watches <span class="hl">value for the customer</span>.</li>
+        <li><span class="hl">SMART</span> helps you write clear and measurable goals.</li>
+      </ul>
+    </article>
+  </section>
+
+  <h3>Glossary Module 1</h3>
+  <div class="gloss">
+    <div style="--c:var(--c1)"><b>Agile:</b> Way of working in small steps with regular feedback.</div>
+    <div style="--c:var(--c2)"><b>Blocker:</b> Impediment that stops the team’s work.</div>
+    <div style="--c:var(--c3)"><b>Definition of Done:</b> Shared checklist for when work counts as “done”.</div>
+    <div style="--c:var(--c4)"><b>Frontend:</b> The part of an app that users see and use.</div>
+    <div style="--c:var(--c5)"><b>Increment:</b> Finished, working part of the product at the end of a Sprint.</div>
+    <div style="--c:var(--c6)"><b>Milestone:</b> Important mid-goal with a fixed date.</div>
+    <div style="--c:var(--c1)"><b>Product Backlog:</b> Ordered list of all wishes and work for a product.</div>
+    <div style="--c:var(--c2)"><b>Release:</b> Publishing a software version for users.</div>
+    <div style="--c:var(--c3)"><b>Sprint:</b> Fixed work phase (usually 1 to 4 weeks) that creates a partial result.</div>
+    <div style="--c:var(--c4)"><b>Kanban:</b> Agile flow without fixed Sprints — limits parallel work (WIP limits). Japanese: “signal card”.</div>
+    <div style="--c:var(--c5)"><b>Scrum:</b> Agile method with Sprints and fixed roles. Name from rugby (“scrum”) — not an acronym.</div>
+    <div style="--c:var(--c1)"><b>WIP limit:</b> Maximum number of tasks “in progress” at the same time.</div>
+    <div style="--c:var(--c2)"><b>Test environment:</b> Separate server or area for safe trying out.</div>
+  </div>
+
+  <div class="banner">Plan · Deliver · Learn · Improve</div>
+  <div class="pageno">Page 10 / 10</div>
+</section>
+
+</body>
+</html>

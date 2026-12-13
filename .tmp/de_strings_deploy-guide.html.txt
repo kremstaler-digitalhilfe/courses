@@ -1,0 +1,293 @@
+macht aus deinem Repository eine öffentliche Website – kostenlos. Zuerst die Begriffe, dann die Schritte – je nach Projekt (Astro oder plain-HTML).
+---
+Begriffe einfach erklärt
+---
+GitHub Actions · Aufbau
+---
+Deployment auf GitHub Pages · Schritt für Schritt
+---
+Klassisch · vom Branch
+---
+Wo finde ich meinen Link später?
+---
+1 · Begriffe einfach erklärt
+---
+Abfolge automatisierter Schritte
+---
+, die ausgeführt werden, sobald ein Ereignis eintritt (z.&nbsp;B.
+---
+CI = Continuous Integration (Änderungen fortlaufend zusammenführen &amp; prüfen)
+---
+CD = Continuous Delivery / Deployment (fertige Version automatisch ausliefern / online stellen)
+---
+Dienst in GitHub
+---
+in GitHub integrierter
+---
+Automatisierungsdienst
+---
+stellt virtuelle Maschinen zur Verfügung, um die Pipelines jedes Mal auszuführen, wenn etwas im Repo passiert
+---
+online stellen
+---
+Dein Code liegt im Repository
+---
+= die Website öffentlich erreichbar machen
+---
+Danach: Link teilen, im Browser öffnen
+---
+Service von GitHub für statische Websites
+---
+HTML, CSS, JS (und gebaute Astro-Seiten)
+---
+aus Quellcode wird Website
+---
+Astro: Quelldateien → fertige HTML-Dateien
+---
+Plain-HTML: oft kein Build nötig
+---
+Der Build kann lokal oder auf GitHub laufen
+---
+Config &amp; Herkunft der Live-Seite
+---
+site / base: Domain + Pfad (wichtig bei Astro)
+---
+Branch (
+---
+Pipeline = die Abfolge · GitHub Actions = der Dienst, der sie ausführt
+---
+Astro braucht meist
+---
+1.1 · GitHub Actions · Aufbau
+---
+Wie ist das Ganze konkret aufgebaut?
+---
+– hier liegt die YAML-Datei, wenn GitHub Pages schon aktiviert wurde (kommt in Kapitel&nbsp;2 im Step-by-Step-Guide)
+---
+der gesamte Pipeline-Ablauf
+---
+Der komplette Ablauf, der in einer YAML-Datei gespeichert ist
+---
+der Auslöser
+---
+Das Ereignis, das den Workflow startet (z.&nbsp;B. ein
+---
+auf den Haupt-Branch)
+---
+ein Arbeitsblock
+---
+Eine Gruppe von Aufgaben, die auf einer Maschine ausgeführt werden
+---
+z.&nbsp;B. ein Job für die Tests und ein anderer für das Deployment
+---
+ein einzelner Schritt
+---
+Eine einzelne Aufgabe innerhalb eines Jobs
+---
+z.&nbsp;B. Python installieren, Tests ausführen oder Dateien auf einen Server hochladen
+---
+startet den
+---
+. Darin laufen ein oder mehrere
+---
+– mit den Farben der Karten.
+---
+Gleiche Farben wie die Pills – so siehst du Event, Job und Steps in der Datei
+---
+Checkout your repository using git
+---
+2 · Deployment auf GitHub Pages · Schritt für Schritt
+---
+macht aus deinem Repository eine öffentliche Website – kostenlos. Du wählst die
+---
+, die zu deinem Projekt passt – Astro-Projekt oder plain-HTML-Seite:
+---
+Klassisch (Branch)
+---
+Empfohlen für Astro
+---
+Baut die Seite automatisch bei jedem Push
+---
+Nutzt die offizielle Action
+---
+Klassisch vom Branch
+---
+Für fertige HTML-Dateien
+---
+Kein Build-Schritt nötig
+---
+Quelle: Branch (z.&nbsp;B.
+---
+Ordner:
+---
+Für das Astro-CV in der Projektwoche nimm die Variante
+---
+. Die klassische Variante passt zu reinen HTML/CSS-Projekten ohne Build.
+---
+Deine Website-URL sieht später so aus:
+---
+Eine eigene Domain (eigene URL) geht auch – dafür brauchst du aber Extra-Schritte und ist
+---
+nicht kostenlos
+---
+2.1 · Workflow prüfen
+---
+Im Template ist die Workflow-Datei oft schon dabei. Offizielle Action:
+---
+Workflow nur bei Bedarf anlegen
+---
+Ort: VS Code · Pfad:
+---
+(Name kann im Template leicht abweichen)
+---
+: schau im Explorer nach dem Ordner
+---
+– kommt die Datei schon aus dem Template, brauchst du nichts Neues.
+---
+Fehlt sie: Ordner anlegen, Datei
+---
+erstellen und den Inhalt unten einfügen.
+---
+In VS Code speichern, committen und pushen – der Workflow startet dann auf
+---
+Committe deine
+---
+mit – die Astro Action erkennt daran den Paketmanager (npm).
+---
+Astro muss wissen, unter welcher URL die Seite live liegt.
+---
+astro.config.mjs
+---
+Ort: VS Code · Werte: site und base
+---
+: öffne
+---
+https://&lt;dein-benutzername&gt;.github.io
+---
+/&lt;dein-repo-name&gt;
+---
+(mit Slash am Anfang – z.&nbsp;B.
+---
+Speichern → committen → pushen (GitHub bekommt die Änderung).
+---
+'astro/config'
+---
+'https://&lt;dein-benutzername&gt;.github.io'
+---
+'/&lt;dein-repo-name&gt;'
+---
+site = deine GitHub-User-Domain
+---
+base = der Repo-Name als Pfad (weil die Seite unter
+---
+Sonderfall: Repo heißt genau
+---
+Ohne diesen Klick baut der Workflow – veröffentlicht aber nichts.
+---
+Ort: GitHub (Browser) · Settings → Pages
+---
+Öffne dein Repository auf
+---
+(im Browser – nicht in VS Code).
+---
+Bei Build and deployment → Source wähle
+---
+(nicht „Deploy from a branch“).
+---
+öffnen und den Workflow
+---
+prüfen – er sollte grün werden.
+---
+Zurück unter Settings → Pages findest du den Link zu deiner Live-Seite.
+---
+Source: GitHub Actions wählen
+---
+Tab Actions öffnen
+---
+Grünes Häkchen = Workflow erfolgreich
+---
+Der erste Workflow kann ein paar Minuten dauern. Rot = Fehler: klicke darauf und lies die Log-Zeilen (oft falsch gesetztes base oder fehlende
+---
+Grüner Actions-Workflow und URL erreichbar
+---
+2.4 · Klassisch · vom Branch
+---
+Für Projekte, die schon fertige HTML-Dateien haben – kein npm run build.
+---
+Deploy from a branch
+---
+Ort: GitHub (Browser) · Settings → Pages → Quelle: Branch
+---
+Bei Source wähle
+---
+Wähle den Branch (meist
+---
+Wähle den Ordner:
+---
+Speichern (Save). Nach kurzer Zeit erscheint die Website-URL.
+---
+Bei der klassischen Variante wählst du nur den Ordner – die Methode bleibt gleich.
+---
+liegt direkt im Root
+---
+Einfachste Variante für kleine Seiten
+---
+Achtung: der ganze Repo-Inhalt geht online (auch
+---
+Nur der Ordner
+---
+geht online
+---
+Auf GitHub unter Pages: Branch + Ordner
+---
+Praxisnah: Code im Root, Website im Unterordner
+---
+. Reines HTML → Branch +
+---
+. Nicht mischen: Wenn Actions aktiv ist, gilt der Branch-Ordner nicht.
+---
+3 · Wo finde ich meinen Link später?
+---
+Deine Live-URL liegt in den Repo-Settings unter Pages
+---
+Pfad auf GitHub
+---
+Repository → Settings → Pages
+---
+Öffne dein Repository auf GitHub.
+---
+Settings → Pages – hier findest du den Link jederzeit wieder
+---
+Speichere den Link (Browser-Lesezeichen oder Notiz). Muster:
+---
+https://&lt;user-oder-org&gt;.github.io/&lt;repo-name&gt;/
+---
+Grünes Häkchen / „live at“ = die Seite ist online
+---
+Statisches HTML → Branch, danach Ordner wählen (root oder docs)
+---
+Abfolge automatisierter Schritte. CI = Continuous Integration, CD = Continuous Delivery / Deployment.
+---
+Kostenloses Hosting für statische Websites direkt aus einem Repository.
+---
+Automatische Abläufe auf GitHub – hier: bauen und deployen bei jedem Push.
+---
+YAML-Datei unter
+---
+, die die Schritte beschreibt.
+---
+Auslöser für den Workflow (z.&nbsp;B.
+---
+Arbeitsblock mit mehreren Aufgaben auf einer Maschine.
+---
+Einzelner Schritt innerhalb eines Jobs.
+---
+Die Website öffentlich online stellen.
+---
+Die Basis-URL deiner Live-Seite in der Astro-Config.
+---
+Pfad-Präfix (meist der Repo-Name), damit Links unter
+---
+“ bei Branch-Deploy.
+---
+In den Pages-Einstellungen: woher die Website kommt (Actions oder Branch).

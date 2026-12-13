@@ -1,0 +1,1127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 2 Boards and Stories</title>
+<link rel="icon" href="../../favicon.png" type="image/png" sizes="32x32">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Patrick+Hand&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* === THEME : seul bloc à modifier === */
+  --paper:#fffdfa; --grid:#ebe6ee; --ink:#2b2b3a; --page:#f3eef2;
+  --accent:#d44d86; --link:#0B3D91; --accent-soft:#fce4ef; --highlight:#ffe566;
+  --c1:#5faf64; --c2:#5a96d4; --c3:#e0923f;
+  --c4:#9b6fd0; --c5:#3aa89e; --c6:#e06f90;
+  --font-title:'Fredoka',sans-serif;
+  --font-body:'Patrick Hand',sans-serif;
+  --font-hand:'Caveat',cursive;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:var(--page);color:var(--ink);
+  font-family:var(--font-body);font-size:18px;line-height:1.4;max-width:100%;overflow-x:clip}
+.sheet{position:relative;width:100%;max-width:min(794px,100%);min-height:1050px;margin:0 auto 24px;padding:32px 28px 52px;border-radius:6px;box-sizing:border-box;
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),
+                   linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;box-shadow:0 6px 24px #0002}
+h1{font-family:var(--font-title);font-size:2.2rem;text-align:center;margin:0 0 6px}
+h1::after{content:"";display:block;height:6px;width:60%;margin:8px auto 0;
+  background:var(--accent);border-radius:6px;opacity:.7}
+h3{font-family:var(--font-title);font-size:1.25rem;margin:22px 0 4px;display:inline-block;
+  background:var(--accent-soft);padding:3px 14px;border-radius:8px}
+.tag{display:inline-block;background:var(--accent-soft);padding:4px 14px;
+  border-radius:8px;font-family:var(--font-title);font-size:.95rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));
+  gap:18px;margin-top:20px}
+.grid.one{grid-template-columns:1fr}
+.grid.three{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.card{--c:var(--c1);position:relative;border:2px solid var(--c);
+  border-radius:var(--radius);padding:14px 16px;
+  background:color-mix(in srgb,var(--c) 5%,white);overflow-wrap:anywhere;max-width:100%;min-width:0}
+.card::before{content:"";position:absolute;top:-9px;right:18px;width:54px;height:16px;
+  background:color-mix(in srgb,var(--c) 45%,white);opacity:.8;transform:rotate(4deg);border-radius:2px}
+.card h2{margin:0 0 4px;font-family:var(--font-title);font-size:1.05rem}
+.card .sub{font-family:var(--font-hand);font-size:1.15rem;color:color-mix(in srgb,var(--c) 38%,#14141f);margin:0 0 8px;overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}
+.num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;padding:0;border-radius:50%;box-sizing:border-box;font-family:var(--font-title);font-size:.82rem;font-weight:700;line-height:1;letter-spacing:0;text-align:center;background:color-mix(in srgb,var(--c) 18%,white);color:var(--ink);border:2px solid var(--c);margin-right:6px}
+.card ul{list-style:none;padding:0;margin:0}
+.card li{margin:6px 0;padding-left:2px}
+.card li::before{content:"✓ ";color:color-mix(in srgb,var(--c) 38%,#14141f);font-weight:700}
+.card li b{font-family:var(--font-title);font-size:.78rem;text-transform:uppercase;
+  background:color-mix(in srgb,var(--c) 22%,white);color:var(--ink);border:1px solid var(--c);padding:1px 8px;border-radius:6px;margin-right:6px}
+.card ul.plain li::before{content:""}
+.hl{background:linear-gradient(transparent 55%,var(--highlight) 55%)}
+.code{display:inline-block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem;
+  background:#fff;border:1.5px dashed var(--c,var(--accent));border-radius:8px;padding:1px 8px;margin:1px 0;max-width:100%;overflow-wrap:anywhere}
+.cloud{display:inline-block;padding:8px 16px;border:2px dashed var(--accent);
+  border-radius:40px;background:#fff;font-family:var(--font-hand);font-size:1.15rem;margin:4px 4px 0 0}
+.note{border:2px solid var(--accent);border-radius:var(--radius);
+  background:#fff;padding:12px 16px;margin-top:18px;max-width:100%;box-sizing:border-box}
+.note ul{list-style:none;padding:0;margin:6px 0 0}
+.note li{margin:4px 0}
+.note li::before{content:"♥ ";color:color-mix(in srgb,var(--accent) 45%,#14141f)}
+.tip{--c:var(--c3);border:2px dashed var(--c);border-radius:var(--radius);
+  background:color-mix(in srgb,var(--c) 6%,white);padding:10px 16px;margin-top:18px;max-width:100%;box-sizing:border-box}
+.tip strong{font-family:var(--font-title);color:color-mix(in srgb,var(--c) 38%,#14141f)}
+.rule{--c:var(--c4);border:2px solid var(--c);border-radius:var(--radius);
+  background:color-mix(in srgb,var(--c) 6%,white);padding:10px 16px;margin-top:18px;max-width:100%;box-sizing:border-box}
+.rule strong{font-family:var(--font-title);color:color-mix(in srgb,var(--c) 38%,#14141f)}
+hr{border:0;border-top:2px dashed var(--accent);opacity:.5;margin:20px 0 4px}
+.banner{margin-top:20px;padding:10px;text-align:center;background:var(--accent-soft);
+  border:2px solid var(--accent);font-family:var(--font-title);
+  text-transform:uppercase;letter-spacing:.04em}
+.pageno{position:absolute;bottom:16px;left:0;right:0;text-align:center;
+  font-family:var(--font-hand);font-size:1.1rem;color:color-mix(in srgb,var(--ink) 72%,white)}
+.lead{margin:16px 0 0}
+.cap{font-family:var(--font-hand);font-size:1.15rem;margin:4px 0 0}
+.arrow{font-size:1.3rem;color:color-mix(in srgb,var(--accent) 45%,#14141f);font-weight:700}
+.demo{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-top:12px;
+  font-family:var(--font-hand);font-size:1.15rem}
+.big{font-size:2.2rem;line-height:1;display:block;margin-bottom:4px}
+
+/* ---- Diagramme ---- */
+.diagram{width:100%;height:auto;margin-top:10px}
+.diagram text{font-family:var(--font-hand);font-size:19px;fill:var(--ink)}
+.diagram .t{font-family:var(--font-title);font-size:16px}
+.diagram .b{font-family:var(--font-title);font-size:15px}
+.diagram .s{font-size:16px}
+.fig{display:block;width:100%;max-width:100%;height:auto;margin:14px auto 0;
+  border-radius:var(--radius);border:2px solid color-mix(in srgb,var(--c4) 55%,white);
+  background:#fff;box-sizing:border-box}
+
+/* ---- Lernziele ---- */
+.check{list-style:none;padding:0;margin:0}
+.check li{margin:8px 0;padding-left:34px;position:relative}
+.check li::before{content:"";position:absolute;left:0;top:2px;width:22px;height:22px;
+  border:2.5px solid var(--accent);border-radius:6px;background:#fff}
+.check.done li::before{content:"✓";display:grid;place-items:center;color:#fff;background:var(--c1);
+  border-color:var(--c1);font-weight:700;font-size:.95rem;line-height:1}
+
+/* ---- Satzmuster der User Story ---- */
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.slots div{text-align:center;padding:10px 6px;border:2px solid var(--ink);border-radius:12px;
+  font-family:var(--font-hand);font-size:1.15rem;line-height:1.15}
+.slots strong{display:block;font-family:var(--font-title);font-size:1.05rem}
+.slots .r1{background:color-mix(in srgb,var(--c1) 30%,white)}
+.slots .r2{background:color-mix(in srgb,var(--c2) 30%,white)}
+.slots .r3{background:color-mix(in srgb,var(--c3) 30%,white)}
+.mk{padding:0 3px;border-radius:5px}
+.mk.r1{background:color-mix(in srgb,var(--c1) 40%,white)}
+.mk.r2{background:color-mix(in srgb,var(--c2) 40%,white)}
+.mk.r3{background:color-mix(in srgb,var(--c3) 40%,white)}
+.quote{font-size:1.05rem;line-height:1.6}
+
+/* ---- INVEST ---- */
+.invest{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:16px}
+.invest div{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:2px solid var(--c);
+  border-radius:12px;background:color-mix(in srgb,var(--c) 6%,white);font-size:1rem}
+.invest strong{flex:none;display:grid;place-items:center;width:44px;height:52px;border-radius:10px;
+  background:var(--c);color:#fff;font-family:var(--font-title);font-size:1.7rem}
+.invest b{display:block;font-family:var(--font-title);font-size:.95rem}
+.invest em{font-style:normal;font-family:var(--font-hand);font-size:1.05rem;opacity:.85}
+
+/* ---- Estimating: Balken, T-Shirts, Bucket ---- */
+.bars{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:12px;min-height:130px;margin-top:10px;max-width:100%}
+.bars div{width:min(78px,28vw);text-align:center;border:2px solid var(--ink);border-radius:10px 10px 0 0;
+  font-family:var(--font-hand);font-size:1.05rem;padding-top:4px;line-height:1.1;box-sizing:border-box}
+.tshirts{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:10px;margin-top:12px;max-width:100%}
+.tshirts div{display:grid;place-items:center;border:2px solid var(--ink);border-radius:10px 10px 6px 6px;
+  font-family:var(--font-title);background:color-mix(in srgb,var(--c) 28%,white);box-sizing:border-box}
+.buckets{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:12px;max-width:100%}
+.bucket{width:min(92px,26vw);height:72px;display:grid;place-items:center;font-family:var(--font-title);font-size:1.6rem;
+  background:color-mix(in srgb,var(--c) 40%,white);clip-path:polygon(8% 0,92% 0,100% 100%,0 100%);
+  border-bottom:0;box-sizing:border-box}
+.bucketlbl{text-align:center;font-family:var(--font-hand);font-size:1.05rem;max-width:min(92px,26vw)}
+.scale{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,70px),1fr));gap:6px;margin-top:14px;text-align:center}
+.scale div{padding:8px 4px;border:2px solid var(--ink);border-radius:10px;font-family:var(--font-title);font-size:.85rem;
+  background:color-mix(in srgb,var(--c) 22%,white)}
+.scale small{display:block;font-family:var(--font-hand);font-size:1rem;font-weight:400}
+.scalebar{height:10px;border-radius:6px;margin-top:8px;background:linear-gradient(90deg,var(--c6),var(--c3),var(--c1))}
+.scaleends{display:flex;justify-content:space-between;font-family:var(--font-hand);font-size:1.1rem}
+
+/* ---- Fibonacci ---- */
+.fib{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:8px;min-height:190px;margin-top:14px;max-width:100%}
+.fib div{width:min(58px,14vw);border:2px solid var(--ink);border-radius:10px 10px 0 0;text-align:center;padding-top:4px;
+  font-family:var(--font-title);font-size:1.2rem;background:color-mix(in srgb,var(--c) 30%,white);box-sizing:border-box}
+.fibsum{text-align:center;font-family:var(--font-hand);font-size:1.15rem;margin-top:6px}
+
+/* ---- Story-Point-Venn ---- */
+.sp-venn{container-type:inline-size;width:100%;margin:12px auto 0}
+.sp-venn .diagram{width:100%;height:auto;display:block;overflow:visible}
+.sp-venn .diagram text{fill:var(--ink);font-family:var(--font-hand);font-size:clamp(11px,3.2cqi,15px)}
+.sp-venn .diagram .t{font-family:var(--font-title);font-size:clamp(12px,3.8cqi,17px)}
+.sp-venn .diagram .s{font-size:clamp(11px,3.2cqi,15px)}
+
+/* ---- Planning-Poker-Karten ---- */
+.cards{display:flex;justify-content:center;gap:10px;margin-top:16px;flex-wrap:wrap}
+.pc{width:62px;height:88px;border:3px solid var(--ink);border-radius:12px;background:#fff;display:grid;place-items:center;
+  font-family:var(--font-title);font-size:1.8rem;position:relative;box-shadow:2px 3px 0 #0002}
+.pc::before,.pc::after{content:attr(data-n);position:absolute;font-size:.75rem}
+.pc::before{top:4px;left:6px}
+.pc::after{bottom:4px;right:6px;transform:rotate(180deg)}
+.pc:nth-child(odd){transform:rotate(-3deg)}
+.pc:nth-child(even){transform:rotate(3deg)}
+.pc.c1{background:color-mix(in srgb,var(--c1) 25%,white)}
+.pc.c2{background:color-mix(in srgb,var(--c2) 25%,white)}
+.pc.c3{background:color-mix(in srgb,var(--c3) 25%,white)}
+.pc.c4{background:color-mix(in srgb,var(--c4) 25%,white)}
+.pc.c5{background:color-mix(in srgb,var(--c5) 25%,white)}
+.pc.c6{background:color-mix(in srgb,var(--c6) 25%,white)}
+.duel{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:14px;flex-wrap:wrap}
+.duel .who{text-align:center;font-family:var(--font-hand);font-size:1.1rem}
+
+/* ---- Vergleichstabelle ---- */
+.table{display:grid;gap:6px;margin-top:16px}
+.table.t3{grid-template-columns:minmax(0,130px) minmax(0,1fr) minmax(0,1fr)}
+.table > div{min-width:0;overflow-wrap:anywhere;padding:8px 10px;border-radius:10px;border:2px solid var(--ink);background:#fff;font-size:1rem}
+.table .h{background:var(--accent-soft);border-color:var(--accent);font-family:var(--font-title);font-size:.9rem;text-align:center}
+.table .r{font-family:var(--font-title);font-size:.95rem;background:color-mix(in srgb,var(--c4) 15%,white);border-color:var(--c4)}
+.table .sc{background:color-mix(in srgb,var(--c3) 16%,white);border-color:var(--c3)}
+.table .kb{background:color-mix(in srgb,var(--c2) 16%,white);border-color:var(--c2)}
+/* ---- Glossar ---- */
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px 18px;margin-top:14px}
+.gloss div{padding:8px 12px;border-left:5px solid var(--c);border-radius:6px;background:color-mix(in srgb,var(--c) 5%,white);font-size:1rem}
+.gloss b{font-family:var(--font-title);font-size:.95rem}
+/* === Ornements SVG (carnet, crayons, étoiles...) === */
+.sheet{position:relative}
+.orn{position:absolute;top:16px;display:flex;gap:2px;align-items:flex-start;pointer-events:none}
+.orn.tl{left:18px}
+.orn.tr{right:18px}
+.orn svg{display:block;overflow:visible}
+.orn .big{width:78px;height:88px}
+.orn .bulb{width:38px;height:46px;margin-top:6px}
+.orn .star{width:26px;height:26px}
+.orn .heart{width:28px;height:28px;margin-top:10px}
+.sheet > h1,
+.sheet:not(:has(> h1)) > h2:first-of-type{padding:0 92px;text-align:center;box-sizing:border-box}
+@media (max-width:640px){
+  body{padding:10px}.orn{display:none}.sheet{padding:22px 14px 40px;overflow-x:clip}.sheet > h1,.sheet:not(:has(> h1)) > h2:first-of-type{padding:0}
+  .table.t3{grid-template-columns:1fr}
+}
+@media print{
+  @page{size:A4;margin:10mm}
+  body{background:#fff;padding:0}
+  .sheet{box-shadow:none;margin:0;min-height:auto;break-after:page;border-radius:0}
+  .sheet:last-of-type{break-after:auto}
+  .card,.note,.tip,.rule,.diagram,.fig,.gloss div,.invest div,.cards,.fib,.table{break-inside:avoid}
+}
+
+/* === a11y === */
+a{color:var(--link)}
+a:hover{color:var(--link);text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+a:focus:not(:focus-visible){outline:none}
+.skip-link{position:absolute;top:0;left:0;transform:translateY(-120%);
+  background:var(--paper);color:var(--link);padding:10px 16px;border:2px solid var(--link);
+  border-radius:8px;font-family:var(--font-title);font-weight:700;text-decoration:underline;z-index:100}
+.skip-link:focus,.skip-link:focus-visible{transform:translateY(0);outline:3px solid var(--link);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+
+
+
+
+
+
+
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+
+<!-- ============ PAGE 1 ============ -->
+<main id="main" class="sheet" tabindex="-1">
+  <div class="orn tl" aria-hidden="true"><svg class="big" viewBox="0 0 80 90" aria-hidden="true">
+  <g transform="rotate(-8 40 48)">
+    <rect x="16" y="10" width="52" height="68" rx="7" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.5"/>
+    <rect x="28" y="24" width="30" height="16" rx="3" style="fill:#fff;stroke:var(--ink);stroke-width:2"/>
+    <path d="M43 36c-4-3-6-5-6-7a3 3 0 0 1 6-.8 3 3 0 0 1 6 .8c0 2-2 4-6 7z" style="fill:var(--accent)"/>
+    <g style="fill:#fff;stroke:var(--ink);stroke-width:2.2">
+      <circle cx="16" cy="22" r="3.6"/><circle cx="16" cy="34" r="3.6"/><circle cx="16" cy="46" r="3.6"/>
+      <circle cx="16" cy="58" r="3.6"/><circle cx="16" cy="70" r="3.6"/>
+    </g>
+  </g>
+  <path d="M70 4l2.2 4.8 5.2.6-3.9 3.5 1.1 5.1L70 15.4l-4.6 2.6 1.1-5.1-3.9-3.5 5.2-.6z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round"/>
+</svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="big" viewBox="0 0 80 90" aria-hidden="true">
+  <g style="stroke:var(--ink);stroke-width:2;stroke-linejoin:round">
+    <g transform="rotate(-16 28 52)"><rect x="23" y="8" width="9" height="44" style="fill:var(--c3)"/><path d="M23 8L27.5-2 32 8z" style="fill:#f6dcc0"/></g>
+    <g transform="rotate(4 42 52)"><rect x="38" y="4" width="9" height="48" style="fill:var(--accent)"/><path d="M38 4L42.5-6 47 4z" style="fill:#f6dcc0"/></g>
+    <g transform="rotate(20 54 52)"><rect x="50" y="10" width="9" height="42" style="fill:var(--c4)"/><path d="M50 10L54.5 0 59 10z" style="fill:#f6dcc0"/></g>
+    <path d="M14 46h52l-5 36a5 5 0 0 1-5 4H24a5 5 0 0 1-5-4z" style="fill:var(--c5)"/>
+  </g>
+  <path d="M40 70c-3-2.4-4.6-4-4.6-5.6a2.3 2.3 0 0 1 4.6-.6 2.3 2.3 0 0 1 4.6.6c0 1.6-1.6 3.2-4.6 5.6z" style="fill:#fff"/>
+</svg></div>
+  <h1>Module 2: Boards &amp; Estimating</h1>
+  <p style="text-align:center"><span class="tag">Boards · User Stories · Estimating methods</span></p>
+
+  <section class="grid one">
+    <article class="card" style="--c:var(--c5)">
+      <h2>After this module you can …</h2>
+      <ul class="check">
+        <li>explain how a <span class="hl">Kanban board</span> and a <span class="hl">WIP limit</span> work</li>
+        <li>write requirements as a <span class="hl">User Story with acceptance criteria</span></li>
+        <li>check a User Story with the <span class="hl">INVEST criteria</span></li>
+        <li>estimate work with <span class="hl">Story Points and Planning Poker</span></li>
+      </ul>
+    </article>
+  </section>
+
+  <hr>
+  <h2>Scrum board vs. Kanban board</h2>
+  <p class="lead">Both boards look <span class="hl">almost identical</span> (columns like <span class="hl">To-Do, In Progress, Done</span>), but they follow <span class="hl">two different approaches</span>:</p>
+
+  <svg class="diagram" viewBox="0 0 700 330" role="img" aria-label="A board with To-Do, In Progress, and Done; below it two approaches: Scrum board and Kanban board">
+    <defs>
+      <marker id="ak5" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" fill="#e8639a"/>
+      </marker>
+    </defs>
+    <g stroke="#2b2b3a" stroke-width="2">
+      <rect x="20"  y="10" width="205" height="170" rx="14" fill="#fff"/>
+      <rect x="247" y="10" width="205" height="170" rx="14" fill="#fff"/>
+      <rect x="474" y="10" width="205" height="170" rx="14" fill="#fff"/>
+      <rect x="20"  y="10" width="205" height="34" rx="14" fill="#cfe2fb"/>
+      <rect x="247" y="10" width="205" height="34" rx="14" fill="#fde7cf"/>
+      <rect x="474" y="10" width="205" height="34" rx="14" fill="#d7efd9"/>
+    </g>
+    <g text-anchor="middle">
+      <text class="t" x="122" y="33">To-Do</text>
+      <text class="t" x="349" y="33">In Progress</text>
+      <text class="t" x="576" y="33">Done</text>
+    </g>
+    <g stroke="#2b2b3a" stroke-width="1.5">
+      <rect x="36"  y="62"  width="173" height="34" rx="6" fill="#fff3a8" transform="rotate(-1.2 120 79)"/>
+      <rect x="36"  y="108" width="173" height="34" rx="6" fill="#ffd9e8" transform="rotate(1.2 120 125)"/>
+      <rect x="263" y="62"  width="173" height="34" rx="6" fill="#d4ecff" transform="rotate(1.2 350 79)"/>
+      <rect x="490" y="62"  width="173" height="34" rx="6" fill="#d7efd9" transform="rotate(-1.2 576 79)"/>
+    </g>
+    <g text-anchor="middle">
+      <text x="122" y="85">Ticket</text><text x="122" y="131">Ticket</text>
+      <text x="349" y="85">Ticket</text><text x="576" y="85">Ticket ✓</text>
+    </g>
+    <text x="350" y="204" text-anchor="middle">looks almost the same in both — but:</text>
+    <g stroke="#e8639a" stroke-width="2.5" fill="none" marker-end="url(#ak5)">
+      <line x1="320" y1="214" x2="190" y2="248"/>
+      <line x1="380" y1="214" x2="510" y2="248"/>
+    </g>
+    <rect x="20" y="252" width="320" height="66" rx="16" fill="#fde7cf" stroke="#f2a65a" stroke-width="2.5"/>
+    <text class="t" x="180" y="278" text-anchor="middle">Scrum Board (Sprint board)</text>
+    <text x="180" y="302" text-anchor="middle">time-boxed – one Sprint</text>
+    <rect x="360" y="252" width="320" height="66" rx="16" fill="#cfe2fb" stroke="#6fa8e8" stroke-width="2.5"/>
+    <text class="t" x="520" y="278" text-anchor="middle">Kanban Board</text>
+    <text x="520" y="302" text-anchor="middle">continuous flow</text>
+  </svg>
+  <div class="pageno">Page 1 / 15</div>
+</main>
+
+<!-- ============ PAGE 2 ============ -->
+<section class="sheet" aria-label="Page 2">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <h2>Scrum vs. Kanban Board</h2>
+  <p style="text-align:center"><span class="tag">Two approaches, almost the same look</span></p>
+
+  <section class="grid">
+    <article class="card" style="--c:var(--c3)">
+      <h2><span class="num">1</span>The Scrum board</h2>
+      <p class="sub">Sprint board</p>
+      <ul>
+        <li>Belongs to Scrum and is <span class="hl">time-boxed</span> — for the length of a Sprint (e.g. 2 weeks).</li>
+        <li>At the start the team plans <span class="hl">firmly</span> which tickets will be done in the Sprint (<span class="hl">Sprint Backlog</span>).</li>
+        <li><b>Goal</b> At the end of the Sprint all cards on <span class="hl">Done</span>.</li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--c2)">
+      <h2><span class="num">2</span>The Kanban board</h2>
+      <p class="sub">Continuous flow</p>
+      <ul>
+        <li>Works <span class="hl">without Sprints or fixed time windows</span>.</li>
+        <li>New tasks are <span class="hl">pulled in continuously</span>.</li>
+        <li><b>Focus</b> Purely on the <span class="hl">WIP limits</span> (Work in Progress): prevent overload, spot bottlenecks right away.</li>
+      </ul>
+    </article>
+  </section>
+
+  <svg class="diagram" viewBox="0 0 700 250" role="img" aria-label="Left: Scrum board with a 2-week Sprint and fixed cards. Right: Kanban board with continuous flow and WIP limit.">
+    <defs>
+      <marker id="ak6" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" fill="#e8639a"/>
+      </marker>
+    </defs>
+    <rect x="10" y="6" width="320" height="28" rx="14" fill="#fde7cf" stroke="#2b2b3a" stroke-width="2"/>
+    <text class="b" x="170" y="26" text-anchor="middle">Sprint · e.g. 2 weeks</text>
+    <g stroke="#2b2b3a" stroke-width="2">
+      <rect x="10"  y="46" width="100" height="140" rx="10" fill="#fff"/>
+      <rect x="120" y="46" width="100" height="140" rx="10" fill="#fff"/>
+      <rect x="230" y="46" width="100" height="140" rx="10" fill="#fff"/>
+      <rect x="10"  y="46" width="100" height="26" rx="10" fill="#cfe2fb"/>
+      <rect x="120" y="46" width="100" height="26" rx="10" fill="#fde7cf"/>
+      <rect x="230" y="46" width="100" height="26" rx="10" fill="#d7efd9"/>
+    </g>
+    <g class="b" text-anchor="middle">
+      <text class="b" x="60"  y="64">To-Do</text>
+      <text class="b" x="170" y="64">In Progress</text>
+      <text class="b" x="280" y="64">Done</text>
+    </g>
+    <g stroke="#2b2b3a" stroke-width="1.5">
+      <rect x="18"  y="84"  width="84" height="28" rx="5" fill="#fff3a8"/>
+      <rect x="18"  y="120" width="84" height="28" rx="5" fill="#ffd9e8"/>
+      <rect x="128" y="84"  width="84" height="28" rx="5" fill="#d4ecff"/>
+      <rect x="128" y="120" width="84" height="28" rx="5" fill="#fff3a8"/>
+      <rect x="238" y="84"  width="84" height="28" rx="5" fill="#d7efd9"/>
+    </g>
+    <g class="s" text-anchor="middle">
+      <text class="s" x="60"  y="104">Card 1</text><text class="s" x="60"  y="140">Card 2</text>
+      <text class="s" x="170" y="104">Card 3</text><text class="s" x="170" y="140">Card 4</text>
+      <text class="s" x="280" y="104">Card 5 ✓</text>
+    </g>
+    <text x="170" y="214" text-anchor="middle">Goal: everything on Done by the end ✓</text>
+    <text x="170" y="236" text-anchor="middle" class="s">fixed cards (Sprint Backlog)</text>
+
+    <line x1="370" y1="30" x2="690" y2="30" stroke="#e8639a" stroke-width="3" marker-end="url(#ak6)"/>
+    <text x="530" y="20" text-anchor="middle" class="s">continuous flow – no Sprint</text>
+    <g stroke="#2b2b3a" stroke-width="2">
+      <rect x="370" y="46" width="100" height="140" rx="10" fill="#fff"/>
+      <rect x="480" y="46" width="100" height="140" rx="10" fill="#fff8e1" stroke-width="3"/>
+      <rect x="590" y="46" width="100" height="140" rx="10" fill="#fff"/>
+      <rect x="370" y="46" width="100" height="26" rx="10" fill="#cfe2fb"/>
+      <rect x="480" y="46" width="100" height="26" rx="10" fill="#fde7cf"/>
+      <rect x="590" y="46" width="100" height="26" rx="10" fill="#d7efd9"/>
+    </g>
+    <g text-anchor="middle">
+      <text class="b" x="420" y="64">To-Do</text>
+      <text class="b" x="530" y="64">In Progress</text>
+      <text class="b" x="640" y="64">Done</text>
+    </g>
+    <g stroke="#2b2b3a" stroke-width="1.5">
+      <rect x="378" y="84"  width="84" height="28" rx="5" fill="#fff3a8"/>
+      <rect x="378" y="120" width="84" height="28" rx="5" fill="#ffd9e8"/>
+      <rect x="488" y="84"  width="84" height="28" rx="5" fill="#d4ecff"/>
+      <rect x="488" y="120" width="84" height="28" rx="5" fill="#fff3a8"/>
+      <rect x="598" y="84"  width="84" height="28" rx="5" fill="#d7efd9"/>
+    </g>
+    <rect x="378" y="154" width="84" height="26" rx="5" fill="#fff" stroke="#e8639a" stroke-width="2" stroke-dasharray="5 4"/>
+    <g text-anchor="middle">
+      <text class="s" x="420" y="104">Card 1</text><text class="s" x="420" y="140">Card 2</text>
+      <text class="s" x="530" y="104">Card 3</text><text class="s" x="530" y="140">Card 4</text>
+      <text class="s" x="640" y="104">Card 5 ✓</text>
+      <text class="s" x="420" y="172">+ new card</text>
+    </g>
+    <rect x="490" y="156" width="80" height="22" rx="11" fill="#fff" stroke="#d94b4b" stroke-width="2"/>
+    <text class="s" x="530" y="172" text-anchor="middle" style="fill:#d94b4b">WIP limit 3</text>
+    <text x="530" y="214" text-anchor="middle">Focus: WIP limits</text>
+    <text x="530" y="236" text-anchor="middle" class="s">Spot bottlenecks right away</text>
+  </svg>
+
+  <div class="table t3" role="group" aria-label="Scrum board and Kanban board compared">
+    <div></div><div class="h">Scrum Board</div><div class="h">Kanban Board</div>
+    <div class="r">Time</div><div class="sc">Time-boxed: one Sprint (e.g. 2 weeks)</div><div class="kb">Continuous flow, no fixed time windows</div>
+    <div class="r">Planning</div><div class="sc">Fixed at the start: Sprint Backlog</div><div class="kb">New tasks keep arriving</div>
+    <div class="r">Goal / Focus</div><div class="sc">At Sprint end all cards on Done</div><div class="kb">WIP limits: prevent overload, see bottlenecks</div>
+  </div>
+
+  <div class="rule">
+    <strong>Golden Rule:</strong> Kanban is also inside Scrum — almost every Scrum team uses a <span class="hl">Sprint board</span> for daily work that follows the <span class="hl">Kanban principle</span> (columns from To-Do to Done). If you understand Kanban, you can <span class="hl">also read and use a Scrum board right away</span>.
+  </div>
+  <div class="pageno">Page 2 / 15</div>
+</section>
+
+<!-- ============ PAGE 3 ============ -->
+<section class="sheet" aria-label="Page 3">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <h2>Kanban in detail</h2>
+  <p style="text-align:center"><span class="tag">2.1 The board and WIP limits</span></p>
+
+  <h3>Kanban</h3>
+  <p class="cap">Japanese for “signal card”</p>
+  <p style="margin:6px 0 0">Kanban is a method to <span class="hl">steer work visually</span>. The basic idea: You make <span class="hl">all tasks visible on a board</span>. Tasks move as notes (cards) <span class="hl">from left to right</span> — from start to done.</p>
+
+  <p class="lead"><strong>Analogy:</strong> A kitchen whiteboard with the columns “Shop”, “Cook”, and “Done”. Each task is a sticky note.</p>
+
+  <svg class="diagram" viewBox="0 0 700 280" role="img" aria-label="Kitchen whiteboard with three columns: Shop, Cook, Done. Notes move from left to right.">
+    <defs>
+      <marker id="ak1" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" fill="#e8639a"/>
+      </marker>
+    </defs>
+    <g stroke="#2b2b3a" stroke-width="2">
+      <rect x="20"  y="20" width="205" height="192" rx="14" fill="#fff"/>
+      <rect x="247" y="20" width="205" height="192" rx="14" fill="#fff"/>
+      <rect x="474" y="20" width="205" height="192" rx="14" fill="#fff"/>
+      <rect x="20"  y="20" width="205" height="36" rx="14" fill="#cfe2fb"/>
+      <rect x="247" y="20" width="205" height="36" rx="14" fill="#fde7cf"/>
+      <rect x="474" y="20" width="205" height="36" rx="14" fill="#d7efd9"/>
+    </g>
+    <g class="b" text-anchor="middle">
+      <text class="t" x="122" y="44">Shop</text>
+      <text class="t" x="349" y="44">Cook</text>
+      <text class="t" x="576" y="44">Done</text>
+    </g>
+    <g stroke="#2b2b3a" stroke-width="1.5" fill="#fff3a8">
+      <rect x="36"  y="74"  width="173" height="40" rx="6" transform="rotate(-1.5 120 94)"/>
+      <rect x="36"  y="128" width="173" height="40" rx="6" transform="rotate(1.2 120 148)" fill="#ffd9e8"/>
+      <rect x="263" y="74"  width="173" height="40" rx="6" transform="rotate(1.5 350 94)" fill="#d4ecff"/>
+      <rect x="490" y="74"  width="173" height="40" rx="6" transform="rotate(-1.2 576 94)" fill="#d7efd9"/>
+    </g>
+    <g text-anchor="middle">
+      <text x="122" y="100">Buy tomatoes</text>
+      <text x="122" y="154">Buy pasta</text>
+      <text x="349" y="100">Cook sauce</text>
+      <text x="576" y="100">Bake bread ✓</text>
+    </g>
+    <line x1="60" y1="240" x2="640" y2="240" stroke="#e8639a" stroke-width="3" marker-end="url(#ak1)"/>
+    <text x="350" y="268" text-anchor="middle">Tasks move from left to right — from start to done</text>
+  </svg>
+
+  <section class="grid">
+    <article class="card" style="--c:var(--c2)">
+      <h2><span class="num">1</span>No Sprints</h2>
+      <p class="sub">Unlike Scrum</p>
+      <ul>
+        <li>Kanban has <span class="hl">no fixed Sprints</span>.</li>
+        <li>Work flows <span class="hl">continuously</span> (Continuous Flow).</li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--c3)">
+      <h2><span class="num">2</span>WIP limit</h2>
+      <p class="sub">Work in Progress = work currently being done</p>
+      <ul>
+        <li>Sets <span class="hl">how many tasks</span> may sit in a column <span class="hl">at the same time</span>.</li>
+      </ul>
+    </article>
+  </section>
+  <div class="pageno">Page 3 / 15</div>
+</section>
+
+<!-- ============ PAGE 4 ============ -->
+<section class="sheet" aria-label="Page 4">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <h2>WIP limits</h2>
+  <p style="text-align:center"><span class="tag">2.1 Limit the work</span></p>
+
+  <h3>Why a WIP limit?</h3>
+  <section class="grid three">
+    <article class="card" style="--c:var(--c1)">
+      <h2>Protection</h2>
+      <ul class="plain"><li>Protects the team from <span class="hl">overload</span>.</li></ul>
+    </article>
+    <article class="card" style="--c:var(--c4)">
+      <h2>Focus</h2>
+      <ul class="plain"><li>Stops tasks from <span class="hl">sitting half-finished</span>.</li></ul>
+    </article>
+    <article class="card" style="--c:var(--c6)">
+      <h2>Transparency</h2>
+      <ul class="plain"><li>Makes <span class="hl">bottlenecks visible right away</span>.</li></ul>
+    </article>
+  </section>
+
+  <h3>Example: Limit 3</h3>
+  <svg class="diagram" viewBox="0 0 700 300" role="img" aria-label="Board with WIP limit 3 in the In Progress column. The fourth task must not start.">
+    <defs>
+      <marker id="ak2" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" fill="#e8639a"/>
+      </marker>
+      <marker id="ak2r" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" fill="#d94b4b"/>
+      </marker>
+    </defs>
+    <g stroke="#2b2b3a" stroke-width="2">
+      <rect x="20"  y="14" width="170" height="222" rx="14" fill="#fff"/>
+      <rect x="215" y="14" width="270" height="222" rx="14" fill="#fff8e1" stroke-width="3"/>
+      <rect x="510" y="14" width="170" height="222" rx="14" fill="#fff"/>
+      <rect x="20"  y="14" width="170" height="36" rx="14" fill="#cfe2fb"/>
+      <rect x="215" y="14" width="270" height="36" rx="14" fill="#fde7cf"/>
+      <rect x="510" y="14" width="170" height="36" rx="14" fill="#d7efd9"/>
+    </g>
+    <g text-anchor="middle">
+      <text class="t" x="105" y="38">To-Do</text>
+      <text class="t" x="350" y="38">In Progress</text>
+      <text class="t" x="595" y="38">Done</text>
+    </g>
+    <rect x="420" y="20" width="58" height="24" rx="12" fill="#fff" stroke="#d94b4b" stroke-width="2.5"/>
+    <text class="b" x="449" y="37" text-anchor="middle" style="fill:#d94b4b">3 / 3</text>
+
+    <g stroke="#2b2b3a" stroke-width="1.5">
+      <rect x="235" y="66"  width="230" height="42" rx="6" fill="#fff3a8" transform="rotate(-1 350 87)"/>
+      <rect x="235" y="120" width="230" height="42" rx="6" fill="#ffd9e8" transform="rotate(1 350 141)"/>
+      <rect x="235" y="174" width="230" height="42" rx="6" fill="#d4ecff" transform="rotate(-1 350 195)"/>
+    </g>
+    <g text-anchor="middle">
+      <text x="350" y="93">Task A</text>
+      <text x="350" y="147">Task B</text>
+      <text x="350" y="201">Task C</text>
+    </g>
+    <rect x="36" y="66" width="138" height="42" rx="6" fill="#fff" stroke="#d94b4b" stroke-width="2.5" stroke-dasharray="6 4"/>
+    <text x="105" y="93" text-anchor="middle">Task D</text>
+    <line x1="176" y1="87" x2="208" y2="87" stroke="#d94b4b" stroke-width="3" marker-end="url(#ak2r)"/>
+    <text x="192" y="76" text-anchor="middle" style="fill:#d94b4b;font-size:26px">✗</text>
+    <text x="105" y="130" text-anchor="middle" class="s">must not start</text>
+    <rect x="526" y="66" width="138" height="42" rx="6" fill="none" stroke="#7bc47f" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="595" y="93" text-anchor="middle" class="s">finished task</text>
+    <line x1="470" y1="195" x2="520" y2="110" stroke="#e8639a" stroke-width="2.5" marker-end="url(#ak2)"/>
+    <text x="350" y="272" text-anchor="middle">Only when a task finishes and moves to the next column may task D start.</text>
+  </svg>
+
+  <div class="rule">
+    <strong>Examples:</strong> The limit for “In Progress” is <span class="hl">3</span>. If 3 tasks are there, nobody may <span class="hl">start a 4th task</span>. First a finished task must move to the next column.
+  </div>
+
+  <section class="grid">
+    <article class="card" style="--c:var(--c3)">
+      <h2>Kanban · Required</h2>
+      <ul class="plain"><li>WIP limits are <span class="hl">required</span> — without them there is no protection from overload.</li></ul>
+    </article>
+    <article class="card" style="--c:var(--c2)">
+      <h2>Scrum · optional</h2>
+      <ul class="plain"><li>WIP limits are <span class="hl">optional</span>: The Sprint already limits work to the Sprint length.</li></ul>
+    </article>
+  </section>
+  <div class="pageno">Page 4 / 15</div>
+</section>
+
+<!-- ============ PAGE 5 ============ -->
+<section class="sheet" aria-label="Page 5">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <h2>The hierarchy</h2>
+  <p style="text-align:center"><span class="tag">2.2 From big to small</span></p>
+
+  <p class="lead">Big initiatives are <span class="hl">too huge to build at once</span>. So they are <span class="hl">broken down step by step</span>:</p>
+
+  <div class="demo" style="margin-top:16px">
+    <span class="cloud">Epic <small>(huge)</small></span><span class="arrow">→</span>
+    <span class="cloud">Feature <small>(medium)</small></span><span class="arrow">→</span>
+    <span class="cloud">User Story <small>(small &amp; concrete)</small></span>
+  </div>
+
+  <svg class="diagram" viewBox="0 0 700 330" role="img" aria-label="Epic Online banking for private customers contains the Feature Forgot password and reset, that contains several User Stories">
+    <defs>
+      <marker id="ak3" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" fill="#e8639a"/>
+      </marker>
+    </defs>
+    <rect x="10" y="10" width="680" height="310" rx="20" fill="#e6d8f5" stroke="#b58be0" stroke-width="3"/>
+    <text class="t" x="30" y="40">EPIC – the huge one</text>
+    <text x="30" y="64">“Online banking for private customers”</text>
+    <rect x="40" y="86" width="620" height="220" rx="16" fill="#cfe2fb" stroke="#6fa8e8" stroke-width="3"/>
+    <text class="t" x="60" y="116">FEATURE – the bracket / function</text>
+    <text x="60" y="140">“Forgot password &amp; reset”</text>
+    <rect x="62" y="162" width="176" height="124" rx="12" fill="#d7efd9" stroke="#7bc47f" stroke-width="3"/>
+    <text class="b" x="150" y="186" text-anchor="middle">USER STORY</text>
+    <text class="s" x="150" y="210" text-anchor="middle">Reset link by email</text>
+    <text class="s" x="150" y="230" text-anchor="middle">receive, in order to</text>
+    <text class="s" x="150" y="250" text-anchor="middle">to reset the password</text>
+    <rect x="262" y="162" width="176" height="124" rx="12" fill="#fff" stroke="#7bc47f" stroke-width="2.5" stroke-dasharray="7 5"/>
+    <text class="s" x="350" y="230" text-anchor="middle">weitere User Story</text>
+    <rect x="462" y="162" width="176" height="124" rx="12" fill="#fff" stroke="#7bc47f" stroke-width="2.5" stroke-dasharray="7 5"/>
+    <text class="s" x="550" y="230" text-anchor="middle">weitere User Story</text>
+  </svg>
+
+  <section class="grid three">
+    <article class="card" style="--c:var(--c4)">
+      <h2>Epic</h2>
+      <p class="sub">The huge one</p>
+      <ul class="plain"><li>A very large goal or theme that can take <span class="hl">several months</span>.</li></ul>
+    </article>
+    <article class="card" style="--c:var(--c2)">
+      <h2>Feature</h2>
+      <p class="sub">The bracket</p>
+      <ul class="plain"><li>Related product function made of <span class="hl">several User Stories</span> with clear value.</li></ul>
+    </article>
+    <article class="card" style="--c:var(--c1)">
+      <h2>User Story</h2>
+      <p class="sub">The concrete task</p>
+      <ul class="plain"><li>Small, concrete requirement from the user view, doable in <span class="hl">one Sprint</span>.</li></ul>
+    </article>
+  </section>
+
+  <div class="tip">
+    <strong>As Scrum.org notes:</strong>
+    <p class="quote" style="margin:8px 0 0">“Epics and Features are a complementary, <span class="hl">optional</span> practice that Product Owners can use to structure the team’s Product Backlog. I see Epics and Features as a kind of folder structure.”</p>
+    <p style="margin:8px 0 0">If the Feature level adds no value (small backlogs, only one team), you can <span class="hl">skip it</span> and link User Stories directly to Epics.</p>
+  </div>
+  <div class="pageno">Page 5 / 15</div>
+</section>
+
+<!-- ============ PAGE 6 ============ -->
+<section class="sheet" aria-label="Page 6">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <h2>User Stories</h2>
+  <p style="text-align:center"><span class="tag">2.2 &amp; Acceptance criteria</span></p>
+
+  <p class="lead">A User Story describes a requirement <span class="hl">always from the user point of view</span>. It follows a <span class="hl">fixed sentence pattern</span>:</p>
+
+  <div class="slots">
+    <div class="r1"><strong>As a</strong>[role]</div>
+    <div class="r2"><strong>I want</strong>[feature]</div>
+    <div class="r3"><strong>so that</strong>[benefit]</div>
+  </div>
+
+  <h3>Example: Reset password</h3>
+  <section class="grid one">
+    <article class="card" style="--c:var(--c1)">
+      <h2>User Story</h2>
+      <ul class="plain">
+        <li class="quote">„Als <span class="mk r1">registered customer</span> I want <span class="mk r2">to reset my password via an email link</span>, so that <span class="mk r3">I can log in again if I lose the password</span>.“</li>
+      </ul>
+    </article>
+  </section>
+
+  <h3>Acceptance criteria</h3>
+  <p style="margin:6px 0 0">Every User Story needs <span class="hl">clear conditions</span>. Only when they are met does the story count as <span class="hl">“done”</span>.</p>
+  <section class="grid one">
+    <article class="card" style="--c:var(--c5)">
+      <h2>The story is done when …</h2>
+      <ul class="check done">
+        <li>entering a <span class="hl">valid email address</span> sends an email within <span class="hl">60 seconds</span>. It contains a <span class="hl">Token</span> (a one-time secret code).</li>
+        <li>the link is no longer valid after <span class="hl">30 minutes</span>.</li>
+        <li>an <span class="hl">unknown email address</span> shows a neutral message (without revealing whether an account exists).</li>
+      </ul>
+    </article>
+  </section>
+
+  <div class="tip">
+    <strong>Note:</strong> Without acceptance criteria you cannot check if a story is really done — they make the story <span class="hl">testable</span>.
+  </div>
+  <div class="pageno">Page 6 / 15</div>
+</section>
+
+<!-- ============ PAGE 7 ============ -->
+<section class="sheet" aria-label="Page 7">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <h2>INVEST</h2>
+  <p style="text-align:center"><span class="tag">2.2 The checklist for good User Stories</span></p>
+
+  <p class="lead">To check if a User Story is <span class="hl">well built and ready for development</span>, use the memory aid <span class="hl">INVEST</span>:</p>
+
+  <div class="invest">
+    <div style="--c:var(--c1)"><strong>I</strong><span><b>Independent</b><em>independent — as detached as possible from other stories</em></span></div>
+    <div style="--c:var(--c2)"><strong>N</strong><span><b>Negotiable</b><em>negotiable — details stay open for discussion</em></span></div>
+    <div style="--c:var(--c3)"><strong>V</strong><span><b>Valuable</b><em>valuable — real value for customers</em></span></div>
+    <div style="--c:var(--c4)"><strong>E</strong><span><b>Estimable</b><em>estimable — the team can estimate the effort</em></span></div>
+    <div style="--c:var(--c5)"><strong>S</strong><span><b>Small</b><em>small — fits in one Sprint</em></span></div>
+    <div style="--c:var(--c6)"><strong>T</strong><span><b>Testable</b><em>testable — acceptance criteria make it checkable</em></span></div>
+  </div>
+
+  <h3>Example: PayPal in an online shop</h3>
+  <p class="lead">Story: <span class="hl">“Customers should be able to pay with PayPal.”</span> — This is how the team checks each INVEST criterion (bad vs. good):</p>
+
+  <div class="note">
+    <strong>Remember:</strong>
+    <ul>
+      <li>INVEST = quality check before development</li>
+      <li>Each criterion: first spot what is <span class="hl">bad</span> — then the <span class="hl">good</span> version</li>
+    </ul>
+  </div>
+  <div class="pageno">Page 7 / 15</div>
+</section>
+
+<!-- ============ PAGE 8 ============ -->
+<section class="sheet" aria-label="Page 8">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <h2>INVEST</h2>
+  <p style="text-align:center"><span class="tag">2.2 PayPal example · bad vs. good</span></p>
+
+  <section class="grid one">
+    <article class="card" style="--c:var(--c1)">
+      <h2><span class="num">I</span>Independent</h2>
+      <ul>
+        <li><b>Bad</b> Depends on first rebuilding a completely new user-account system.</li>
+        <li><b>Good</b> The PayPal module is built as a standalone feature — detached from later payment types (e.g. credit card).</li>
+      </ul>
+    </article>
+
+    <article class="card" style="--c:var(--c2)">
+      <h2><span class="num">N</span>Negotiable</h2>
+      <ul>
+        <li><b>Bad</b> A long, rigid contract about exactly how the button must look.</li>
+        <li><b>Good</b> The requirement stays flexible: Product Owner and developers decide in conversation whether the button is round or square and where it sits in the cart.</li>
+      </ul>
+    </article>
+
+    <article class="card" style="--c:var(--c3)">
+      <h2><span class="num">V</span>Valuable</h2>
+      <ul>
+        <li><b>Bad</b> “We refactor the payment API in the background.” — no direct value for customers.</li>
+        <li><b>Good</b> Customers can pay with PayPal in one click — real value (fewer abandoned carts).</li>
+      </ul>
+    </article>
+  </section>
+  <div class="pageno">Page 8 / 15</div>
+</section>
+
+<!-- ============ PAGE 9 ============ -->
+<section class="sheet" aria-label="Page 9">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <p style="text-align:center"><span class="tag">2.2 PayPal example · continued</span></p>
+
+  <section class="grid one">
+    <article class="card" style="--c:var(--c4)">
+      <h2><span class="num">E</span>Estimable</h2>
+      <ul>
+        <li><b>Bad</b> “We build a completely new payment system for all countries worldwide.” — far too vague, barely estimable.</li>
+        <li><b>Good</b> The team knows the technical interface to PayPal and estimates e.g. <span class="hl">3 days</span> of work.</li>
+      </ul>
+    </article>
+
+    <article class="card" style="--c:var(--c5)">
+      <h2><span class="num">S</span>Small</h2>
+      <ul>
+        <li><b>Bad</b> “Reinvent the whole checkout system” — takes months and breaks every Sprint.</li>
+        <li><b>Good</b> Only integrating PayPal for the standard purchase flow — fits the current two-week Sprint.</li>
+      </ul>
+    </article>
+
+    <article class="card" style="--c:var(--c6)">
+      <h2><span class="num">T</span>Testable</h2>
+      <ul>
+        <li><b>Bad</b> “Checkout should feel good.” — not testable.</li>
+        <li><b>Good</b> Clear acceptance criteria: “When the user clicks the PayPal button, the login window opens; after a successful payment the order confirmation appears.”</li>
+      </ul>
+    </article>
+  </section>
+
+  <div class="tip">
+    <strong>Tip:</strong> If the story meets all six letters, it is ready for planning and development.
+  </div>
+  <div class="pageno">Page 9 / 15</div>
+</section>
+
+<!-- ============ PAGE 10 ============ -->
+<section class="sheet" aria-label="Page 10">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <h2>Estimating</h2>
+  <p style="text-align:center"><span class="tag">2.3 Absolute vs. relative · Methods</span></p>
+
+  <p class="lead">Teams can estimate effort for work in <span class="hl">two ways</span>:</p>
+  <section class="grid">
+    <article class="card" style="--c:var(--c3)">
+      <h2><span class="num">1</span>Absolute estimate</h2>
+      <p class="sub">Directly in hours or days</p>
+      <ul>
+        <li>Works well only for <span class="hl">small, very familiar</span> tasks.</li>
+        <li><b>Problem</b> For new or complex tasks you are often wrong.</li>
+        <li><b>Problem</b> Duration depends strongly on the <span class="hl">person’s experience</span>.</li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--c1)">
+      <h2><span class="num">2</span>Relative estimate</h2>
+      <p class="sub">Compare tasks with each other</p>
+      <ul>
+        <li>Harder or easier than an already known <span class="hl">reference task</span>?</li>
+      </ul>
+      <div class="bars" style="height:96px">
+        <div style="height:36px;background:color-mix(in srgb,var(--c1) 35%,white)">Reference</div>
+        <div style="height:60px;background:color-mix(in srgb,var(--c2) 30%,white)">Task B</div>
+        <div style="height:92px;background:color-mix(in srgb,var(--c4) 30%,white)">Task C</div>
+      </div>
+    </article>
+  </section>
+
+  <h3>Estimating methods compared</h3>
+  <p class="cap">Depending on the project phase you use different methods:</p>
+  <section class="grid three">
+    <article class="card" style="--c:var(--c4)">
+      <h2>T-shirt sizes</h2>
+      <p class="sub">XS bis XL</p>
+      <ul>
+        <li>Sorts very roughly, <span class="hl">with no numbers at all</span>.</li>
+        <li><b>Use</b> early planning (Epics, Features)</li>
+        <li><b>Downside</b> Numbers cannot be added up.</li>
+      </ul>
+      <div class="tshirts" style="--c:var(--c4)">
+        <div style="width:34px;height:34px;font-size:.8rem">XS</div>
+        <div style="width:42px;height:42px;font-size:.95rem">S</div>
+        <div style="width:50px;height:50px;font-size:1.1rem">M</div>
+        <div style="width:58px;height:58px;font-size:1.25rem">L</div>
+        <div style="width:66px;height:66px;font-size:1.4rem">XL</div>
+      </div>
+    </article>
+    <article class="card" style="--c:var(--c5)">
+      <h2>Bucket system</h2>
+      <p class="sub">Bucket method</p>
+      <ul>
+        <li>Tasks are quickly sorted into <span class="hl">“buckets” with fixed number values</span>.</li>
+        <li><b>Use</b> many tasks, little time, rough</li>
+      </ul>
+      <div class="buckets" style="--c:var(--c5)">
+        <div><div class="bucket">1</div><div class="bucketlbl">Bucket</div></div>
+        <div><div class="bucket">3</div><div class="bucketlbl">Bucket</div></div>
+        <div><div class="bucket">8</div><div class="bucketlbl">Bucket</div></div>
+      </div>
+      <p class="cap" style="text-align:center">(example values)</p>
+    </article>
+    <article class="card" style="--c:var(--c1)">
+      <h2>Story Points &amp; Planning Poker</h2>
+      <p class="sub">The standard method</p>
+      <ul>
+        <li>For <span class="hl">detailed Sprint planning</span>.</li>
+        <li>More on the next pages.</li>
+      </ul>
+      <div class="cards" style="margin-top:8px">
+        <div class="pc c1" data-n="3">3</div><div class="pc c3" data-n="5">5</div>
+      </div>
+    </article>
+  </section>
+  <div class="pageno">Page 10 / 15</div>
+</section>
+
+<!-- ============ PAGE 11 ============ -->
+<section class="sheet" aria-label="Page 11">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <h2>Story Points</h2>
+  <p style="text-align:center"><span class="tag">2.3 The relative measure</span></p>
+
+  <div class="rule">
+    <strong>Golden Rule:</strong> The <span class="hl">less clear</span> a task is and the fewer details you know, the <span class="hl">rougher and more relative</span> the estimate. The <span class="hl">smaller and more familiar</span> a task is, the more an <span class="hl">absolute estimate in hours</span> fits.
+  </div>
+  <div class="scale" style="--c:var(--c6)">
+    <div style="--c:var(--c6)">T-shirt<small>very rough</small></div>
+    <div style="--c:var(--c4)">Bucket<small>rough</small></div>
+    <div style="--c:var(--c2)">Story Points<small>detailed</small></div>
+    <div style="--c:var(--c1)">Hours<small>small &amp; known</small></div>
+  </div>
+  <div class="scalebar"></div>
+  <div class="scaleends"><span>← unclear, little detail</span><span>small &amp; known →</span></div>
+
+  <h3>What is a Story Point?</h3>
+  <p style="margin:6px 0 0">A relative measure for the <span class="hl">total effort</span> of a task. It combines <span class="hl">three factors</span>:</p>
+
+  <div class="sp-venn">
+    <svg class="diagram" viewBox="0 0 480 410" role="img" aria-label="Three overlapping circles: effort, complexity, risk and uncertainty. Story Point is in the middle.">
+      <g fill-opacity=".45" stroke="#2b2b3a" stroke-width="2.4">
+        <circle cx="158" cy="142" r="118" fill="#7bc47f"/>
+        <circle cx="322" cy="142" r="118" fill="#6fa8e8"/>
+        <circle cx="240" cy="272" r="118" fill="#f2a65a"/>
+      </g>
+      <g text-anchor="middle">
+        <text class="t" x="118" y="102">Effort</text>
+        <text class="s" x="118" y="122">How much work<tspan x="118" dy="1.25em">is it?</tspan></text>
+        <text class="t" x="362" y="102">Complexity</text>
+        <text class="s" x="362" y="122">How hard is<tspan x="362" dy="1.25em">the build?</tspan></text>
+        <text class="t" x="240" y="294">Risk &amp;<tspan x="240" dy="1.15em">Uncertainty</tspan></text>
+        <text class="s" x="240" y="338">What could<tspan x="240" dy="1.25em">get in the way?</tspan></text>
+        <text class="t" x="240" y="176">Story<tspan x="240" dy="1.15em">Point</tspan></text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="note">
+    <strong>Remember:</strong> A Story Point has <span class="hl">no unit</span> — not hours, but a relative measure compared to other tasks.
+  </div>
+  <div class="pageno">Page 11 / 15</div>
+</section>
+
+<!-- ============ PAGE 12 ============ -->
+<section class="sheet" aria-label="Page 12">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <h2>Fibonacci &amp; Reference</h2>
+  <p style="text-align:center"><span class="tag">2.3 What do we estimate with?</span></p>
+
+  <p class="lead">Estimates usually use the <span class="hl">Fibonacci sequence</span>: <span class="code">1, 2, 3, 5, 8, 13, …</span> — each number is the <span class="hl">sum of the two before it</span>.</p>
+
+  <div class="fib">
+    <div style="height:34px;--c:var(--c1)">1</div>
+    <div style="height:45px;--c:var(--c2)">2</div>
+    <div style="height:57px;--c:var(--c3)">3</div>
+    <div style="height:80px;--c:var(--c4)">5</div>
+    <div style="height:114px;--c:var(--c5)">8</div>
+    <div style="height:172px;--c:var(--c6)">13</div>
+  </div>
+  <p class="fibsum">1 + 2 = 3 &nbsp;&nbsp;&nbsp; 2 + 3 = 5 &nbsp;&nbsp;&nbsp; 3 + 5 = 8 &nbsp;&nbsp;&nbsp; 5 + 8 = 13</p>
+
+  <section class="grid one">
+    <article class="card" style="--c:var(--c4)">
+      <h2>Why do the gaps get bigger?</h2>
+      <ul>
+        <li>The gaps grow <span class="hl">on purpose toward larger numbers</span>.</li>
+        <li>So the team does not argue about <span class="hl">unnecessary tiny differences</span> — e.g. whether a huge task is now 12 or 13 points.</li>
+      </ul>
+    </article>
+  </section>
+
+  <h3>The reference task</h3>
+  <p style="margin:6px 0 0">The team first agrees on a <span class="hl">known small task as the baseline</span>.</p>
+  <section class="grid">
+    <article class="card" style="--c:var(--c1)">
+      <h2><span class="big">1</span>Point</h2>
+      <ul class="plain"><li>Fix a <span class="hl">spelling mistake</span> in the app’s help text.</li></ul>
+    </article>
+    <article class="card" style="--c:var(--c5)">
+      <h2><span class="big">8</span>Points</h2>
+      <ul class="plain"><li>Integrate a new <span class="hl">credit-card interface</span> (connection to an external payment system).</li></ul>
+    </article>
+  </section>
+  <div class="demo">
+    <span class="cloud">Spelling mistake = 1</span><span class="arrow">≪</span><span class="cloud">Credit-card interface = 8</span>
+  </div>
+  <div class="pageno">Page 12 / 15</div>
+</section>
+
+<!-- ============ PAGE 13 ============ -->
+<section class="sheet" aria-label="Page 13">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <h2>Planning Poker</h2>
+  <p style="text-align:center"><span class="tag">2.3 Estimating as a team</span></p>
+
+  <p class="lead">In Planning Poker the team estimates <span class="hl">together with playing cards</span>:</p>
+  <div class="cards">
+    <div class="pc c1" data-n="1">1</div><div class="pc c2" data-n="2">2</div><div class="pc c3" data-n="3">3</div>
+    <div class="pc c4" data-n="5">5</div><div class="pc c5" data-n="8">8</div><div class="pc c6" data-n="13">13</div>
+  </div>
+
+  <section class="grid one">
+    <article class="card" style="--c:var(--c2)">
+      <h2>The flow</h2>
+      <ul class="plain">
+        <li><b>1</b>The team reads a User Story <span class="hl">together</span>.</li>
+        <li><b>2</b>Each person <span class="hl">privately</span> picks a card (1, 2, 3, 5, 8, 13).</li>
+        <li><b>3</b>Everyone reveals their card <span class="hl">at the same time</span>.</li>
+        <li><b>4</b>If values differ a lot, the people with the <span class="hl">highest and lowest values</span> briefly explain their reasons.</li>
+        <li><b>5</b>The team votes privately again until most people <span class="hl">largely agree</span>.</li>
+      </ul>
+    </article>
+  </section>
+
+  <div class="duel">
+    <div class="who"><div class="pc c3" data-n="2" style="margin:0 auto">2</div>“This is very easy!”</div>
+    <span class="arrow">↔</span>
+    <div class="who"><div class="pc c6" data-n="13" style="margin:0 auto">13</div>“There is a lot behind this!”</div>
+  </div>
+  <p class="cap" style="text-align:center">Big gap → both briefly explain their reasons → new round.</p>
+
+  <div class="rule">
+    <strong>Golden Rule:</strong> The biggest benefit of Planning Poker is the <span class="hl">conversation</span>! Different estimates reveal <span class="hl">misunderstandings, missing knowledge, or hidden risks</span>.
+  </div>
+  <div class="pageno">Page 13 / 15</div>
+</section>
+
+<!-- ============ PAGE 14 ============ -->
+<section class="sheet" aria-label="Page 14">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <h2>Planning Poker · Overview</h2>
+  <p style="text-align:center"><span class="tag">2.3 Infographic</span></p>
+
+  <p class="lead">The steps at a glance: <span class="hl">first pick privately, then reveal together</span>.</p>
+
+  <img class="fig" src="planning-poker-infografik.png" width="1645" height="956" alt="Planning Poker infographic: cards 1, 2, 3, 5, 8, 13 and five steps from clarifying together to voting again">
+
+  <div class="pageno">Page 14 / 15</div>
+</section>
+
+<!-- ============ PAGE 15 ============ -->
+<section class="sheet" aria-label="Page 15">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <h2>Summary &amp; Glossary</h2>
+  <p style="text-align:center"><span class="tag">Module 2</span></p>
+
+  <section class="grid one">
+    <article class="card" style="--c:var(--c5)">
+      <h2>Summary Module 2</h2>
+      <ul>
+        <li><b>Boards</b> The <span class="hl">Scrum board</span> is time-boxed (one Sprint); the <span class="hl">Kanban board</span> runs continuously — both look almost the same.</li>
+        <li><b>Kanban</b> Makes work <span class="hl">visible on a board</span>, uses continuous flow without fixed Sprints, and protects the team from overload with <span class="hl">WIP limits</span>.</li>
+        <li><b>Hierarchy</b> Big initiatives are broken from Epics (optionally via Features) into concrete <span class="hl">User Stories</span> — Features are <span class="hl">optional</span> according to Scrum.org.</li>
+        <li><b>Stories</b> “As a … I want … so that …”. <span class="hl">Acceptance criteria</span> make them testable; <span class="hl">INVEST</span> helps with the quality check.</li>
+        <li><b>Estimating</b> Instead of rigid hours you estimate <span class="hl">relatively in Story Points</span> (e.g. with the Fibonacci sequence).</li>
+        <li><b>Poker</b> Estimating game in the team with private cards. The biggest value is the <span class="hl">shared conversation</span> that reveals risks.</li>
+      </ul>
+    </article>
+  </section>
+
+  <h3>Glossary Module 2</h3>
+  <div class="gloss">
+    <div style="--c:var(--c1)"><b>Acceptance criterion:</b> Clear condition that must be met for a User Story to count as done.</div>
+    <div style="--c:var(--c2)"><b>Epic:</b> A very large project goal or theme that is split into several Features and User Stories.</div>
+    <div style="--c:var(--c3)"><b>Feature:</b> Optional bracket over several User Stories — complementary per Scrum.org, not required.</div>
+    <div style="--c:var(--c4)"><b>Fibonacci sequence:</b> Number series (1, 2, 3, 5, 8, 13 …) where gaps grow toward the larger numbers. Used when estimating with Story Points.</div>
+    <div style="--c:var(--c5)"><b>INVEST:</b> Memory aid and checklist for good User Stories (Independent, Negotiable, Valuable, Estimable, Small, Testable).</div>
+    <div style="--c:var(--c6)"><b>Kanban:</b> Method for visual control of work. Tasks move as notes continuously from left to right — without fixed Sprints.</div>
+    <div style="--c:var(--c1)"><b>Planning Poker:</b> Estimating game in the team with cards to set relative effort privately without influencing each other.</div>
+    <div style="--c:var(--c2)"><b>Interface (API):</b> Connection between two systems or programs so they can exchange data.</div>
+    <div style="--c:var(--c3)"><b>Story Point:</b> Unitless measure for relative effort, complexity, and risk of a task.</div>
+    <div style="--c:var(--c4)"><b>Token:</b> One-time protected code (e.g. in a password-reset link).</div>
+    <div style="--c:var(--c5)"><b>User Story:</b> Requirement from the user view: As a [role] I want [feature] so that [benefit].</div>
+    <div style="--c:var(--c6)"><b>WIP limit:</b> Max. parallel tasks in a column. Required in Kanban; optional in Scrum (the Sprint already limits the work).</div>
+  </div>
+
+  <div class="banner">Make visible · Break down · Estimate together</div>
+  <div class="pageno">Page 15 / 15</div>
+</section>
+
+</body>
+</html>

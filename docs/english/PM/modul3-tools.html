@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 3 Tools</title>
+<link rel="icon" href="../../favicon.png" type="image/png" sizes="32x32">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Patrick+Hand&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* === THEME : seul bloc à modifier === */
+  --paper:#fffdfa; --grid:#ebe6ee; --ink:#2b2b3a; --page:#f3eef2;
+  --accent:#d44d86; --link:#0B3D91; --accent-soft:#fce4ef; --highlight:#ffe566;
+  --c1:#5faf64; --c2:#5a96d4; --c3:#e0923f;
+  --c4:#9b6fd0; --c5:#3aa89e; --c6:#e06f90;
+  --font-title:'Fredoka',sans-serif;
+  --font-body:'Patrick Hand',sans-serif;
+  --font-hand:'Caveat',cursive;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:var(--page);color:var(--ink);
+  font-family:var(--font-body);font-size:18px;line-height:1.4;max-width:100%;overflow-x:clip}
+.sheet{position:relative;width:100%;max-width:min(794px,100%);min-height:1050px;margin:0 auto 24px;padding:32px 28px 52px;border-radius:6px;box-sizing:border-box;
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),
+                   linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;box-shadow:0 6px 24px #0002}
+h1{font-family:var(--font-title);font-size:2.2rem;text-align:center;margin:0 0 6px}
+h1::after{content:"";display:block;height:6px;width:60%;margin:8px auto 0;
+  background:var(--accent);border-radius:6px;opacity:.7}
+h3{font-family:var(--font-title);font-size:1.25rem;margin:22px 0 4px;display:inline-block;
+  background:var(--accent-soft);padding:3px 14px;border-radius:8px}
+.tag{display:inline-block;background:var(--accent-soft);padding:4px 14px;
+  border-radius:8px;font-family:var(--font-title);font-size:.95rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));
+  gap:18px;margin-top:20px}
+.grid.one{grid-template-columns:1fr}
+.grid.three{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.card{--c:var(--c1);position:relative;border:2px solid var(--c);
+  border-radius:var(--radius);padding:14px 16px;
+  background:color-mix(in srgb,var(--c) 5%,white);overflow-wrap:anywhere;max-width:100%;min-width:0}
+.card::before{content:"";position:absolute;top:-9px;right:18px;width:54px;height:16px;
+  background:color-mix(in srgb,var(--c) 45%,white);opacity:.8;transform:rotate(4deg);border-radius:2px}
+.card h2{margin:0 0 4px;font-family:var(--font-title);font-size:1.05rem}
+.card .sub{font-family:var(--font-hand);font-size:1.15rem;color:color-mix(in srgb,var(--c) 38%,#14141f);margin:0 0 8px;overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}
+.num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;padding:0;border-radius:50%;box-sizing:border-box;font-family:var(--font-title);font-size:.82rem;font-weight:700;line-height:1;letter-spacing:0;text-align:center;background:color-mix(in srgb,var(--c) 18%,white);color:var(--ink);border:2px solid var(--c);margin-right:6px}
+.card ul{list-style:none;padding:0;margin:0}
+.card li{margin:6px 0;padding-left:2px}
+.card li::before{content:"✓ ";color:color-mix(in srgb,var(--c) 38%,#14141f);font-weight:700}
+.card li b{font-family:var(--font-title);font-size:.78rem;text-transform:uppercase;
+  background:color-mix(in srgb,var(--c) 22%,white);color:var(--ink);border:1px solid var(--c);padding:1px 8px;border-radius:6px;margin-right:6px}
+.card ul.plain li::before{content:""}
+.hl{background:linear-gradient(transparent 55%,var(--highlight) 55%)}
+.code{display:inline-block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem;
+  background:#fff;border:1.5px dashed var(--c,var(--accent));border-radius:8px;padding:1px 8px;margin:1px 0;max-width:100%;overflow-wrap:anywhere}
+.cloud{display:inline-block;padding:8px 16px;border:2px dashed var(--accent);
+  border-radius:40px;background:#fff;font-family:var(--font-hand);font-size:1.15rem;margin:4px 4px 0 0}
+.note{border:2px solid var(--accent);border-radius:var(--radius);
+  background:#fff;padding:12px 16px;margin-top:18px;max-width:100%;box-sizing:border-box}
+.note ul{list-style:none;padding:0;margin:6px 0 0}
+.note li{margin:4px 0}
+.note li::before{content:"♥ ";color:color-mix(in srgb,var(--accent) 45%,#14141f)}
+.tip{--c:var(--c3);border:2px dashed var(--c);border-radius:var(--radius);
+  background:color-mix(in srgb,var(--c) 6%,white);padding:10px 16px;margin-top:18px;max-width:100%;box-sizing:border-box}
+.tip strong{font-family:var(--font-title);color:color-mix(in srgb,var(--c) 38%,#14141f)}
+.rule{--c:var(--c4);border:2px solid var(--c);border-radius:var(--radius);
+  background:color-mix(in srgb,var(--c) 6%,white);padding:10px 16px;margin-top:18px;max-width:100%;box-sizing:border-box}
+.rule strong{font-family:var(--font-title);color:color-mix(in srgb,var(--c) 38%,#14141f)}
+hr{border:0;border-top:2px dashed var(--accent);opacity:.5;margin:20px 0 4px}
+.banner{margin-top:20px;padding:10px;text-align:center;background:var(--accent-soft);
+  border:2px solid var(--accent);font-family:var(--font-title);
+  text-transform:uppercase;letter-spacing:.04em}
+.pageno{position:absolute;bottom:16px;left:0;right:0;text-align:center;
+  font-family:var(--font-hand);font-size:1.1rem;color:color-mix(in srgb,var(--ink) 72%,white)}
+.lead{margin:16px 0 0}
+.cap{font-family:var(--font-hand);font-size:1.15rem;margin:4px 0 0}
+.arrow{font-size:1.3rem;color:color-mix(in srgb,var(--accent) 45%,#14141f);font-weight:700}
+.demo{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-top:12px;
+  font-family:var(--font-hand);font-size:1.15rem}
+.big{font-size:2.2rem;line-height:1;display:block;margin-bottom:4px}
+.ico{font-size:1.4rem;margin-right:6px}
+
+/* ---- Diagramme ---- */
+.diagram{width:100%;height:auto;margin-top:10px}
+.diagram text{font-family:var(--font-hand);font-size:19px;fill:var(--ink)}
+.diagram .t{font-family:var(--font-title);font-size:16px}
+.diagram .b{font-family:var(--font-title);font-size:15px}
+.diagram .s{font-size:16px}
+.diagram .xs{font-family:var(--font-body);font-size:13.5px}
+
+/* ---- Checklisten ---- */
+.check{list-style:none;padding:0;margin:0}
+.check li{margin:8px 0;padding-left:34px;position:relative}
+.check li::before{content:"";position:absolute;left:0;top:2px;width:22px;height:22px;
+  border:2.5px solid var(--accent);border-radius:6px;background:#fff}
+.check.done li::before{content:"✓";display:grid;place-items:center;color:#fff;background:var(--c1);
+  border-color:var(--c1);font-weight:700;font-size:.95rem;line-height:1}
+
+/* ---- Ohne / Mit Tools ---- */
+.scatter{display:flex;flex-wrap:wrap;gap:6px 10px;justify-content:center;margin-top:10px;min-height:96px;align-content:center}
+.scatter span{display:inline-block;padding:4px 12px;border:2px dashed var(--c);border-radius:30px;background:#fff;
+  font-family:var(--font-hand);font-size:1.1rem}
+.scatter span:nth-child(1){transform:rotate(-5deg)}
+.scatter span:nth-child(2){transform:rotate(4deg) translateY(6px)}
+.scatter span:nth-child(3){transform:rotate(-2deg) translateX(10px)}
+.scatter span:nth-child(4){transform:rotate(6deg)}
+.q{font-family:var(--font-title);color:#d94b4b;font-size:1.3rem}
+
+/* ---- Tabellen ---- */
+.table{display:grid;gap:6px;margin-top:16px}
+.table.t2{grid-template-columns:minmax(0,0.9fr) minmax(0,1.4fr)}
+.table > div{min-width:0;overflow-wrap:anywhere;padding:8px 10px;border-radius:10px;border:2px solid var(--ink);background:#fff;font-size:1rem}
+.table .h{background:var(--accent-soft);border-color:var(--accent);font-family:var(--font-title);font-size:.9rem;text-align:center}
+.table .r{font-family:var(--font-title);font-size:.95rem;background:color-mix(in srgb,var(--c2) 15%,white);border-color:var(--c2)}
+
+/* ---- Ticket-Mockup ---- */
+.ticket{--c:var(--c1);width:100%;max-width:520px;margin:14px auto 0;background:#fff;border:2px solid var(--ink);border-radius:12px;
+  box-shadow:3px 4px 0 #0002;overflow:hidden;box-sizing:border-box}
+.ticket .th{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 14px;background:color-mix(in srgb,var(--c) 22%,white);
+  border-bottom:2px solid var(--ink);font-family:var(--font-title);font-size:1rem}
+.ticket .tb{display:grid;grid-template-columns:minmax(0,140px) minmax(0,1fr);gap:6px 10px;padding:12px 14px;font-size:1rem;align-items:center}
+.ticket .tb dt{font-family:var(--font-hand);font-size:1.15rem;opacity:.8;min-width:0;overflow-wrap:anywhere}
+.ticket .tb dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.badge{display:inline-block;padding:1px 12px;border-radius:8px;color:var(--ink);font-family:var(--font-title);font-size:.8rem;letter-spacing:.03em;border:1.5px solid transparent}
+.badge.epic{background:color-mix(in srgb,var(--c4) 28%,white);border-color:var(--c4)}
+.badge.story{background:color-mix(in srgb,var(--c1) 28%,white);border-color:var(--c1)}
+.badge.task{background:color-mix(in srgb,var(--c2) 28%,white);border-color:var(--c2)}
+.badge.bug{background:color-mix(in srgb,#d94b4b 28%,white);border-color:#d94b4b}
+.pill{display:inline-block;padding:1px 12px;border-radius:20px;background:color-mix(in srgb,var(--c3) 40%,white);
+  border:2px solid var(--c3);font-family:var(--font-title);font-size:.85rem}
+.sp{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--c4);color:#fff;font-family:var(--font-title)}
+.av{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--c5);color:#fff;
+  font-family:var(--font-title);margin-right:6px}
+
+/* ---- Confluence-Seite ---- */
+.wpage{width:100%;max-width:520px;margin:14px auto 0;background:#fff;border:2px solid var(--ink);border-radius:12px;box-shadow:3px 4px 0 #0002;overflow:hidden;box-sizing:border-box}
+.wpage .crumbs{padding:6px 14px;background:color-mix(in srgb,var(--c2) 15%,white);border-bottom:2px solid var(--ink);
+  font-family:var(--font-hand);font-size:1.1rem}
+.wpage .body{padding:12px 16px}
+.wpage h4{margin:0 0 4px;font-family:var(--font-title);font-size:1.15rem}
+.wpage .meta{display:flex;gap:14px;flex-wrap:wrap;font-family:var(--font-hand);font-size:1.1rem;margin-bottom:8px}
+.wpage .meta span{padding:0 10px;border-radius:12px;background:color-mix(in srgb,var(--c3) 22%,white)}
+.wpage .line{height:9px;border-radius:5px;background:#e3dfe8;margin:7px 0}
+.wpage .line.s{width:60%}
+.wpage .line.m{width:82%}
+.trail{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin-top:12px;font-family:var(--font-hand);font-size:1.15rem}
+.trail span.p{padding:3px 14px;border-radius:12px;border:2px solid var(--ink);background:#fff}
+.sot{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px;margin-top:10px}
+.sot > div{padding:10px;border-radius:12px;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 5%,white);text-align:center;
+  font-family:var(--font-hand);font-size:1.1rem;min-width:0;overflow-wrap:anywhere}
+
+/* ---- Workflow ---- */
+.flow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin-top:12px}
+.flow .st{padding:5px 16px;border-radius:20px;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 16%,white);font-family:var(--font-title);font-size:.9rem;color:color-mix(in srgb,var(--c) 38%,#14141f)}
+
+/* ---- Auswahl ---- */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips span{padding:4px 14px;border-radius:20px;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 18%,white);
+  font-family:var(--font-title);font-size:.85rem}
+
+/* ---- Glossar ---- */
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px 18px;margin-top:14px}
+.gloss div{padding:8px 12px;border-left:5px solid var(--c);border-radius:6px;background:color-mix(in srgb,var(--c) 5%,white);font-size:1rem}
+.gloss b{font-family:var(--font-title);font-size:.95rem}
+@media (max-width:640px){
+  body{padding:10px}.sheet{padding:22px 14px 40px;overflow-x:clip}
+  .ticket .tb{grid-template-columns:1fr}
+}
+@media print{
+  @page{size:A4;margin:10mm}
+  body{background:#fff;padding:0}
+  .sheet{box-shadow:none;margin:0;min-height:auto;break-after:page;border-radius:0}
+  .sheet:last-of-type{break-after:auto}
+  .card,.note,.tip,.rule,.diagram,.gloss div,.ticket,.wpage,.table{break-inside:avoid}
+}
+
+/* === a11y === */
+a{color:var(--link)}
+a:hover{color:var(--link);text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+a:focus:not(:focus-visible){outline:none}
+.skip-link{position:absolute;top:0;left:0;transform:translateY(-120%);
+  background:var(--paper);color:var(--link);padding:10px 16px;border:2px solid var(--link);
+  border-radius:8px;font-family:var(--font-title);font-weight:700;text-decoration:underline;z-index:100}
+.skip-link:focus,.skip-link:focus-visible{transform:translateY(0);outline:3px solid var(--link);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+
+
+
+
+
+
+
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+
+<!-- ============ PAGE 1 ============ -->
+<main id="main" class="sheet" tabindex="-1">
+  <h1>Module 3: Tools</h1>
+  <p style="text-align:center"><span class="tag">Documentation and collaboration</span></p>
+
+  <section class="grid one">
+    <article class="card" style="--c:var(--c5)">
+      <h2>After this module you can …</h2>
+      <ul class="check">
+        <li>explain why teams use <span class="hl">digital tools</span> (like Jira, Confluence, or Trello)</li>
+        <li>assign <span class="hl">tasks, knowledge, and communication</span> to the right tool</li>
+        <li>describe the <span class="hl">structure of Confluence</span></li>
+        <li>structure a <span class="hl">Jira ticket</span> and a <span class="hl">Confluence page</span> in a useful way</li>
+        <li>choose a fitting tool with <span class="hl">simple criteria</span></li>
+      </ul>
+    </article>
+  </section>
+
+  <hr>
+  <h2>3.1 Why teams need tools</h2>
+  <p class="lead">A <span class="hl">whiteboard in the room</span> is no longer enough when a team <span class="hl">grows</span> or works from <span class="hl">home</span>. Digital tools make information <span class="hl">visible and findable</span> for everyone.</p>
+
+  <p style="margin:14px 0 0"><strong>Example banking app:</strong></p>
+  <section class="grid">
+    <article class="card" style="--c:var(--c6)">
+      <h2>✗ Without tools</h2>
+      <p class="sub">Info is scattered …</p>
+      <div class="scatter" style="--c:var(--c6)">
+        <span>📧 Emails</span><span>🧠 people’s heads</span><span>📧 Emails</span><span>🧠 “Ask Sarah!”</span>
+      </div>
+      <ul class="plain">
+        <li><span class="q">?</span> Where does it say <span class="hl">how the transfer works</span>?</li>
+        <li><span class="q">?</span> Who decides <span class="hl">what is built next</span>?</li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--c1)">
+      <h2>✓ With tools</h2>
+      <p class="sub">… everything in one place</p>
+      <div class="scatter" style="--c:var(--c1);min-height:96px">
+        <span style="transform:none">📋 Backlog</span><span style="transform:none">📚 Knowledge</span><span style="transform:none">💬 Questions</span>
+      </div>
+      <ul class="plain">
+        <li>Everyone on the team can <span class="hl">see and find</span> information.</li>
+      </ul>
+    </article>
+  </section>
+
+  <div class="rule">
+    <strong>Golden Rule:</strong> A tool does not replace <span class="hl">a method</span>! A bad backlog does not get better just because of an expensive software tool.
+  </div>
+  <div class="pageno">Page 1 / 8</div>
+</main>
+
+<!-- ============ PAGE 2 ============ -->
+<section class="sheet" aria-label="Page 2">
+  <h2>Types of tools</h2>
+  <p style="text-align:center"><span class="tag">3.2 Every tool has a focus</span></p>
+
+  <section class="grid">
+    <article class="card" style="--c:var(--c2)">
+      <h2><span class="ico">📋</span>Tasks &amp; Backlog</h2>
+      <ul>
+        <li><b>Tools</b>Jira, Trello, Azure DevOps</li>
+        <li><b>Example</b> Manage the story “Reset password”</li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--c1)">
+      <h2><span class="ico">📚</span>Knowledge &amp; documentation</h2>
+      <ul>
+        <li><b>Tools</b>Confluence, Notion</li>
+        <li><b>Example</b> Rules, descriptions, and Definition of Done</li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--c3)">
+      <h2><span class="ico">💬</span>Fast communication</h2>
+      <ul>
+        <li><b>Tools</b>MS Teams, Slack</li>
+        <li><b>Example</b> Clarify short questions in the team</li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--c4)">
+      <h2><span class="ico">🎨</span>Digital whiteboard</h2>
+      <ul>
+        <li><b>Tools</b>Miro, Mural</li>
+        <li><b>Example</b> Run a retrospective with digital sticky notes</li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--c5)">
+      <h2><span class="ico">💻</span>Manage program code</h2>
+      <ul>
+        <li><b>Tools</b>Git (GitHub, GitLab)</li>
+        <li><b>Example</b> Store and protect the app’s source code</li>
+      </ul>
+    </article>
+  </section>
+
+  <h3>Everything at a glance</h3>
+  <svg class="diagram" viewBox="0 0 700 270" role="img" aria-label="The team in the middle, surrounded by five tool types">
+    <defs>
+      <marker id="am1" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" fill="#e8639a"/>
+      </marker>
+    </defs>
+    <g stroke="#e8639a" stroke-width="2.2" fill="none" marker-end="url(#am1)" opacity=".85">
+      <line x1="290" y1="118" x2="200" y2="70"/>
+      <line x1="410" y1="118" x2="500" y2="70"/>
+      <line x1="270" y1="150" x2="170" y2="170"/>
+      <line x1="430" y1="150" x2="530" y2="170"/>
+      <line x1="350" y1="172" x2="350" y2="212"/>
+    </g>
+    <ellipse cx="350" cy="140" rx="82" ry="34" fill="#fbd3e4" stroke="#e8639a" stroke-width="2.5"/>
+    <text class="t" x="350" y="146" text-anchor="middle">The team</text>
+    <rect x="30"  y="30"  width="190" height="50" rx="14" fill="#cfe2fb" stroke="#6fa8e8" stroke-width="2.5"/>
+    <text class="b" x="125" y="52" text-anchor="middle">Jira · Trello</text><text class="xs" x="125" y="70" text-anchor="middle">Tasks &amp; Backlog</text>
+    <rect x="480" y="30"  width="190" height="50" rx="14" fill="#d7efd9" stroke="#7bc47f" stroke-width="2.5"/>
+    <text class="b" x="575" y="52" text-anchor="middle">Confluence · Notion</text><text class="xs" x="575" y="70" text-anchor="middle">Knowledge &amp; docs</text>
+    <rect x="10"  y="150" width="170" height="50" rx="14" fill="#fde7cf" stroke="#f2a65a" stroke-width="2.5"/>
+    <text class="b" x="95" y="172" text-anchor="middle">Slack · Teams</text><text class="xs" x="95" y="190" text-anchor="middle">quick questions</text>
+    <rect x="520" y="150" width="170" height="50" rx="14" fill="#e6d8f5" stroke="#b58be0" stroke-width="2.5"/>
+    <text class="b" x="605" y="172" text-anchor="middle">Miro · Mural</text><text class="xs" x="605" y="190" text-anchor="middle">Whiteboard</text>
+    <rect x="240" y="214" width="220" height="50" rx="14" fill="#d3f1ee" stroke="#4cc0b5" stroke-width="2.5"/>
+    <text class="b" x="350" y="236" text-anchor="middle">Git (GitHub, GitLab)</text><text class="xs" x="350" y="254" text-anchor="middle">source code</text>
+  </svg>
+
+  <div class="tip">
+    <strong>Tip:</strong> Tool features and names <span class="hl">change over time</span>. The tasks behind them stay the same — and those are what you learn here.
+  </div>
+  <div class="pageno">Page 2 / 8</div>
+</section>
+
+<!-- ============ PAGE 3 ============ -->
+<section class="sheet" aria-label="Page 3">
+  <h2>Confluence</h2>
+  <p style="text-align:center"><span class="tag">3.3 The shared knowledge archive</span></p>
+
+  <section class="grid">
+    <article class="card" style="--c:var(--c2)">
+      <h2><span class="num">1</span>A wiki</h2>
+      <p class="sub">from the company Atlassian</p>
+      <ul>
+        <li>A <span class="hl">collection of pages</span> that everyone on the team can read and edit.</li>
+        <li>Similar to a shared <span class="hl">online folder</span>.</li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--c1)">
+      <h2><span class="num">2</span>Spaces</h2>
+      <p class="sub">Areas</p>
+      <ul>
+        <li>The pages live in <span class="hl">Spaces</span>.</li>
+        <li>Usually one Space <span class="hl">per team or project</span>.</li>
+      </ul>
+    </article>
+  </section>
+
+  <h3>What belongs inside?</h3>
+  <svg class="diagram" viewBox="0 0 700 180" role="img" aria-label="One Space contains six kinds of pages">
+    <g stroke="#e8639a" stroke-width="2.2" fill="none">
+      <line x1="350" y1="56" x2="350" y2="80"/>
+      <line x1="63" y1="80" x2="633" y2="80"/>
+      <line x1="63" y1="80" x2="63" y2="98"/><line x1="177" y1="80" x2="177" y2="98"/><line x1="291" y1="80" x2="291" y2="98"/>
+      <line x1="405" y1="80" x2="405" y2="98"/><line x1="519" y1="80" x2="519" y2="98"/><line x1="633" y1="80" x2="633" y2="98"/>
+    </g>
+    <rect x="130" y="8" width="440" height="48" rx="14" fill="#cfe2fb" stroke="#6fa8e8" stroke-width="2.5"/>
+    <text class="t" x="350" y="29" text-anchor="middle">Space: Banking-App-Team</text>
+    <text class="xs" x="350" y="47" text-anchor="middle">usually one Space per team or project</text>
+    <g stroke="#2b2b3a" stroke-width="2">
+      <rect x="10"  y="98" width="106" height="68" rx="10" fill="#d7efd9"/>
+      <rect x="124" y="98" width="106" height="68" rx="10" fill="#fde7cf"/>
+      <rect x="238" y="98" width="106" height="68" rx="10" fill="#e6d8f5"/>
+      <rect x="352" y="98" width="106" height="68" rx="10" fill="#cfe2fb"/>
+      <rect x="466" y="98" width="106" height="68" rx="10" fill="#d3f1ee"/>
+      <rect x="580" y="98" width="106" height="68" rx="10" fill="#fbd3e4"/>
+    </g>
+    <g text-anchor="middle" class="xs">
+      <text class="b" x="63" y="128" style="font-size:13px">Project</text><text class="b" x="63" y="146" style="font-size:13px">brief</text>
+      <text class="b" x="177" y="137" style="font-size:12px">Requirements</text>
+      <text class="b" x="291" y="128" style="font-size:13px">Definition</text><text class="b" x="291" y="146" style="font-size:13px">of Done</text>
+      <text class="b" x="405" y="137" style="font-size:13px">Meeting notes</text>
+      <text class="b" x="519" y="137" style="font-size:12px">Decisions</text>
+      <text class="b" x="633" y="137" style="font-size:13px">Guides</text>
+    </g>
+  </svg>
+
+  <section class="grid">
+    <article class="card" style="--c:var(--c1)">
+      <h2>Project brief</h2>
+      <ul class="plain"><li><span class="hl">Goal</span> (written SMART), <span class="hl">stakeholders</span>, <span class="hl">time frame</span>.</li></ul>
+    </article>
+    <article class="card" style="--c:var(--c3)">
+      <h2>Requirements</h2>
+      <ul class="plain"><li>Detailed description of a <span class="hl">User Story</span>, e.g. the exact flow when resetting a password.</li></ul>
+    </article>
+    <article class="card" style="--c:var(--c4)">
+      <h2>Definition of Done</h2>
+      <ul class="plain"><li>The shared <span class="hl">checklist</span> for when work counts as done.</li></ul>
+    </article>
+    <article class="card" style="--c:var(--c2)">
+      <h2>Meeting notes</h2>
+      <ul class="plain"><li>Results of <span class="hl">Sprint Review</span> and <span class="hl">Retrospective</span>.</li></ul>
+    </article>
+    <article class="card" style="--c:var(--c5)">
+      <h2>Decisions</h2>
+      <ul class="plain"><li>What was decided, <span class="hl">why</span>, and <span class="hl">by whom</span>?</li></ul>
+    </article>
+    <article class="card" style="--c:var(--c6)">
+      <h2>Guides</h2>
+      <ul class="plain"><li>E.g. how to use the <span class="hl">test environment</span>.</li></ul>
+    </article>
+  </section>
+  <div class="pageno">Page 3 / 8</div>
+</section>
+
+<!-- ============ PAGE 4 ============ -->
+<section class="sheet" aria-label="Page 4">
+  <h2>Good page structure</h2>
+  <p style="text-align:center"><span class="tag">3.3 Tips for Confluence</span></p>
+
+  <section class="grid one">
+    <article class="card" style="--c:var(--c1)">
+      <h2><span class="num">1</span>Single source</h2>
+      <p class="sub">Single Source of Truth</p>
+      <ul><li>Info lives in <span class="hl">only one place</span> — no duplicate information.</li></ul>
+      <div class="sot">
+        <div style="--c:var(--c6)">✗ The same info on 3 pages<br>→ conflicting, outdated</div>
+        <div style="--c:var(--c1)">✓ One page<br>→ everyone links to it</div>
+      </div>
+    </article>
+
+    <article class="card" style="--c:var(--c3)">
+      <h2><span class="num">2</span>Clear header</h2>
+      <p class="sub">Every page needs …</p>
+      <ul>
+        <li>a <span class="hl">clear title</span></li>
+        <li>a <span class="hl">date</span></li>
+        <li>a <span class="hl">responsible person</span></li>
+      </ul>
+      <div class="wpage">
+        <div class="crumbs">Banking-app team › Requirements</div>
+        <div class="body">
+          <h3>Reset password</h3>
+          <div class="meta"><span>📅 Date: DD.MM.YYYY</span><span>👤 Owner: Name</span></div>
+          <div class="line m"></div><div class="line"></div><div class="line s"></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" style="--c:var(--c2)">
+      <h2><span class="num">3</span>Clean folders</h2>
+      <p class="sub">For example:</p>
+      <div class="trail">
+        <span class="p">Home page</span><span class="arrow">→</span>
+        <span class="p">Requirements</span><span class="arrow">→</span>
+        <span class="p" style="background:var(--highlight)">Reset password</span>
+      </div>
+    </article>
+  </section>
+
+  <div class="note">
+    <strong>Remember:</strong>
+    <ul>
+      <li>Confluence = wiki for knowledge, rules, and decisions</li>
+      <li>Space = area for a team or project</li>
+      <li>One fact = one place, with a clear title, date, and owner</li>
+    </ul>
+  </div>
+  <div class="pageno">Page 4 / 8</div>
+</section>
+
+<!-- ============ PAGE 5 ============ -->
+<section class="sheet" aria-label="Page 5">
+  <h2>Jira &amp; Trello</h2>
+  <p style="text-align:center"><span class="tag">3.4 Keep tasks in view</span></p>
+
+  <h3>The 4 most important ticket types</h3>
+  <section class="grid">
+    <article class="card" style="--c:var(--c4)">
+      <h2><span class="badge epic">Epic</span></h2>
+      <ul class="plain"><li>The <span class="hl">large theme area</span>.</li><li>E.g. “Online banking”</li></ul>
+    </article>
+    <article class="card" style="--c:var(--c1)">
+      <h2><span class="badge story">Story</span></h2>
+      <ul class="plain"><li>The concrete <span class="hl">User Story</span>.</li><li>E.g. “Reset password”</li></ul>
+    </article>
+    <article class="card" style="--c:var(--c2)">
+      <h2><span class="badge task">Task</span></h2>
+      <ul class="plain"><li>A <span class="hl">technical task</span> with no customer value.</li><li>E.g. “Set up a server”</li></ul>
+    </article>
+    <article class="card" style="--c:#d94b4b">
+      <h2><span class="badge bug">Bug</span></h2>
+      <ul class="plain"><li>A <span class="hl">software error</span> that must be fixed.</li><li>E.g. “Button does not respond”</li></ul>
+    </article>
+  </section>
+
+  <h3>What a ticket looks like</h3>
+  <div class="ticket">
+    <div class="th"><span class="badge story">Story</span> Reset password via email link</div>
+    <dl class="tb">
+      <dt>Type</dt><dd>Story</dd>
+      <dt>Story Points</dt><dd><span class="sp">3</span></dd>
+      <dt>Status</dt><dd><span class="pill">In Progress</span></dd>
+      <dt>Assigned to</dt><dd><span class="av">S</span>Sarah (developer)</dd>
+    </dl>
+  </div>
+
+  <section class="grid">
+    <article class="card" style="--c:var(--c3)">
+      <h2><span class="num">1</span>Jira</h2>
+      <ul>
+        <li>Manages tickets in the <span class="hl">backlog, board, and Sprint</span>.</li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--c5)">
+      <h2><span class="num">2</span>Trello</h2>
+      <ul>
+        <li>The <span class="hl">simple alternative</span> to Jira.</li>
+        <li>Perfect for <span class="hl">small teams</span> with simple Kanban boards.</li>
+      </ul>
+    </article>
+  </section>
+  <div class="pageno">Page 5 / 8</div>
+</section>
+
+<!-- ============ PAGE 6 ============ -->
+<section class="sheet" aria-label="Page 6">
+  <h2>Jira + Confluence</h2>
+  <p style="text-align:center"><span class="tag">3.4 How they work together</span></p>
+
+  <h3>Sample ticket for the password story</h3>
+  <div class="table t2" role="group" aria-label="Field and content of the ticket">
+    <div class="h">Field</div><div class="h">Content</div>
+    <div class="r">Type</div><div><span class="badge story">Story</span></div>
+    <div class="r">Title</div><div>Reset password via email link</div>
+    <div class="r">Description</div><div>“As a registered customer I want to reset my password via an email link so that …”</div>
+    <div class="r">Acceptance criteria</div><div>Email sent within 60 seconds, link invalid after 30 minutes, neutral message for unknown address</div>
+    <div class="r">Story Points</div><div><span class="sp">3</span> (example value)</div>
+    <div class="r">Status</div><div><span class="pill">In Progress</span></div>
+    <div class="r">Assigned to</div><div>a developer from the team</div>
+  </div>
+
+  <h3>Jira and Confluence together</h3>
+  <svg class="diagram" viewBox="0 0 700 220" role="img" aria-label="Jira answers what to do; Confluence answers why and how exactly. Both are linked.">
+    <defs>
+      <marker id="am2" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" fill="#e8639a"/>
+      </marker>
+    </defs>
+    <rect x="10" y="20" width="250" height="150" rx="18" fill="#cfe2fb" stroke="#6fa8e8" stroke-width="3"/>
+    <text class="t" x="135" y="52" text-anchor="middle" style="font-size:20px">Jira</text>
+    <text x="135" y="86" text-anchor="middle">What to do,</text>
+    <text x="135" y="110" text-anchor="middle">and how far are we?</text>
+    <text class="s" x="135" y="148" text-anchor="middle">Tickets · Backlog · Board</text>
+    <rect x="440" y="20" width="250" height="150" rx="18" fill="#d7efd9" stroke="#7bc47f" stroke-width="3"/>
+    <text class="t" x="565" y="52" text-anchor="middle" style="font-size:20px">Confluence</text>
+    <text x="565" y="86" text-anchor="middle">Why, and how exactly</text>
+    <text x="565" y="110" text-anchor="middle">is it described?</text>
+    <text class="s" x="565" y="148" text-anchor="middle">Pages · Knowledge · Rules</text>
+    <line x1="264" y1="76" x2="436" y2="76" stroke="#e8639a" stroke-width="3" marker-end="url(#am2)"/>
+    <text class="s" x="350" y="64" text-anchor="middle">Ticket → Page</text>
+    <line x1="436" y1="126" x2="264" y2="126" stroke="#e8639a" stroke-width="3" marker-end="url(#am2)"/>
+    <text class="s" x="350" y="152" text-anchor="middle">Page shows tickets</text>
+    <text x="350" y="200" text-anchor="middle">🔗 both tools can be linked</text>
+  </svg>
+  <div class="rule">
+    <strong>Golden Rule:</strong> Jira shows <span class="hl">what to do</span>. Confluence explains <span class="hl">how it works in detail</span>. A ticket links to the detailed page, and a page can show related tickets.
+  </div>
+
+  <p style="margin:14px 0 0"><strong>Workflow of a ticket</strong> (status sequence, e.g.):</p>
+  <div class="flow">
+    <span class="st" style="--c:var(--c2)">To-Do</span><span class="arrow">→</span>
+    <span class="st" style="--c:var(--c3)">In Progress</span><span class="arrow">→</span>
+    <span class="st" style="--c:var(--c4)">Review</span><span class="arrow">→</span>
+    <span class="st" style="--c:var(--c1)">Done</span>
+  </div>
+  <div class="pageno">Page 6 / 8</div>
+</section>
+
+<!-- ============ PAGE 7 ============ -->
+<section class="sheet" aria-label="Page 7">
+  <h2>The right tool</h2>
+  <p style="text-align:center"><span class="tag">3.5 How do you choose a tool?</span></p>
+
+  <h3>The 3 golden rules</h3>
+  <section class="grid three">
+    <article class="card" style="--c:var(--c1)">
+      <h2><span class="big">🌱</span>Prefer starting small</h2>
+      <ul class="plain"><li>A <span class="hl">simple board that everyone uses</span> is better than an overloaded mega-tool.</li></ul>
+    </article>
+    <article class="card" style="--c:var(--c2)">
+      <h2><span class="big">🔗</span>Use existing tools</h2>
+      <ul class="plain"><li>Does the company already use <span class="hl">Microsoft or Atlassian</span>? Then stay in the same system.</li></ul>
+    </article>
+    <article class="card" style="--c:var(--c4)">
+      <h2><span class="big">🔒</span>Protect data</h2>
+      <ul class="plain"><li>Clarify upfront <span class="hl">where the data is stored</span> (data protection).</li></ul>
+    </article>
+  </section>
+
+  <h3>Selection check</h3>
+  <p class="cap">When choosing, these matter:</p>
+  <div class="chips">
+    <span style="--c:var(--c1)">Team size</span>
+    <span style="--c:var(--c3)">Cost</span>
+    <span style="--c:var(--c2)">Existing tools</span>
+    <span style="--c:var(--c4)">Onboarding</span>
+    <span style="--c:var(--c5)">Integrations</span>
+    <span style="--c:var(--c6)">Data protection</span>
+  </div>
+
+  <h3>Typical mistakes</h3>
+  <section class="grid three">
+    <article class="card" style="--c:var(--c6)">
+      <h2><span class="big">🕸️</span>Outdated</h2>
+      <ul class="plain"><li>Pages and tickets are <span class="hl">outdated</span>, and nobody trusts them anymore.</li></ul>
+    </article>
+    <article class="card" style="--c:var(--c3)">
+      <h2><span class="big">📝</span>Too much required</h2>
+      <ul class="plain"><li>Too many <span class="hl">required fields and statuses</span> — maintaining them is annoying.</li></ul>
+    </article>
+    <article class="card" style="--c:var(--c4)">
+      <h2><span class="big">🧩</span>Tool sprawl</h2>
+      <ul class="plain"><li>Everyone uses <span class="hl">a different tool</span>; info only lives in chat.</li></ul>
+    </article>
+  </section>
+
+  <div class="tip">
+    <strong>Tip:</strong> A simple tool that <span class="hl">everyone really maintains</span> beats a perfect tool that nobody uses.
+  </div>
+  <div class="pageno">Page 7 / 8</div>
+</section>
+
+<!-- ============ PAGE 8 ============ -->
+<section class="sheet" aria-label="Page 8">
+  <h2>Summary &amp; Glossary</h2>
+  <p style="text-align:center"><span class="tag">Module 3</span></p>
+
+  <section class="grid one">
+    <article class="card" style="--c:var(--c5)">
+      <h2>Summary Module 3</h2>
+      <ul>
+        <li>Tools make work <span class="hl">visible</span>, but they do not replace <span class="hl">agile methods</span>.</li>
+        <li>Every tool has a purpose:
+          <br>• <b style="all:unset;font-family:var(--font-title)">Jira/Trello</b>: Tickets (Epic, Story, Task, Bug) in backlog, board, and Sprint
+          <br>• <b style="all:unset;font-family:var(--font-title)">Confluence/Notion</b>: knowledge
+          <br>• <b style="all:unset;font-family:var(--font-title)">Slack or Teams</b>: quick questions
+          <br>• <b style="all:unset;font-family:var(--font-title)">Miro</b>: shared sketching / digital workshops</li>
+        <li><span class="hl">Link Jira and Confluence</span> to connect tasks directly with knowledge.</li>
+        <li>When choosing, <span class="hl">team size, cost, existing tools, onboarding, integrations, and data protection</span> matter. Prefer starting small.</li>
+      </ul>
+    </article>
+  </section>
+
+  <h3>Glossary Module 3</h3>
+  <div class="gloss">
+    <div style="--c:var(--c1)"><b>Bug:</b> Error in software.</div>
+    <div style="--c:var(--c2)"><b>Confluence / Notion:</b> Wiki tool for documenting together.</div>
+    <div style="--c:var(--c3)"><b>Epic:</b> Large requirement that is split into several User Stories.</div>
+    <div style="--c:var(--c4)"><b>Git:</b> System for storing and managing program code.</div>
+    <div style="--c:var(--c5)"><b>Integration:</b> The link between two tools (e.g. Jira and Confluence).</div>
+    <div style="--c:var(--c6)"><b>Jira/Trello:</b> Tool for managing tickets, backlogs, and boards.</div>
+    <div style="--c:var(--c1)"><b>Miro:</b> Digital whiteboard for online workshops.</div>
+    <div style="--c:var(--c2)"><b>Space:</b> A folder area in Confluence for a specific project.</div>
+    <div style="--c:var(--c3)"><b>Task:</b> A purely technical task with no direct customer value.</div>
+    <div style="--c:var(--c4)"><b>Ticket (Issue):</b> A digital sticky note for a task or a bug in the tool.</div>
+    <div style="--c:var(--c5)"><b>Version history:</b> List of earlier versions of a page.</div>
+    <div style="--c:var(--c6)"><b>Wiki:</b> Collection of pages that a team edits together.</div>
+    <div style="--c:var(--c1)"><b>Workflow:</b> Sequence of statuses of a ticket, e.g. To-Do, In Progress, Review, Done.</div>
+  </div>
+
+  <div class="banner">Visible · Linked · Simple · Protected</div>
+  <div class="pageno">Page 8 / 8</div>
+</section>
+
+</body>
+</html>

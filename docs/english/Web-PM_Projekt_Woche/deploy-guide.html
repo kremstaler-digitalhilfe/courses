@@ -1,0 +1,885 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deploy-Guide · GitHub Pages · Web-PM Project Week</title>
+<link rel="icon" href="../../favicon.png" type="image/png" sizes="32x32">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Patrick+Hand&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* === THEME : seul bloc à modifier === */
+  --paper:#fffdfa; --grid:#ebe6ee; --ink:#2b2b3a; --page:#f3eef2;
+  --accent:#d44d86; --link:#0B3D91; --accent-soft:#fce4ef; --highlight:#ffe566;
+  --c1:#5faf64; --c2:#5a96d4; --c3:#e0923f;
+  --c4:#9b6fd0; --c5:#3aa89e; --c6:#e06f90;
+  --font-title:'Fredoka',sans-serif;
+  --font-body:'Patrick Hand',sans-serif;
+  --font-hand:'Caveat',cursive;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:var(--page);color:var(--ink);
+  font-family:var(--font-body);font-size:18px;line-height:1.4;max-width:100%;overflow-x:clip}
+.sheet{position:relative;width:100%;max-width:min(794px,100%);min-height:1050px;margin:0 auto 24px;padding:32px 28px 52px;border-radius:6px;box-sizing:border-box;
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),
+                   linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;box-shadow:0 6px 24px #0002}
+h1{font-family:var(--font-title);font-size:2.1rem;text-align:center;margin:0 0 6px;padding:0 92px}
+h1::after{content:"";display:block;height:6px;width:60%;margin:8px auto 0;
+  background:var(--accent);border-radius:6px;opacity:.7}
+h2{font-family:var(--font-title);font-size:1.25rem;margin:20px 0 4px}
+h3{font-family:var(--font-title);font-size:1.15rem;margin:18px 0 4px;display:inline-block;
+  background:var(--accent-soft);padding:3px 14px;border-radius:8px}
+.tag{display:inline-block;background:var(--accent-soft);padding:4px 14px;
+  border-radius:8px;font-family:var(--font-title);font-size:.95rem}
+nav.crumb{font-family:var(--font-hand);font-size:1.15rem;margin:10px 0 0;text-align:center}
+nav.crumb a{color:var(--link);text-decoration:underline;text-underline-offset:3px}
+nav.crumb a:hover{text-decoration-thickness:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:14px}
+.grid.one{grid-template-columns:1fr}
+.card{--c:var(--c1);position:relative;border:2px solid var(--c);border-radius:var(--radius);
+  padding:14px 16px;background:color-mix(in srgb,var(--c) 5%,white);overflow-wrap:anywhere;max-width:100%;min-width:0}
+.card::before{content:"";position:absolute;top:-9px;right:18px;width:54px;height:16px;
+  background:color-mix(in srgb,var(--c) 45%,white);opacity:.8;transform:rotate(4deg);border-radius:2px}
+.card h2,.card h3{margin:0 0 4px;font-family:var(--font-title);font-size:1.05rem;background:none;padding:0;display:block}
+.card .sub{font-family:var(--font-hand);font-size:1.15rem;color:color-mix(in srgb,var(--c) 38%,#14141f);margin:0 0 8px;overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}
+.num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;padding:0;border-radius:50%;box-sizing:border-box;font-family:var(--font-title);font-size:.82rem;font-weight:700;line-height:1;letter-spacing:0;text-align:center;background:color-mix(in srgb,var(--c) 18%,white);color:var(--ink);border:2px solid var(--c);margin-right:6px}
+.card ul{list-style:none;padding:0;margin:0}
+.card li{margin:6px 0}
+.card li::before{content:"✓ ";color:color-mix(in srgb,var(--c) 38%,#14141f);font-weight:700}
+.card ol{padding-left:22px;margin:0}
+.card ol li{margin:6px 0}
+.card ol li::before{content:none}
+.hl{background:linear-gradient(transparent 55%,var(--highlight) 55%)}
+.code{display:inline-block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem;
+  background:#fff;border:1.5px dashed var(--c,var(--accent));border-radius:8px;padding:1px 8px;max-width:100%;overflow-wrap:anywhere}
+pre.codeblock{--c:var(--c2);display:block;width:100%;max-width:100%;box-sizing:border-box;position:relative;
+  margin:36px 0 8px;padding:32px 28px 24px;background:#fff;min-height:6.5rem;
+  border:2px dashed var(--c);border-radius:var(--radius);overflow:visible;
+  font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem;line-height:1.6;
+  white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere}
+pre.codeblock[data-lang]::after{content:attr(data-lang);position:absolute;top:-14px;left:18px;
+  background:color-mix(in srgb,var(--c) 22%,white);color:var(--ink);border:1.5px solid var(--c);
+  font-family:var(--font-title);font-size:.78rem;letter-spacing:.05em;
+  padding:3px 14px;border-radius:6px;line-height:1.2;white-space:nowrap}
+pre.codeblock .copy-btn{position:absolute;top:8px;right:10px;z-index:1;
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:var(--font-title);font-size:.75rem;line-height:1.2;padding:5px 11px;
+  border:2px dashed color-mix(in srgb,var(--highlight) 55%,#14141f);border-radius:6px;cursor:pointer;
+  background:var(--highlight);color:var(--ink);
+  transition:background .2s ease,border-color .2s ease}
+pre.codeblock .copy-btn:hover{background:color-mix(in srgb,var(--highlight) 78%,#fff59a)}
+pre.codeblock .copy-btn:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+pre.codeblock .copy-btn.copied{background:color-mix(in srgb,var(--c1) 42%,white);
+  border:2px dashed color-mix(in srgb,var(--c1) 55%,#14141f);color:var(--ink)}
+pre.codeblock .copy-btn svg{width:14px;height:14px;flex-shrink:0;display:block}
+pre.codeblock .copy-btn svg path,pre.codeblock .copy-btn svg polyline,pre.codeblock .copy-btn svg rect{
+  fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+pre.codeblock .k{color:color-mix(in srgb,var(--c4) 42%,#14141f);font-weight:700}
+pre.codeblock .fn{color:color-mix(in srgb,var(--c2) 38%,#14141f)}
+pre.codeblock .st{color:color-mix(in srgb,var(--c) 42%,#14141f)}
+pre.codeblock .cm{color:var(--ink);font-style:italic}
+.cloud{display:inline-block;padding:8px 16px;border:2px dashed var(--accent);border-radius:40px;
+  background:#fff;font-family:var(--font-hand);font-size:1.15rem;margin:4px 4px 0 0}
+.note{border:2px solid var(--accent);border-radius:var(--radius);background:#fff;padding:12px 16px;margin-top:16px;max-width:100%;box-sizing:border-box}
+.note ul{list-style:none;padding:0;margin:6px 0 0}
+.note li{margin:4px 0}
+.note li::before{content:"♥ ";color:color-mix(in srgb,var(--accent) 45%,#14141f)}
+.tip{--c:var(--c3);border:2px dashed var(--c);border-radius:var(--radius);
+  background:color-mix(in srgb,var(--c) 6%,white);padding:10px 16px;margin-top:14px;max-width:100%;box-sizing:border-box}
+.tip strong{font-family:var(--font-title);color:color-mix(in srgb,var(--c) 38%,#14141f)}
+.tip ul{list-style:none;padding:0;margin:8px 0 0}
+.tip li{margin:6px 0;padding-left:0}
+.tip li::before{content:"✓ ";color:color-mix(in srgb,var(--c) 38%,#14141f);font-weight:700}
+.rule{--c:var(--c4);border:3px solid var(--c);border-radius:var(--radius);
+  background:color-mix(in srgb,var(--c) 8%,white);padding:12px 16px;margin-top:14px;max-width:100%;box-sizing:border-box}
+.rule strong{font-family:var(--font-title);color:color-mix(in srgb,var(--c) 38%,#14141f)}
+hr{border:0;border-top:2px dashed var(--accent);opacity:.5;margin:18px 0 4px}
+.banner{margin-top:18px;padding:10px;text-align:center;background:var(--accent-soft);
+  border:2px solid var(--accent);font-family:var(--font-title);text-transform:uppercase;letter-spacing:.04em}
+.pageno{position:absolute;bottom:16px;left:0;right:0;text-align:center;
+  font-family:var(--font-hand);font-size:1.1rem;color:color-mix(in srgb,var(--ink) 72%,white)}
+/* ---- Glossar ---- */
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px 18px;margin-top:14px}
+.gloss div{padding:8px 12px;border-left:5px solid var(--c);border-radius:6px;background:color-mix(in srgb,var(--c) 5%,white);font-size:1rem}
+.gloss b{font-family:var(--font-title);font-size:.95rem}
+.lead{margin:14px 0 0}
+.cap{font-family:var(--font-hand);font-size:1.15rem;margin:4px 0 0}
+.toc{list-style:none;padding:0;margin:14px 0 0}
+.toc li{margin:8px 0;padding-left:2px}
+.toc li.sub{padding-left:1.75rem}
+.toc a{color:var(--link);text-decoration:underline;text-underline-offset:3px;font-family:var(--font-title);font-size:1.02rem}
+.toc .toc-n{display:inline-flex;align-items:center;justify-content:center;min-width:1.6rem;height:1.6rem;padding:0 5px;margin-right:8px;box-sizing:border-box;
+  border-radius:999px;font-size:.78rem;font-weight:700;border:2px solid var(--c,var(--accent));
+  background:color-mix(in srgb,var(--c,var(--accent)) 18%,white);color:var(--ink);vertical-align:middle}
+/* ---- YAML Annotiert (Workflow / Event / Job / Steps) ---- */
+.yml-anno{--c:var(--c2);position:relative;margin:16px 0 8px;padding:18px 14px 14px;background:#fff;
+  border:2.5px solid var(--c);border-radius:var(--radius);font-family:ui-monospace,Menlo,Consolas,monospace;
+  font-size:.78rem;line-height:1.45;color:var(--ink);max-width:100%;box-sizing:border-box;overflow:visible}
+.yml-anno .yml-lbl,.yml-box .yml-lbl{position:absolute;top:-11px;right:12px;z-index:1;
+  font-family:var(--font-title);font-size:.72rem;font-weight:700;letter-spacing:.02em;
+  padding:2px 10px;border-radius:6px;border:1.5px solid var(--c);background:#fff;
+  color:color-mix(in srgb,var(--c) 42%,#14141f);white-space:nowrap}
+.yml-box{--c:var(--c1);position:relative;margin:10px 0 8px;padding:16px 12px 10px;
+  border:2px solid var(--c);border-radius:10px;background:color-mix(in srgb,var(--c) 4%,white)}
+.yml-line{white-space:pre;margin:0}
+.yml-k{color:color-mix(in srgb,var(--c4) 42%,#14141f);font-weight:700}
+.yml-v{color:color-mix(in srgb,var(--c2) 38%,#14141f)}
+.yml-cm{color:color-mix(in srgb,var(--ink) 55%,white);font-style:italic}
+figure.shot{--c:var(--accent);margin:14px 0 8px;padding:0;max-width:100%;box-sizing:border-box}
+figure.shot img{display:block;width:100%;height:auto;border:2px solid color-mix(in srgb,var(--c) 40%,white);
+  border-radius:var(--radius);background:#fff}
+figure.shot figcaption{font-family:var(--font-hand);font-size:1.4rem;margin-top:8px;text-align:center;
+  color:color-mix(in srgb,var(--ink) 78%,white)}
+.demo{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-top:12px;
+  font-family:var(--font-hand);font-size:1.15rem}
+.arrow{font-size:1.3rem;color:color-mix(in srgb,var(--accent) 45%,#14141f);font-weight:700}
+.flow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin-top:14px}
+.flow .st{padding:5px 14px;border-radius:20px;border:2px solid var(--c);
+  background:color-mix(in srgb,var(--c) 16%,white);font-family:var(--font-title);font-size:.9rem;color:color-mix(in srgb,var(--c) 38%,#14141f)}
+a.link{color:var(--link);font-weight:700;text-decoration:underline wavy var(--link);text-underline-offset:3px;
+  word-break:break-all}
+.check{list-style:none;padding:0;margin:8px 0 0}
+.check li{margin:8px 0;padding-left:34px;position:relative}
+.check li::before{content:"";position:absolute;left:0;top:2px;width:22px;height:22px;
+  border:2.5px solid var(--accent);border-radius:6px;background:#fff}
+.orn{position:absolute;top:16px;display:flex;gap:2px;align-items:flex-start;pointer-events:none}
+.orn.tl{left:18px}.orn.tr{right:18px}
+.orn svg{display:block;overflow:visible}
+.orn .big{width:78px;height:88px}
+.orn .bulb{width:38px;height:46px;margin-top:6px}
+.orn .star{width:26px;height:26px}
+.orn .heart{width:28px;height:28px;margin-top:10px}
+@media (max-width:640px){body{padding:10px}.orn{display:none}.sheet{padding:22px 14px 40px;overflow-x:clip}h1{padding:0}}
+@media print{
+  @page{size:A4;margin:10mm}
+  body{background:#fff;padding:0}
+  .sheet{box-shadow:none;margin:0;min-height:auto;break-after:page;border-radius:0}
+  .sheet:last-of-type{break-after:auto}
+  .card,.note,.tip,.rule,.flow,pre,.gloss div,figure.shot,.yml-anno,.yml-box{break-inside:avoid}
+  pre.codeblock .copy-btn{display:none}
+}
+
+/* === a11y === */
+a{color:var(--link)}
+a:hover{color:var(--link);text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+a:focus:not(:focus-visible){outline:none}
+.skip-link{position:absolute;top:0;left:0;transform:translateY(-120%);
+  background:var(--paper);color:var(--link);padding:10px 16px;border:2px solid var(--link);
+  border-radius:8px;font-family:var(--font-title);font-weight:700;text-decoration:underline;z-index:100}
+.skip-link:focus,.skip-link:focus-visible{transform:translateY(0);outline:3px solid var(--link);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0,0,0,0);white-space:nowrap;border:0}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<!-- ============ SEITE 1 ============ -->
+<main id="main" class="sheet" tabindex="-1">
+  <div class="orn tl" aria-hidden="true"><svg class="big" viewBox="0 0 80 90" aria-hidden="true">
+  <g transform="rotate(-8 40 48)">
+    <rect x="16" y="10" width="52" height="68" rx="7" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.5"/>
+    <rect x="28" y="24" width="30" height="16" rx="3" style="fill:#fff;stroke:var(--ink);stroke-width:2"/>
+    <path d="M43 36c-4-3-6-5-6-7a3 3 0 0 1 6-.8 3 3 0 0 1 6 .8c0 2-2 4-6 7z" style="fill:var(--accent)"/>
+    <g style="fill:#fff;stroke:var(--ink);stroke-width:2.2">
+      <circle cx="16" cy="22" r="3.6"/><circle cx="16" cy="34" r="3.6"/><circle cx="16" cy="46" r="3.6"/>
+      <circle cx="16" cy="58" r="3.6"/><circle cx="16" cy="70" r="3.6"/>
+    </g>
+  </g>
+  <path d="M70 4l2.2 4.8 5.2.6-3.9 3.5 1.1 5.1L70 15.4l-4.6 2.6 1.1-5.1-3.9-3.5 5.2-.6z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round"/>
+</svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="big" viewBox="0 0 80 90" aria-hidden="true">
+  <g style="stroke:var(--ink);stroke-width:2;stroke-linejoin:round">
+    <g transform="rotate(-16 28 52)"><rect x="23" y="8" width="9" height="44" style="fill:var(--c3)"/><path d="M23 8L27.5-2 32 8z" style="fill:#f6dcc0"/></g>
+    <g transform="rotate(4 42 52)"><rect x="38" y="4" width="9" height="48" style="fill:var(--accent)"/><path d="M38 4L42.5-6 47 4z" style="fill:#f6dcc0"/></g>
+    <g transform="rotate(20 54 52)"><rect x="50" y="10" width="9" height="42" style="fill:var(--c4)"/><path d="M50 10L54.5 0 59 10z" style="fill:#f6dcc0"/></g>
+    <path d="M14 46h52l-5 36a5 5 0 0 1-5 4H24a5 5 0 0 1-5-4z" style="fill:var(--c5)"/>
+  </g>
+  <path d="M40 70c-3-2.4-4.6-4-4.6-5.6a2.3 2.3 0 0 1 4.6-.6 2.3 2.3 0 0 1 4.6.6c0 1.6-1.6 3.2-4.6 5.6z" style="fill:#fff"/>
+</svg></div>
+
+  <h1>Deploy-Guide</h1>
+  <p style="text-align:center">
+    <span class="tag">Web-PM Project Week · GitHub Pages</span>
+  </p>
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="../../">Home</a> <span aria-hidden="true">›</span>
+    <a href="../">English</a> <span aria-hidden="true">›</span>
+    <a href="index.html">Web-PM Project Week</a> <span aria-hidden="true">›</span>
+    <span aria-current="page">Deploy-Guide</span>
+  </nav>
+
+  <p class="lead"><span class="hl">GitHub Pages</span> turns your repository into a public website – for free. First the terms, then the steps – depending on the project (Astro or plain HTML).</p>
+
+  <h2>Table of contents</h2>
+  <nav aria-label="Table of contents">
+    <ol class="toc">
+      <li style="--c:var(--c4)"><a href="#begriffe"><span class="toc-n" aria-hidden="true">1</span>Terms explained simply</a></li>
+      <li class="sub" style="--c:var(--c4)"><a href="#aufbau"><span class="toc-n" aria-hidden="true">1.1</span>GitHub Actions · Structure</a></li>
+      <li class="sub" style="--c:var(--c4)"><a href="#yml-beispiel"><span class="toc-n" aria-hidden="true">1.2</span>Example <span class="code">deploy.yml</span></a></li>
+      <li style="--c:var(--c2)"><a href="#deployment"><span class="toc-n" aria-hidden="true">2</span>Deployment on GitHub Pages · step by step</a></li>
+      <li class="sub" style="--c:var(--c2)"><a href="#actions-workflow"><span class="toc-n" aria-hidden="true">2.1</span>Workflow</a></li>
+      <li class="sub" style="--c:var(--c2)"><a href="#actions-config"><span class="toc-n" aria-hidden="true">2.2</span>Site &amp; base</a></li>
+      <li class="sub" style="--c:var(--c2)"><a href="#actions-pages"><span class="toc-n" aria-hidden="true">2.3</span>Pages source</a></li>
+      <li class="sub" style="--c:var(--c2)"><a href="#branch"><span class="toc-n" aria-hidden="true">2.4</span>Classic · from a branch</a></li>
+      <li style="--c:var(--c3)"><a href="#link-finden"><span class="toc-n" aria-hidden="true">3</span>Where do I find my link later?</a></li>
+      <li style="--c:var(--c5)"><a href="#glossary"><span class="toc-n" aria-hidden="true">4</span>Glossary</a></li>
+    </ol>
+  </nav>
+
+  <div class="pageno">Page 1 / 11</div>
+</main>
+
+<!-- ============ SEITE 2 · Kap 1 Begriffe ============ -->
+<section class="sheet" aria-label="Page 2" id="begriffe">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <h2>1 · Terms explained simply</h2>
+  <p class="cap">Deployment – Pipelines / GitHub Actions</p>
+
+  <section class="grid">
+    <article class="card" style="--c:var(--c4)">
+      <h3>Pipelines</h3>
+      <p class="sub">also called <span class="hl">CI/CD</span></p>
+      <ul>
+        <li>a <span class="hl">sequence of automated steps</span> that run when an event happens (e.g. <span class="code">git push</span>)</li>
+        <li>CI = Continuous Integration (merge &amp; check changes continuously)</li>
+        <li>CD = Continuous Delivery / Deployment (ship / put online the finished version automatically)</li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--c6)">
+      <h3>GitHub Actions</h3>
+      <p class="sub">Service in GitHub</p>
+      <ul>
+        <li><span class="hl">automation service</span> built into GitHub</li>
+        <li>provides virtual machines to run the pipelines every time something happens in the repo</li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--c3)">
+      <h3>Deploy</h3>
+      <p class="sub">put online</p>
+      <ul>
+        <li>Your code lives in the repository</li>
+        <li><span class="hl">Deploy</span> = make the website publicly reachable</li>
+        <li>Then: share the link, open it in the browser</li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--c2)">
+      <h3>GitHub Pages</h3>
+      <p class="sub">free hosting</p>
+      <ul>
+        <li>GitHub service for static websites</li>
+        <li>HTML, CSS, JS (and built Astro pages)</li>
+        <li>URL often: <span class="code">user.github.io/repo/</span></li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--c1)">
+      <h3>Build</h3>
+      <p class="sub">source code becomes a website</p>
+      <ul>
+        <li>Astro: source files → finished HTML files</li>
+        <li>Plain HTML: often no build needed</li>
+        <li>The build can run locally or on GitHub</li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--c5)">
+      <h3>site &amp; base · Source</h3>
+      <p class="sub">Config &amp; origin of the live page</p>
+      <ul>
+        <li>site / base: domain + path (important with Astro)</li>
+        <li>Source: Actions <em>or</em> Branch (<span class="code">/</span> or <span class="code">/docs</span>)</li>
+      </ul>
+    </article>
+  </section>
+
+  <div class="note">
+    <strong>Remember:</strong>
+    <ul>
+      <li>Pipeline = the sequence · GitHub Actions = the service that runs it</li>
+      <li>Astro usually needs <span class="hl">Build</span> + Actions</li>
+    </ul>
+  </div>
+
+  <div class="pageno">Page 2 / 11</div>
+</section>
+
+<!-- ============ SEITE 3 · Kap 1 Aufbau ============ -->
+<section class="sheet" aria-label="Page 3" id="aufbau">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <h2>1.1 · GitHub Actions · Structure</h2>
+  <p class="cap">How is the whole thing built in practice?</p>
+
+  <figure class="shot" style="--c:var(--c2)">
+    <img src="../../deutsch/Web-PM_Projekt_Woche/assets/deploy/workflows-folder-astro-gh-pages.png" alt="GitHub: folder .github/workflows with the file astro-gh-pages.yml in the repository" width="1400" height="900" loading="lazy">
+    <figcaption>Path: <span class="code">.github/workflows/</span> – the YAML file lives here once GitHub Pages is enabled (comes in chapter&nbsp;2 in the step-by-step guide)</figcaption>
+  </figure>
+
+  <section class="grid one">
+    <article class="card" style="--c:var(--c2)">
+      <h3><span class="num">1</span><span class="hl">Workflow</span></h3>
+      <p class="sub">the full pipeline flow</p>
+      <ul>
+        <li>The complete flow stored in a YAML file</li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--c4)">
+      <h3><span class="num">2</span><span class="hl">Event</span></h3>
+      <p class="sub">the trigger</p>
+      <ul>
+        <li>The event that starts the workflow (e.g. a <span class="code">push</span> to the main branch)</li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--c1)">
+      <h3><span class="num">3</span><span class="hl">Job</span></h3>
+      <p class="sub">a work block</p>
+      <ul>
+        <li>A group of tasks that run on one machine</li>
+        <li>e.g. one job for tests and another for deployment</li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--c6)">
+      <h3><span class="num">4</span><span class="hl">Step</span></h3>
+      <p class="sub">a single step</p>
+      <ul>
+        <li>A single task inside a job</li>
+        <li>e.g. install Python, run tests or upload files to a server</li>
+      </ul>
+    </article>
+  </section>
+
+  <div class="rule">
+    <strong>Golden Rule:</strong> <span class="hl">Event</span> starts the <span class="hl">Workflow</span>. Inside it run one or more <span class="hl">Jobs</span>, each made of single <span class="hl">Steps</span>.
+  </div>
+
+  <div class="tip">
+    <strong>Tip:</strong> Right below: the same idea in a real <span class="code">deploy.yml</span> – with the colours of the cards.
+  </div>
+
+  <div class="pageno">Page 3 / 11</div>
+</section>
+
+<!-- ============ SEITE 4 · YAML Annotiert ============ -->
+<section class="sheet" aria-label="Page 4" id="yml-beispiel">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <h2>1.2 · Example <span class="code">deploy.yml</span></h2>
+  <p class="cap">Same colours as the pills – so you see Event, Job and Steps in the file</p>
+
+  <div class="flow" aria-label="Colour legend">
+    <span class="st" style="--c:var(--c4)">Event</span>
+    <span class="arrow" aria-hidden="true">·</span>
+    <span class="st" style="--c:var(--c2)">Workflow</span>
+    <span class="arrow" aria-hidden="true">·</span>
+    <span class="st" style="--c:var(--c1)">Job</span>
+    <span class="arrow" aria-hidden="true">·</span>
+    <span class="st" style="--c:var(--c6)">Steps</span>
+  </div>
+
+  <div class="yml-anno" style="--c:var(--c2)" role="img" aria-label="YAML example: workflow contains Event, Jobs and Steps">
+    <span class="yml-lbl">Workflow</span>
+    <p class="yml-line"><span class="yml-k">name:</span> Deploy to GitHub Pages</p>
+    <p class="yml-line"></p>
+    <p class="yml-line"><span class="yml-k">on:</span></p>
+    <div class="yml-box" style="--c:var(--c4)">
+      <span class="yml-lbl">Event</span>
+      <p class="yml-line">  <span class="yml-k">push:</span></p>
+      <p class="yml-line">    <span class="yml-k">branches:</span> [ main ]</p>
+    </div>
+    <p class="yml-line">  <span class="yml-k">workflow_dispatch:</span></p>
+    <p class="yml-line"></p>
+    <p class="yml-line"><span class="yml-k">permissions:</span></p>
+    <p class="yml-line">  <span class="yml-k">contents:</span> read</p>
+    <p class="yml-line">  <span class="yml-k">pages:</span> write</p>
+    <p class="yml-line">  <span class="yml-k">id-token:</span> write</p>
+    <p class="yml-line"></p>
+    <p class="yml-line"><span class="yml-k">jobs:</span></p>
+    <div class="yml-box" style="--c:var(--c1)">
+      <span class="yml-lbl">Job: build</span>
+      <p class="yml-line">  <span class="yml-k">build:</span></p>
+      <p class="yml-line">    <span class="yml-k">runs-on:</span> ubuntu-latest</p>
+      <div class="yml-box" style="--c:var(--c6)">
+        <span class="yml-lbl">Steps</span>
+        <p class="yml-line">    <span class="yml-k">steps:</span></p>
+        <p class="yml-line">      - <span class="yml-k">name:</span> Checkout your repository using git</p>
+        <p class="yml-line">        <span class="yml-k">uses:</span> actions/checkout@v7</p>
+        <p class="yml-line">      - <span class="yml-k">name:</span> Install, build, and upload your site</p>
+        <p class="yml-line">        <span class="yml-k">uses:</span> withastro/action@v6</p>
+      </div>
+    </div>
+    <div class="yml-box" style="--c:var(--c1)">
+      <span class="yml-lbl">Job: deploy</span>
+      <p class="yml-line">  <span class="yml-k">deploy:</span></p>
+      <p class="yml-line">    <span class="yml-k">needs:</span> build</p>
+      <p class="yml-line">    <span class="yml-k">runs-on:</span> ubuntu-latest</p>
+      <p class="yml-line">    <span class="yml-k">environment:</span></p>
+      <p class="yml-line">      <span class="yml-k">name:</span> github-pages</p>
+      <p class="yml-line">      <span class="yml-k">url:</span> ${{ steps.deployment.outputs.page_url }}</p>
+      <div class="yml-box" style="--c:var(--c6)">
+        <span class="yml-lbl">Steps</span>
+        <p class="yml-line">    <span class="yml-k">steps:</span></p>
+        <p class="yml-line">      - <span class="yml-k">name:</span> Deploy to GitHub Pages</p>
+        <p class="yml-line">        <span class="yml-k">id:</span> deployment</p>
+        <p class="yml-line">        <span class="yml-k">uses:</span> actions/deploy-pages@v5</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="pageno">Page 4 / 11</div>
+</section>
+
+<!-- ============ SEITE 5 · Kap 2 Deployment ============ -->
+<section class="sheet" aria-label="Page 5" id="deployment">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <h2>2 · Deployment on GitHub Pages · step by step</h2>
+  <p class="lead"><span class="hl">GitHub Pages</span> turns your repository into a public website – for free. You choose the <span class="hl">variant</span> that fits your project – Astro project or plain HTML page:</p>
+
+  <div class="flow" aria-label="Overview of the variants">
+    <span class="st" style="--c:var(--c2)">Actions (Astro)</span>
+    <span class="arrow" aria-hidden="true">or</span>
+    <span class="st" style="--c:var(--c3)">Classic (branch)</span>
+  </div>
+
+  <section class="grid">
+    <article class="card" style="--c:var(--c2)">
+      <h3>GitHub Actions</h3>
+      <p class="sub">Recommended for Astro</p>
+      <ul>
+        <li>Builds the page automatically on every push</li>
+        <li>Uses the official Action <span class="code">withastro/action</span></li>
+        <li>Source in the settings: GitHub Actions</li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--c3)">
+      <h3>Classic from a branch</h3>
+      <p class="sub">For finished HTML files</p>
+      <ul>
+        <li>No build step needed</li>
+        <li>Source: branch (e.g. <span class="code">main</span>)</li>
+        <li>Folder: <span class="code">/</span> (root) <em>or</em> <span class="code">/docs</span></li>
+      </ul>
+    </article>
+  </section>
+
+  <div class="rule">
+    <strong>Golden Rule:</strong> For the Astro CV in the project week, take the variant <span class="hl">Actions</span>. The classic variant fits pure HTML/CSS projects without a build.
+  </div>
+
+  <div class="tip">
+    <strong>Tip:</strong> Your website URL will look like this later:
+    <span class="code">https://&lt;benutzername&gt;.github.io/&lt;repo-name&gt;/</span>
+    A custom domain (your own URL) is also possible – but you need extra steps and it is <span class="hl">not free</span>.
+  </div>
+
+  <div class="pageno">Page 5 / 11</div>
+</section>
+
+<!-- ============ SEITE 6 · Actions Workflow ============ -->
+<section class="sheet" aria-label="Page 6" id="actions-workflow">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <h2>2.1 · Check the workflow</h2>
+  <p class="cap">In the template the workflow file is often already there. Official Action:
+    <a class="link" href="https://github.com/withastro/action" target="_blank" rel="noopener noreferrer">github.com/withastro/action<span class="sr-only"> (opens in a new tab)</span></a>
+  </p>
+
+  <section class="grid one">
+    <article class="card" style="--c:var(--c2)">
+      <h3>Create a workflow only if needed</h3>
+      <p class="sub">Place: VS Code · path: <span class="code">.github/workflows/deploy.yml</span> (the name can differ slightly in the template)</p>
+      <ol>
+        <li>In <span class="hl">VS Code</span>: look in the explorer for the folder <span class="code">.github/workflows/</span> – if the file already comes from the template, you need nothing new.</li>
+        <li>If it is missing: create the folder, create the file <span class="code">deploy.yml</span> and paste the content below.</li>
+        <li>Save in VS Code, commit and push – the workflow then starts on <span class="hl">GitHub</span> on every push to <span class="code">main</span>.</li>
+      </ol>
+    </article>
+  </section>
+
+  <pre class="codeblock" data-lang="YAML" style="--c:var(--c2)">name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout your repository using git
+        uses: actions/checkout@v7
+      - name: Install, build, and upload your site
+        uses: withastro/action@v6
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5</pre>
+
+  <div class="tip">
+    <strong>Tip:</strong> Commit your <span class="code">package-lock.json</span> with it – the Astro Action uses that to detect the package manager (npm).
+  </div>
+
+  <div class="pageno">Page 6 / 11</div>
+</section>
+
+<!-- ============ SEITE 7 · site & base ============ -->
+<section class="sheet" aria-label="Page 7" id="actions-config">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <h2>2.2 · Site &amp; base</h2>
+  <p class="cap">Astro must know under which URL the page will be live.</p>
+
+  <section class="grid one">
+    <article class="card" style="--c:var(--c4)">
+      <h3>Adjust <span class="code">astro.config.mjs</span></h3>
+      <p class="sub">Place: VS Code · values: site and base</p>
+      <ol>
+        <li>In <span class="hl">VS Code</span>: open <span class="code">astro.config.mjs</span> in the project root.</li>
+        <li>Set <span class="hl">site</span> to
+          <span class="code">https://&lt;your-username&gt;.github.io</span>
+          (without the repo name at the end).</li>
+        <li>Set <span class="hl">base</span> to
+          <span class="code">/&lt;your-repo-name&gt;</span>
+          (with a slash at the start – e.g. <span class="code">/my-cv-portfolio</span>).</li>
+        <li>Save → commit → push (GitHub gets the change).</li>
+      </ol>
+    </article>
+  </section>
+
+  <pre class="codeblock" data-lang="JS" style="--c:var(--c4)"><span class="k">import</span> { defineConfig } <span class="k">from</span> <span class="st">'astro/config'</span>
+
+<span class="k">export default</span> <span class="fn">defineConfig</span>({
+  site: <span class="st">'https://&lt;your-username&gt;.github.io'</span>,
+  base: <span class="st">'/&lt;your-repo-name&gt;'</span>,
+})</pre>
+
+  <figure class="shot" style="--c:var(--c4)">
+    <img src="../../deutsch/Web-PM_Projekt_Woche/assets/deploy/astro-config-site-base.png" alt="astro.config.mjs in VS Code with highlighted site and base values and TODO notes" width="1200" height="680" loading="lazy">
+    <figcaption>In VS Code: adjust site + base (repo name in base)</figcaption>
+  </figure>
+
+  <div class="note">
+    <strong>Remember:</strong>
+    <ul>
+      <li>site = your GitHub user domain</li>
+      <li>base = the repo name as a path (because the page lives under <span class="code">/repo-name/</span>)</li>
+      <li>Special case: the repo is named exactly <span class="code">&lt;user&gt;.github.io</span> → then you do not need base</li>
+    </ul>
+  </div>
+
+  <div class="tip">
+    <strong>Tip:</strong> Official guide:
+    <a class="link" href="https://docs.astro.build/en/guides/deploy/github/" target="_blank" rel="noopener noreferrer">docs.astro.build/…/deploy/github<span class="sr-only"> (opens in a new tab)</span></a>
+  </div>
+
+  <div class="pageno">Page 7 / 11</div>
+</section>
+
+<!-- ============ SEITE 8 · Pages-Quelle ============ -->
+<section class="sheet" aria-label="Page 8" id="actions-pages">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <h2>2.3 · Set the Pages source</h2>
+  <p class="cap">Without this click the workflow builds – but publishes nothing.</p>
+
+  <section class="grid one">
+    <article class="card" style="--c:var(--c6)">
+      <h3>Enable it in the repo settings</h3>
+      <p class="sub">Place: GitHub (browser) · Settings → Pages</p>
+      <ol>
+        <li>Open your repository on <span class="hl">GitHub</span> (in the browser – not in VS Code).</li>
+        <li>Go to <span class="hl">Settings</span> → on the left <span class="hl">Pages</span>.</li>
+        <li>Under Build and deployment → Source choose
+          <span class="hl">GitHub Actions</span> (not “Deploy from a branch”).</li>
+        <li>At the top of the repo, open the <span class="hl">Actions</span> tab and check the workflow
+          <span class="code">Deploy to GitHub Pages</span> – it should turn green.</li>
+        <li>Back under Settings → Pages you find the link to your live page.</li>
+      </ol>
+    </article>
+  </section>
+
+  <figure class="shot" style="--c:var(--c6)">
+    <img src="../../deutsch/Web-PM_Projekt_Woche/assets/deploy/pages-source-choose-actions.png" alt="GitHub Pages settings: Source menu with option GitHub Actions instead of Deploy from a branch" width="1200" height="520" loading="lazy">
+    <figcaption>Choose Source: GitHub Actions</figcaption>
+  </figure>
+
+  <figure class="shot" style="--c:var(--c2)">
+    <img src="../../deutsch/Web-PM_Projekt_Woche/assets/deploy/actions-tab.png" alt="GitHub repository bar with Actions tab active" width="900" height="120" loading="lazy">
+    <figcaption>Open the Actions tab</figcaption>
+  </figure>
+
+  <figure class="shot" style="--c:var(--c1);max-width:70%;margin-left:auto;margin-right:auto">
+    <img src="../../deutsch/Web-PM_Projekt_Woche/assets/deploy/workflow-green.png" alt="GitHub Actions: Deploy to GitHub Pages workflow with green check for a successful run" width="1200" height="560" loading="lazy">
+    <figcaption>Green check = workflow successful</figcaption>
+  </figure>
+
+  <figure class="shot" style="--c:var(--c5)">
+    <img src="../../deutsch/Web-PM_Projekt_Woche/assets/deploy/pages-live.png" alt="GitHub Pages settings with live URL and Source GitHub Actions" width="1400" height="900" loading="lazy">
+    <figcaption>Live URL under Settings → Pages</figcaption>
+  </figure>
+
+  <div class="tip">
+    <strong>Tip:</strong> The first workflow can take a few minutes. Red = error: click it and read the log lines (often wrong base or missing <span class="code">package-lock.json</span>).
+  </div>
+
+  <div class="note">
+    <strong>Actions checklist:</strong>
+    <ul class="check">
+      <li><span class="code">.github/workflows/deploy.yml</span> with <span class="code">withastro/action@v6</span></li>
+      <li>site + base in <span class="code">astro.config.mjs</span></li>
+      <li>Pages source = GitHub Actions</li>
+      <li>Green Actions workflow and URL reachable</li>
+    </ul>
+  </div>
+
+  <div class="pageno">Page 8 / 11</div>
+</section>
+
+<!-- ============ SEITE 9 · Branch ============ -->
+<section class="sheet" aria-label="Page 9" id="branch">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <h2>2.4 · Classic · from a branch</h2>
+  <p class="cap">For projects that already have finished HTML files – no npm run build.</p>
+
+  <section class="grid one">
+    <article class="card" style="--c:var(--c3)">
+      <h3>Deploy from a branch</h3>
+      <p class="sub">Place: GitHub (browser) · Settings → Pages → Source: Branch</p>
+      <ol>
+        <li>Open your repository on <span class="hl">GitHub</span> → <span class="hl">Settings</span> → <span class="hl">Pages</span>.</li>
+        <li>Under Source choose <span class="hl">Deploy from a branch</span>.</li>
+        <li>Choose the branch (usually <span class="code">main</span>).</li>
+        <li>Choose the folder: <span class="code">/ (root)</span> <em>or</em> <span class="code">/docs</span> – see below.</li>
+        <li>Save. After a short time the website URL appears.</li>
+      </ol>
+    </article>
+  </section>
+
+  <div class="tip">
+    <strong>Tip:</strong> In the classic variant you only choose the folder – the method stays the same.
+  </div>
+
+  <section class="grid">
+    <article class="card" style="--c:var(--c1)">
+      <h3><span class="code">/ (root)</span></h3>
+      <p class="sub">Everything in the repo root folder</p>
+      <ul>
+        <li><span class="code">index.html</span> lives directly in the root</li>
+        <li>Simplest variant for small pages</li>
+        <li>Caution: the whole repo content goes online (also <span class="code">README</span>, notes …)</li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--c5)">
+      <h3><span class="code">/docs</span></h3>
+      <p class="sub">Only the folder <span class="code">docs/</span> goes online</p>
+      <ul>
+        <li>In VS Code: create <span class="code">docs/index.html</span> → commit &amp; push</li>
+        <li>On GitHub under Pages: branch + folder <span class="code">/docs</span></li>
+        <li>Practical: code in the root, website in a subfolder <span class="code">docs/</span></li>
+      </ul>
+    </article>
+  </section>
+
+  <div class="rule">
+    <strong>Golden Rule:</strong> Astro → always <span class="hl">Actions</span>. Pure HTML → branch + <span class="code">/</span> or <span class="code">/docs</span>. Do not mix: if Actions is active, the branch folder does not apply.
+  </div>
+
+  <div class="pageno">Page 9 / 11</div>
+</section>
+
+<!-- ============ SEITE 10 · Kap 3 Link finden ============ -->
+<section class="sheet" aria-label="Page 10" id="link-finden">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <h2>3 · Where do I find my link later?</h2>
+  <p class="cap">Your live URL is in the repo settings under Pages</p>
+
+  <section class="grid one">
+    <article class="card" style="--c:var(--c3)">
+      <h3>Path on GitHub</h3>
+      <p class="sub">Repository → Settings → Pages</p>
+      <ol>
+        <li>Open your repository on GitHub.</li>
+        <li>Open the <span class="hl">Settings</span> tab at the top.</li>
+        <li>On the left under Code, planning, and automation → <span class="hl">Pages</span>.</li>
+        <li>At the top you see: <span class="hl">Your site is live at …</span> plus the Visit site button.</li>
+      </ol>
+    </article>
+  </section>
+
+  <figure class="shot" style="--c:var(--c3)">
+    <img src="../../deutsch/Web-PM_Projekt_Woche/assets/deploy/pages-settings-live-url.png" alt="GitHub Settings Pages: message Your site is live at with the live URL and Visit site" width="1400" height="900" loading="lazy">
+    <figcaption>Settings → Pages – here you can find the link again any time</figcaption>
+  </figure>
+
+  <div class="tip">
+    <strong>Tip:</strong>
+    <ul>
+      <li>Save the link (browser bookmark or note). Pattern:
+        <span class="code">https://&lt;user-or-org&gt;.github.io/&lt;repo-name&gt;/</span></li>
+      <li>Lost the link? Find it again under Settings → Pages</li>
+      <li>Green check / “live at” = the page is online</li>
+    </ul>
+  </div>
+
+  <div class="pageno">Page 10 / 11</div>
+</section>
+
+<!-- ============ SEITE 11 · Zusammenfassung & Glossar ============ -->
+<section class="sheet" aria-label="Page 11" id="zusammenfassung">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <div class="note" id="zusammenfassung">
+    <strong>Remember:</strong>
+    <ul>
+      <li>Astro project week → Actions</li>
+      <li>Static HTML → branch, then choose folder (root or docs)</li>
+      <li>URL pattern: <span class="code">https://user.github.io/repo/</span></li>
+    </ul>
+  </div>
+
+  <hr>
+  <h2 id="glossary">Glossary</h2>
+  <div class="gloss">
+    <div style="--c:var(--c4)"><b>Pipeline / CI/CD:</b> Sequence of automated steps. CI = Continuous Integration, CD = Continuous Delivery / Deployment.</div>
+    <div style="--c:var(--c2)"><b>GitHub Pages:</b> Free hosting for static websites directly from a repository.</div>
+    <div style="--c:var(--c4)"><b>GitHub Actions:</b> Automatic flows on GitHub – here: build and deploy on every push.</div>
+    <div style="--c:var(--c6)"><b>Workflow:</b> YAML file under <span class="code">.github/workflows/</span> that describes the steps.</div>
+    <div style="--c:var(--c3)"><b>Event:</b> Trigger for the workflow (e.g. <span class="code">push</span>).</div>
+    <div style="--c:var(--c2)"><b>Job:</b> Work block with several tasks on one machine.</div>
+    <div style="--c:var(--c5)"><b>Step:</b> Single step inside a job.</div>
+    <div style="--c:var(--c1)"><b>Action:</b> Ready-made building block in a workflow (e.g. <span class="code">withastro/action</span>).</div>
+    <div style="--c:var(--c3)"><b>Deploy:</b> Put the website publicly online.</div>
+    <div style="--c:var(--c5)"><b>site:</b> The base URL of your live page in the Astro config.</div>
+    <div style="--c:var(--c2)"><b>base:</b> Path prefix (usually the repo name), so links under <span class="code">/repo/</span> work.</div>
+    <div style="--c:var(--c4)"><b>root:</b> Root folder of the repo – option “<span class="code">/ (root)</span>” for branch deploy.</div>
+    <div style="--c:var(--c3)"><b>docs:</b> Subfolder <span class="code">docs/</span> – option “<span class="code">/docs</span>” for branch deploy.</div>
+    <div style="--c:var(--c6)"><b>Source:</b> In the Pages settings: where the website comes from (Actions or branch).</div>
+  </div>
+
+  <div class="banner">Push · Build · Live</div>
+  <div class="pageno">Page 11 / 11</div>
+</section>
+
+<script>
+(function () {
+  var ICON_COPY = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V6a2 2 0 0 1 2-2h10"/></svg>';
+  var ICON_OK = '<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="4 12 10 18 20 6"/></svg>';
+  function setBtn(btn, ok) {
+    btn.classList.toggle("copied", !!ok);
+    btn.innerHTML = (ok ? ICON_OK : ICON_COPY) + "<span>" + (ok ? "Copied!" : "Copy") + "</span>";
+    btn.setAttribute("aria-label", ok ? "Code copied" : "Copy code");
+  }
+  function codeText(pre) {
+    var clone = pre.cloneNode(true);
+    clone.querySelectorAll(".copy-btn").forEach(function (b) { b.remove(); });
+    return clone.textContent.replace(/^\n+|\n+$/g, "");
+  }
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        if (document.execCommand("copy")) resolve();
+        else reject();
+      } catch (e) { reject(e); }
+      document.body.removeChild(ta);
+    });
+  }
+  document.querySelectorAll("pre.codeblock").forEach(function (pre) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "copy-btn";
+    setBtn(btn, false);
+    btn.addEventListener("click", function () {
+      copyText(codeText(pre)).then(function () {
+        setBtn(btn, true);
+        setTimeout(function () { setBtn(btn, false); }, 1500);
+      }).catch(function () {
+        btn.classList.remove("copied");
+        btn.innerHTML = ICON_COPY + "<span>Error</span>";
+        btn.setAttribute("aria-label", "Copy failed");
+        setTimeout(function () { setBtn(btn, false); }, 1500);
+      });
+    });
+    pre.appendChild(btn);
+  });
+})();
+</script>
+</body>
+</html>

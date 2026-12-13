@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Epic → Stories · Solution (INVEST)</title>
+<link rel="icon" href="../../favicon.png" type="image/png" sizes="32x32">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Patrick+Hand&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* === THEME : seul bloc à modifier === */
+  --paper:#fffdfa; --grid:#ebe6ee; --ink:#2b2b3a; --page:#f3eef2;
+  --accent:#d44d86; --link:#0B3D91; --accent-soft:#fce4ef; --highlight:#ffe566;
+  --c1:#5faf64; --c2:#5a96d4; --c3:#e0923f;
+  --c4:#9b6fd0; --c5:#3aa89e; --c6:#e06f90;
+  --font-title:'Fredoka',sans-serif;
+  --font-body:'Patrick Hand',sans-serif;
+  --font-hand:'Caveat',cursive;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:var(--page);color:var(--ink);
+  font-family:var(--font-body);font-size:18px;line-height:1.4;max-width:100%;overflow-x:clip}
+.sheet{position:relative;width:100%;max-width:min(794px,100%);min-height:1050px;margin:0 auto 24px;padding:32px 28px 52px;border-radius:6px;box-sizing:border-box;
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),
+                   linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;box-shadow:0 6px 24px #0002}
+h1{font-family:var(--font-title);font-size:1.95rem;text-align:center;margin:0 0 6px}
+h1::after{content:"";display:block;height:6px;width:60%;margin:8px auto 0;
+  background:var(--accent);border-radius:6px;opacity:.7}
+h2{font-family:var(--font-title);font-size:1.35rem;margin:18px 0 6px}
+h3{font-family:var(--font-title);font-size:1.25rem;margin:22px 0 4px;display:inline-block;
+  background:var(--accent-soft);padding:3px 14px;border-radius:8px}
+.tag{display:inline-block;background:var(--accent-soft);padding:4px 14px;
+  border-radius:8px;font-family:var(--font-title);font-size:.95rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));
+  gap:18px;margin-top:20px}
+.grid.one{grid-template-columns:1fr}
+.card{--c:var(--c1);position:relative;border:2px solid var(--c);
+  border-radius:var(--radius);padding:14px 16px;
+  background:color-mix(in srgb,var(--c) 5%,white);overflow-wrap:anywhere;max-width:100%;min-width:0}
+.card::before{content:"";position:absolute;top:-9px;right:18px;width:54px;height:16px;
+  background:color-mix(in srgb,var(--c) 45%,white);opacity:.8;transform:rotate(4deg);border-radius:2px}
+.card h2,.card h3{margin:0 0 4px;font-family:var(--font-title);font-size:1.05rem;background:none;padding:0;display:block}
+.card .sub{font-family:var(--font-hand);font-size:1.15rem;color:color-mix(in srgb,var(--c) 38%,#14141f);margin:0 0 8px;overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}
+.num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;padding:0;border-radius:50%;box-sizing:border-box;font-family:var(--font-title);font-size:.82rem;font-weight:700;line-height:1;letter-spacing:0;text-align:center;background:color-mix(in srgb,var(--c) 18%,white);color:var(--ink);border:2px solid var(--c);margin-right:6px}
+.card ul{list-style:none;padding:0;margin:0}
+.card li{margin:6px 0;padding-left:2px}
+.card li::before{content:"✓ ";color:color-mix(in srgb,var(--c) 38%,#14141f);font-weight:700}
+.card ul.plain li::before{content:""}
+.card li b{font-family:var(--font-title);font-size:.78rem;text-transform:uppercase;
+  background:color-mix(in srgb,var(--c) 22%,white);color:var(--ink);border:1px solid var(--c);padding:1px 8px;border-radius:6px;margin-right:6px}
+.hl{background:linear-gradient(transparent 55%,var(--highlight) 55%)}
+.code{display:inline-block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem;
+  background:#fff;border:1.5px dashed var(--c,var(--accent));border-radius:8px;padding:1px 8px;margin:1px 0;max-width:100%;overflow-wrap:anywhere;white-space:nowrap}
+.cloud{display:inline-block;padding:8px 16px;border:2px dashed var(--accent);
+  border-radius:40px;background:#fff;font-family:var(--font-hand);font-size:1.15rem;margin:4px 4px 0 0}
+.note{border:2px solid var(--accent);border-radius:var(--radius);
+  background:#fff;padding:12px 16px;margin-top:18px;max-width:100%;box-sizing:border-box}
+.note ul{list-style:none;padding:0;margin:6px 0 0}
+.note li{margin:4px 0}
+.note li::before{content:"♥ ";color:color-mix(in srgb,var(--accent) 45%,#14141f)}
+.tip{--c:var(--c3);border:2px dashed var(--c);border-radius:var(--radius);
+  background:color-mix(in srgb,var(--c) 6%,white);padding:10px 16px;margin-top:18px;max-width:100%;box-sizing:border-box}
+.tip.blue{--c:var(--c2);background:color-mix(in srgb,var(--c2) 28%,white)}
+.tip strong{font-family:var(--font-title);color:color-mix(in srgb,var(--c) 38%,#14141f)}
+.tip ul{list-style:none;padding:0;margin:6px 0 0}
+.tip li{margin:4px 0}
+.rule{--c:var(--c4);border:2px solid var(--c);border-radius:var(--radius);
+  background:color-mix(in srgb,var(--c) 6%,white);padding:10px 16px;margin-top:18px;max-width:100%;box-sizing:border-box}
+.rule strong{font-family:var(--font-title);color:color-mix(in srgb,var(--c) 38%,#14141f)}
+hr{border:0;border-top:2px dashed var(--accent);opacity:.5;margin:20px 0 4px}
+.banner{margin-top:20px;padding:10px;text-align:center;background:var(--accent-soft);
+  border:2px solid var(--accent);font-family:var(--font-title);
+  text-transform:uppercase;letter-spacing:.04em}
+.pageno{position:absolute;bottom:16px;left:0;right:0;text-align:center;
+  font-family:var(--font-hand);font-size:1.1rem;color:color-mix(in srgb,var(--ink) 72%,white)}
+.lead{margin:16px 0 0}
+.cap{font-family:var(--font-hand);font-size:1.15rem;margin:4px 0 0}
+.arrow{font-size:1.3rem;color:color-mix(in srgb,var(--accent) 45%,#14141f);font-weight:700}
+.demo{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-top:12px;
+  font-family:var(--font-hand);font-size:1.15rem}
+.crumb{font-family:var(--font-hand);font-size:1.05rem;margin:10px 0 0;text-align:center}
+.crumb a{color:var(--link);text-decoration:underline;text-underline-offset:2px}
+
+.badge{display:inline-block;padding:1px 12px;border-radius:8px;color:var(--ink);font-family:var(--font-title);font-size:.8rem;letter-spacing:.03em;border:1.5px solid transparent}
+.badge.story{background:color-mix(in srgb,var(--c1) 28%,white);border-color:var(--c1)}
+.badge.task{background:color-mix(in srgb,var(--c2) 28%,white);border-color:var(--c2)}
+
+.tee{position:relative;display:inline-grid;place-items:center;width:2.15rem;height:2.15rem;margin-right:6px;vertical-align:middle}
+.tee svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tee path{fill:color-mix(in srgb,var(--c,var(--c3)) 32%,white);stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.tee .l{position:relative;z-index:1;margin-top:.35rem;font-family:var(--font-title);font-size:.68rem;line-height:1;color:var(--ink)}
+.tee.xs{width:2.3rem;height:2.2rem}
+.tee.xs .l{font-size:.56rem;letter-spacing:-.02em}
+.epill{display:inline-block;font-family:var(--font-title);font-size:.78rem;line-height:1.2;vertical-align:middle;
+  padding:2px 10px;border-radius:999px;border:1.5px solid var(--c);
+  background:color-mix(in srgb,var(--c) 16%,white);color:var(--ink)}
+
+.navex{margin:10px 0 4px;background:#fff;border:2px solid color-mix(in srgb,var(--c4) 35%,white);border-radius:var(--radius);padding:10px 12px}
+.navex .pills{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0}
+.navex .pills span{font-family:var(--font-title);font-size:.82rem;line-height:1.2;color:color-mix(in srgb,var(--c4) 55%,var(--ink));background:color-mix(in srgb,var(--c4) 16%,white);border:2px solid transparent;border-radius:999px;padding:5px 12px}
+.navex .pills .on{border-color:color-mix(in srgb,var(--c4) 62%,var(--ink))}
+
+/* ---- INVEST ---- */
+.invest{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:16px}
+.invest div{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:2px solid var(--c);
+  border-radius:12px;background:color-mix(in srgb,var(--c) 6%,white);font-size:1rem}
+.invest strong{flex:none;display:grid;place-items:center;width:44px;height:52px;border-radius:10px;
+  background:color-mix(in srgb,var(--c) 28%,white);color:var(--ink);border:2px solid var(--c);font-family:var(--font-title);font-size:1.7rem}
+.invest b{display:block;font-family:var(--font-title);font-size:.95rem}
+.invest em{font-style:normal;font-family:var(--font-hand);font-size:1.05rem;color:color-mix(in srgb,var(--ink) 72%,white)}
+
+/* ---- Glossar ---- */
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px 18px;margin-top:14px}
+.gloss div{padding:8px 12px;border-left:5px solid var(--c);border-radius:6px;background:color-mix(in srgb,var(--c) 5%,white);font-size:1rem}
+.gloss b{font-family:var(--font-title);font-size:.95rem}
+
+/* === Ornements SVG === */
+.sheet{position:relative}
+.orn{position:absolute;top:16px;display:flex;gap:2px;align-items:flex-start;pointer-events:none}
+.orn.tl{left:18px}
+.orn.tr{right:18px}
+.orn svg{display:block;overflow:visible}
+.orn .big{width:78px;height:88px}
+.orn .bulb{width:38px;height:46px;margin-top:6px}
+.orn .star{width:26px;height:26px}
+.orn .heart{width:28px;height:28px;margin-top:10px}
+.sheet > h1,
+.sheet:not(:has(> h1)) > h2:first-of-type{padding:0 92px;text-align:center;box-sizing:border-box}
+@media (max-width:640px){body{padding:10px}.orn{display:none}.sheet{padding:22px 14px 40px;overflow-x:clip}.sheet > h1,.sheet:not(:has(> h1)) > h2:first-of-type{padding:0}}
+@media print{
+  @page{size:A4;margin:10mm}
+  body{background:#fff;padding:0}
+  .sheet{box-shadow:none;margin:0;min-height:auto;break-after:page;border-radius:0}
+  .sheet:last-child{break-after:auto}
+  .card,.note,.tip,.rule,.invest div,.gloss div{break-inside:avoid}
+}
+
+/* === a11y === */
+a{color:var(--link)}
+a:hover{color:var(--link);text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+a:focus:not(:focus-visible){outline:none}
+.skip-link{position:absolute;top:0;left:0;transform:translateY(-120%);
+  background:var(--paper);color:var(--link);padding:10px 16px;border:2px solid var(--link);
+  border-radius:8px;font-family:var(--font-title);font-weight:700;text-decoration:underline;z-index:100}
+.skip-link:focus,.skip-link:focus-visible{transform:translateY(0);outline:3px solid var(--link);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0,0,0,0);white-space:nowrap;border:0}
+</style>
+</head>
+<body data-solution-page>
+<script src="../../show-solution.js"></script>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<!-- ============ SEITE 1 ============ -->
+<main id="main" class="sheet" tabindex="-1">
+  <div class="orn tl" aria-hidden="true"><svg class="big" viewBox="0 0 80 90" aria-hidden="true">
+  <g transform="rotate(-8 40 48)">
+    <rect x="16" y="10" width="52" height="68" rx="7" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.5"/>
+    <rect x="28" y="24" width="30" height="16" rx="3" style="fill:#fff;stroke:var(--ink);stroke-width:2"/>
+    <path d="M43 36c-4-3-6-5-6-7a3 3 0 0 1 6-.8 3 3 0 0 1 6 .8c0 2-2 4-6 7z" style="fill:var(--accent)"/>
+    <g style="fill:#fff;stroke:var(--ink);stroke-width:2.2">
+      <circle cx="16" cy="22" r="3.6"/><circle cx="16" cy="34" r="3.6"/><circle cx="16" cy="46" r="3.6"/>
+      <circle cx="16" cy="58" r="3.6"/><circle cx="16" cy="70" r="3.6"/>
+    </g>
+  </g>
+  <path d="M70 4l2.2 4.8 5.2.6-3.9 3.5 1.1 5.1L70 15.4l-4.6 2.6 1.1-5.1-3.9-3.5 5.2-.6z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round"/>
+</svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="big" viewBox="0 0 80 90" aria-hidden="true">
+  <g style="stroke:var(--ink);stroke-width:2;stroke-linejoin:round">
+    <g transform="rotate(-16 28 52)"><rect x="23" y="8" width="9" height="44" style="fill:var(--c3)"/><path d="M23 8L27.5-2 32 8z" style="fill:#f6dcc0"/></g>
+    <g transform="rotate(4 42 52)"><rect x="38" y="4" width="9" height="48" style="fill:var(--accent)"/><path d="M38 4L42.5-6 47 4z" style="fill:#f6dcc0"/></g>
+    <g transform="rotate(20 54 52)"><rect x="50" y="10" width="9" height="42" style="fill:var(--c4)"/><path d="M50 10L54.5 0 59 10z" style="fill:#f6dcc0"/></g>
+    <path d="M14 46h52l-5 36a5 5 0 0 1-5 4H24a5 5 0 0 1-5-4z" style="fill:var(--c5)"/>
+  </g>
+  <path d="M40 70c-3-2.4-4.6-4-4.6-5.6a2.3 2.3 0 0 1 4.6-.6 2.3 2.3 0 0 1 4.6.6c0 1.6-1.6 3.2-4.6 5.6z" style="fill:#fff"/>
+</svg></div>
+
+  <h1>Epic → Stories · Solution</h1>
+  <p style="text-align:center"><span class="tag">Web-PM · teacher · not online</span></p>
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="../../">Home</a> <span aria-hidden="true">›</span>
+    <a href="../">English</a> <span aria-hidden="true">›</span>
+    <a href="index.html">Web-PM Project Week</a> <span aria-hidden="true">›</span>
+    <span aria-current="page">Epic → Stories · Solution</span>
+  </nav>
+
+  <h2>1. Overview of the User Stories</h2>
+  <p class="cap">Title · Description · Acceptance criteria (DoD)</p>
+
+  <section class="grid one">
+    <article class="card" style="--c:var(--c1)">
+      <h2><span class="badge story">US 1</span> Personalised content (JSON)</h2>
+      <p class="sub">As an applicant I want to fill my data in <span class="code">cv-raw-data.json</span> and show it in HTML, so that I show my real path. The photo file comes in US&nbsp;4.</p>
+      <ul>
+        <li><span class="tee" style="--c:var(--c2)" role="img" aria-label="T-shirt S"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 13Q20 17.5 28 13L31 16 39 16.5 38 24 31 22.5V37H9V22.5L2 24 1 16.5 9 16Z"/></svg><span class="l">S</span></span><b>Effort</b> <span class="epill">Medium</span></li>
+        <li><b>DoD</b>The file <span class="code">cv-raw-data.json</span> is found. The updated info appears on the screen.</li>
+      </ul>
+    </article>
+
+    <article class="card" style="--c:var(--c2)">
+      <h2><span class="badge story">US 2</span> Navigation to the Download section</h2>
+      <p class="sub">As a recruiter I want a navigation entry that opens the Download section. The wording is free, for example CV Download.</p>
+      <div class="navex" role="img" aria-label="Pill navigation: About, Professional Experience, Education, Key facts, CV Download. CV Download is highlighted.">
+        <p class="pills">
+          About
+          Professional Experience
+          Education
+          Key facts
+          <span class="on">CV Download</span>
+        </p>
+      </div>
+      <ul>
+        <li><span class="tee xs" style="--c:var(--c1)" role="img" aria-label="T-shirt XS"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 13Q20 17.5 28 13L31 16 39 16.5 38 24 31 22.5V37H9V22.5L2 24 1 16.5 9 16Z"/></svg><span class="l">XS</span></span><b>Effort</b> <span class="epill">Low</span></li>
+        <li><b>DoD</b>An entry sits with the other pills. The wording is free (e.g. CV Download). A click opens the Download section.</li>
+        <li><b>Bonus</b>Find out where you can change the confetti style. How do you get one pill with confetti and one without?</li>
+      </ul>
+    </article>
+  </section>
+  <div class="pageno">Page 1 / 6</div>
+</main>
+
+<!-- ============ SEITE 2 ============ -->
+<section class="sheet" aria-label="Page 2">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <h2>Overview · continued</h2>
+  <p style="text-align:center"><span class="tag">US 3–5 · Bonus</span></p>
+
+  <section class="grid one">
+    <article class="card" style="--c:var(--c3)">
+      <h2><span class="badge story">US 3</span> PDF download</h2>
+      <p class="sub">As a recruiter I want to open the CV as a PDF in a new tab.</p>
+      <ul>
+        <li><span class="tee" style="--c:var(--c2)" role="img" aria-label="T-shirt S"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 13Q20 17.5 28 13L31 16 39 16.5 38 24 31 22.5V37H9V22.5L2 24 1 16.5 9 16Z"/></svg><span class="l">S</span></span><b>Effort</b> <span class="epill">Medium</span></li>
+        <li><b>DoD</b>The CV sits exactly at <span class="code">public/cv-pdf/cv.pdf</span>. The element is styled like a button, but it is an <span class="code">&lt;a&gt;</span>, because it opens the CV in a new tab (<span class="code">target="_blank"</span>).</li>
+      </ul>
+      <div class="tip blue">
+        <strong>Tip:</strong>
+        <ul class="plain">
+          <li>It goes somewhere (section, page, PDF) → <span class="code">&lt;a href="..."&gt;</span></li>
+          <li>It only runs an action on the page → <span class="code">&lt;button&gt;</span></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="card" style="--c:var(--c4)">
+      <h2><span class="badge story">US 4</span> Optimised profile photo</h2>
+      <p class="sub">As an applicant I want to show my compressed photo with a text description, so that the page loads fast and is accessible.</p>
+      <ul>
+        <li><span class="tee" style="--c:var(--c3)" role="img" aria-label="T-shirt M"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 13Q20 17.5 28 13L31 16 39 16.5 38 24 31 22.5V37H9V22.5L2 24 1 16.5 9 16Z"/></svg><span class="l">M</span></span><b>Effort</b> <span class="epill">Medium</span></li>
+        <li><b>DoD</b>The file is named exactly <span class="code">images/me.png</span>, compressed with TinyPNG (&lt;&nbsp;150&nbsp;KB). The matching <span class="code">alt</span> is in <span class="code">cv-raw-data.json</span> — important for screen readers.</li>
+      </ul>
+      <div class="tip">
+        <strong>Tip:</strong> If the image is a JPG instead, several places must be updated, including <span class="code">cv-raw-data.json</span>, where the matching alternative text (<span class="code">alt</span>) lives.
+      </div>
+    </article>
+
+    <article class="card" style="--c:var(--c5)">
+      <h2><span class="badge story">US 5</span> CSS personalisation (Free Task)</h2>
+      <p class="sub">As an applicant I want to style one element of my choice (colours, type, hover, card…), so that my CV stands out visually.</p>
+      <ul>
+        <li><span class="tee" style="--c:var(--c3)" role="img" aria-label="T-shirt M"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 13Q20 17.5 28 13L31 16 39 16.5 38 24 31 22.5V37H9V22.5L2 24 1 16.5 9 16Z"/></svg><span class="l">M</span></span><b>Effort</b> <span class="epill">Medium</span></li>
+        <li><b>Example</b>Style the download button, pills, cards or background. Adjust or remove confetti, and so on.</li>
+        <li><b>DoD</b>At least one component/section is cleanly and responsively changed in CSS.</li>
+      </ul>
+    </article>
+
+    <article class="card" style="--c:var(--c6)">
+      <h2><span class="badge task">Bonus</span> Analysis: dynamic navigation</h2>
+      <p class="sub">Group task (at the end of the last coding session): understand how Astro builds the navigation dynamically with a <span class="code">for</span> loop.</p>
+      <ul>
+        <li><b>DoD</b>The group discusses how it works and presents the explanation to the trainer.</li>
+      </ul>
+    </article>
+  </section>
+  <div class="pageno">Page 2 / 6</div>
+</section>
+
+<!-- ============ SEITE 3 ============ -->
+<section class="sheet" aria-label="Page 3">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <h2>2. INVEST analysis</h2>
+  <p style="text-align:center"><span class="tag">US 1 · US 2</span></p>
+
+  <section class="grid one">
+    <article class="card" style="--c:var(--c1)">
+      <h2><span class="num">1</span>US 1 · Personalised content (JSON)</h2>
+      <ul class="plain">
+        <li><b>I</b>Yes — texts in <span class="code">cv-raw-data.json</span>, without the photo file (that is US&nbsp;4).</li>
+        <li><b>N</b>Yes — which text fields depend on the profile. The file name is fixed.</li>
+        <li><b>V</b>Yes — the base so the CV belongs to the student.</li>
+        <li><b>E</b>Yes — find the file and change the texts.</li>
+        <li><b>S</b>Yes — fits in one half-day of dev.</li>
+        <li><b>T</b>Yes — <span class="code">cv-raw-data.json</span> is found, the new info is visible on the screen.</li>
+      </ul>
+    </article>
+
+    <article class="card" style="--c:var(--c2)">
+      <h2><span class="num">2</span>US 2 · Navigation to the Download section</h2>
+      <ul class="plain">
+        <li><b>I</b>Yes — independent of the text content (HTML structure helps).</li>
+        <li><b>N</b>Yes — the wording is free (e.g. CV Download). The entry opens the Download section.</li>
+        <li><b>V</b>Yes — users find the download easily.</li>
+        <li><b>E</b>Yes — very short (a few lines of HTML/Astro).</li>
+        <li><b>S</b>Yes — very small.</li>
+        <li><b>T</b>Yes — a click on the chosen entry opens the Download section.</li>
+      </ul>
+    </article>
+  </section>
+
+  <div class="pageno">Page 3 / 6</div>
+</section>
+
+<!-- ============ SEITE 4 ============ -->
+<section class="sheet" aria-label="Page 4">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <h2>INVEST · continued</h2>
+  <p style="text-align:center"><span class="tag">US 3 · US 4</span></p>
+
+  <section class="grid one">
+    <article class="card" style="--c:var(--c3)">
+      <h2><span class="num">3</span>US 3 · PDF download</h2>
+      <ul class="plain">
+        <li><b>I</b>Yes — only needs its own PDF file.</li>
+        <li><b>N</b>Yes — the look is free. It stays an <span class="code">&lt;a&gt;</span> with <span class="code">target="_blank"</span>.</li>
+        <li><b>V</b>Yes — the recruiter opens the PDF in a new tab.</li>
+        <li><b>E</b>Yes — quick (<span class="code">&lt;a href="..."&gt;</span> with <span class="code">target="_blank"</span>).</li>
+        <li><b>S</b>Yes — small.</li>
+        <li><b>T</b>Yes — the file is named exactly <span class="code">public/cv-pdf/cv.pdf</span>. A click opens it in a new tab. The element looks like a button and is an <span class="code">&lt;a&gt;</span>.</li>
+      </ul>
+    </article>
+
+    <article class="card" style="--c:var(--c4)">
+      <h2><span class="num">4</span>US 4 · Optimised profile photo</h2>
+      <ul class="plain">
+        <li><b>I</b>Yes — the image file is separate. The alternative text lives in <span class="code">cv-raw-data.json</span> and does not block US&nbsp;1.</li>
+        <li><b>N</b>Yes — the subject is free. The name <span class="code">images/me.png</span> is fixed.</li>
+        <li><b>V</b>Yes — a small image and a matching <span class="code">alt</span> in <span class="code">cv-raw-data.json</span>.</li>
+        <li><b>E</b>Yes — about 10&nbsp;min (TinyPNG + write <span class="code">alt</span>).</li>
+        <li><b>S</b>Yes — very small.</li>
+        <li><b>T</b>Yes — photo visible as <span class="code">images/me.png</span>, under 150&nbsp;KB, matching <span class="code">alt</span> in <span class="code">cv-raw-data.json</span>.</li>
+      </ul>
+    </article>
+  </section>
+
+  <div class="pageno">Page 4 / 6</div>
+</section>
+
+<!-- ============ SEITE 5 ============ -->
+<section class="sheet" aria-label="Page 5">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <h2>INVEST · US 5</h2>
+  <p style="text-align:center"><span class="tag">CSS · Free Task</span></p>
+
+  <section class="grid one">
+    <article class="card" style="--c:var(--c5)">
+      <h2><span class="num">5</span>US 5 · CSS (Free Task)</h2>
+      <ul class="plain">
+        <li><b>I</b>Yes — fully independent; everyone chooses freely.</li>
+        <li><b>N</b>Yes — scope is intentionally negotiable (design wishes).</li>
+        <li><b>V</b>Yes — makes the project unique and personal.</li>
+        <li><b>E</b>Yes — e.g. “max. 45&nbsp;min for my CSS”.</li>
+        <li><b>S</b>Yes — small.</li>
+        <li><b>T</b> — Yes: a chosen element (button, pills, cards, background or confetti) visibly differs from the template and stays readable on a narrow screen.</li>
+      </ul>
+    </article>
+  </section>
+  <div class="pageno">Page 5 / 6</div>
+</section>
+
+<!-- ============ SEITE 6 ============ -->
+<section class="sheet" aria-label="Page 6">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <h2>3. Board</h2>
+  <p style="text-align:center"><span class="tag">GitHub Project</span></p>
+
+  <section class="grid one">
+    <article class="card" style="--c:var(--c2)">
+      <h2>The 5 User Stories are here</h2>
+      <p class="sub">Tickets, Effort (Low / Medium / High) and DoD are on the board.</p>
+      <p><a class="link" href="https://github.com/orgs/kremstaler-digitalhilfe/projects/3" target="_blank" rel="noopener noreferrer">https://github.com/orgs/kremstaler-digitalhilfe/projects/3<span class="sr-only"> (opens in a new tab)</span></a></p>
+    </article>
+  </section>
+  <div class="pageno">Page 6 / 6</div>
+</section>
+
+</body>
+</html>

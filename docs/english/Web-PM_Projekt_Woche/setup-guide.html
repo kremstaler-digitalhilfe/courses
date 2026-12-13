@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setup-Guide · Web-PM Project Week</title>
+<link rel="icon" href="../../favicon.png" type="image/png" sizes="32x32">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Patrick+Hand&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* === THEME : seul bloc à modifier === */
+  --paper:#fffdfa; --grid:#ebe6ee; --ink:#2b2b3a; --page:#f3eef2;
+  --accent:#d44d86; --link:#0B3D91; --accent-soft:#fce4ef; --highlight:#ffe566;
+  --c1:#5faf64; --c2:#5a96d4; --c3:#e0923f;
+  --c4:#9b6fd0; --c5:#3aa89e; --c6:#e06f90;
+  --font-title:'Fredoka',sans-serif;
+  --font-body:'Patrick Hand',sans-serif;
+  --font-hand:'Caveat',cursive;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:var(--page);color:var(--ink);
+  font-family:var(--font-body);font-size:18px;line-height:1.4;max-width:100%;overflow-x:clip}
+.sheet{position:relative;width:100%;max-width:min(794px,100%);min-height:1050px;margin:0 auto 24px;padding:32px 28px 52px;border-radius:6px;box-sizing:border-box;
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),
+                   linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;box-shadow:0 6px 24px #0002}
+h1{font-family:var(--font-title);font-size:2.1rem;text-align:center;margin:0 0 6px;padding:0 92px}
+h1::after{content:"";display:block;height:6px;width:60%;margin:8px auto 0;
+  background:var(--accent);border-radius:6px;opacity:.7}
+h2{font-family:var(--font-title);font-size:1.25rem;margin:20px 0 4px}
+h3{font-family:var(--font-title);font-size:1.15rem;margin:18px 0 4px;display:inline-block;
+  background:var(--accent-soft);padding:3px 14px;border-radius:8px}
+.tag{display:inline-block;background:var(--accent-soft);padding:4px 14px;
+  border-radius:8px;font-family:var(--font-title);font-size:.95rem}
+nav.crumb{font-family:var(--font-hand);font-size:1.15rem;margin:10px 0 0;text-align:center}
+nav.crumb a{color:var(--link);text-decoration:underline;text-underline-offset:3px}
+nav.crumb a:hover{text-decoration-thickness:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:14px}
+.grid.one{grid-template-columns:1fr}
+.card{--c:var(--c1);position:relative;border:2px solid var(--c);border-radius:var(--radius);
+  padding:14px 16px;background:color-mix(in srgb,var(--c) 5%,white);overflow-wrap:anywhere;max-width:100%;min-width:0}
+.card::before{content:"";position:absolute;top:-9px;right:18px;width:54px;height:16px;
+  background:color-mix(in srgb,var(--c) 45%,white);opacity:.8;transform:rotate(4deg);border-radius:2px}
+.card h2,.card h3{margin:0 0 4px;font-family:var(--font-title);font-size:1.05rem;background:none;padding:0;display:block}
+.card .sub{font-family:var(--font-hand);font-size:1.15rem;color:color-mix(in srgb,var(--c) 38%,#14141f);margin:0 0 8px;overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}
+.num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;padding:0;border-radius:50%;box-sizing:border-box;font-family:var(--font-title);font-size:.82rem;font-weight:700;line-height:1;letter-spacing:0;text-align:center;background:color-mix(in srgb,var(--c) 18%,white);color:var(--ink);border:2px solid var(--c);margin-right:6px}
+.card ul{list-style:none;padding:0;margin:0}
+.card li{margin:6px 0}
+.card li::before{content:"✓ ";color:color-mix(in srgb,var(--c) 38%,#14141f);font-weight:700}
+.card ol{padding-left:22px;margin:0}
+.card ol li{margin:6px 0}
+.card ol li::before{content:none}
+.hl{background:linear-gradient(transparent 55%,var(--highlight) 55%)}
+.code{display:inline-block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem;
+  background:#fff;border:1.5px dashed var(--c,var(--accent));border-radius:8px;padding:1px 8px;max-width:100%;overflow-wrap:anywhere}
+pre.codeblock{--c:var(--c2);display:block;width:100%;max-width:100%;box-sizing:border-box;position:relative;
+  margin:36px 0 8px;padding:32px 28px 24px;background:#fff;min-height:6.5rem;
+  border:2px dashed var(--c);border-radius:var(--radius);overflow:visible;
+  font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem;line-height:1.6;
+  white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere}
+pre.codeblock[data-lang]::after{content:attr(data-lang);position:absolute;top:-14px;left:18px;
+  background:color-mix(in srgb,var(--c) 22%,white);color:var(--ink);border:1.5px solid var(--c);
+  font-family:var(--font-title);font-size:.78rem;letter-spacing:.05em;
+  padding:3px 14px;border-radius:6px;line-height:1.2;white-space:nowrap}
+pre.codeblock .copy-btn{position:absolute;top:8px;right:10px;z-index:1;
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:var(--font-title);font-size:.75rem;line-height:1.2;padding:5px 11px;
+  border:2px dashed color-mix(in srgb,var(--highlight) 55%,#14141f);border-radius:6px;cursor:pointer;
+  background:var(--highlight);color:var(--ink);
+  transition:background .2s ease,border-color .2s ease}
+pre.codeblock .copy-btn:hover{background:color-mix(in srgb,var(--highlight) 78%,#fff59a)}
+pre.codeblock .copy-btn:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+pre.codeblock .copy-btn.copied{background:color-mix(in srgb,var(--c1) 42%,white);
+  border:2px dashed color-mix(in srgb,var(--c1) 55%,#14141f);color:var(--ink)}
+pre.codeblock .copy-btn svg{width:14px;height:14px;flex-shrink:0;display:block}
+pre.codeblock .copy-btn svg path,pre.codeblock .copy-btn svg polyline,pre.codeblock .copy-btn svg rect{
+  fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+pre.codeblock .k{color:color-mix(in srgb,var(--c4) 42%,#14141f);font-weight:700}
+pre.codeblock .fn{color:color-mix(in srgb,var(--c2) 38%,#14141f)}
+pre.codeblock .st{color:color-mix(in srgb,var(--c) 42%,#14141f)}
+pre.codeblock .cm{color:var(--ink);font-style:italic}
+.cloud{display:inline-block;padding:8px 16px;border:2px dashed var(--accent);border-radius:40px;
+  background:#fff;font-family:var(--font-hand);font-size:1.15rem;margin:4px 4px 0 0}
+.note{border:2px solid var(--accent);border-radius:var(--radius);background:#fff;padding:12px 16px;margin-top:16px;max-width:100%;box-sizing:border-box}
+.note ul{list-style:none;padding:0;margin:6px 0 0}
+.note li{margin:4px 0}
+.note li::before{content:"♥ ";color:color-mix(in srgb,var(--accent) 45%,#14141f)}
+.tip{--c:var(--c3);border:2px dashed var(--c);border-radius:var(--radius);
+  background:color-mix(in srgb,var(--c) 6%,white);padding:10px 16px;margin-top:14px;max-width:100%;box-sizing:border-box}
+.tip strong{font-family:var(--font-title);color:color-mix(in srgb,var(--c) 38%,#14141f)}
+hr{border:0;border-top:2px dashed var(--accent);opacity:.5;margin:18px 0 4px}
+.banner{margin-top:18px;padding:10px;text-align:center;background:var(--accent-soft);
+  border:2px solid var(--accent);font-family:var(--font-title);text-transform:uppercase;letter-spacing:.04em}
+.pageno{position:absolute;bottom:16px;left:0;right:0;text-align:center;
+  font-family:var(--font-hand);font-size:1.1rem;color:color-mix(in srgb,var(--ink) 72%,white)}
+/* ---- Glossar ---- */
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px 18px;margin-top:14px}
+.gloss div{padding:8px 12px;border-left:5px solid var(--c);border-radius:6px;background:color-mix(in srgb,var(--c) 5%,white);font-size:1rem}
+.gloss b{font-family:var(--font-title);font-size:.95rem}
+.lead{margin:14px 0 0}
+.cap{font-family:var(--font-hand);font-size:1.15rem;margin:4px 0 0}
+figure.shot{--c:var(--accent);margin:14px 0 8px;padding:0;max-width:100%;box-sizing:border-box}
+figure.shot img{display:block;width:100%;height:auto;border:2px solid color-mix(in srgb,var(--c) 40%,white);
+  border-radius:var(--radius);background:#fff}
+figure.shot.icon{display:flex;flex-direction:column;align-items:center}
+figure.shot.icon img{width:auto;max-width:72px;padding:10px;background:color-mix(in srgb,var(--ink) 88%,#000)}
+figure.shot figcaption{font-family:var(--font-hand);font-size:1.1rem;margin-top:6px;text-align:center;
+  color:color-mix(in srgb,var(--ink) 78%,white)}
+.termbar{--c:var(--c2);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;
+  margin:14px 0 8px;padding:14px 18px;border:2px dashed var(--c);border-radius:var(--radius);
+  background:color-mix(in srgb,var(--c) 6%,white);font-family:var(--font-title);font-size:.95rem}
+.termbar .plus{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;
+  border:2px solid var(--ink);border-radius:6px;background:#fff;font-size:1.2rem;line-height:1}
+.termbar .chev{position:relative;display:inline-flex;align-items:center;justify-content:center;
+  width:28px;height:28px;border:2px solid var(--ink);border-radius:6px;background:#fff}
+.termbar .chev::after{content:"";position:absolute;inset:-8px;border:3px solid var(--accent);
+  border-radius:50%;pointer-events:none}
+.termbar .lbl{font-family:var(--font-hand);font-size:1.15rem}
+.demo{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-top:12px;
+  font-family:var(--font-hand);font-size:1.15rem}
+.arrow{font-size:1.3rem;color:color-mix(in srgb,var(--accent) 45%,#14141f);font-weight:700}
+.flow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin-top:14px}
+.flow .st{padding:5px 14px;border-radius:20px;border:2px solid var(--c);
+  background:color-mix(in srgb,var(--c) 16%,white);font-family:var(--font-title);font-size:.9rem;color:color-mix(in srgb,var(--c) 38%,#14141f)}
+a.link{color:var(--link);font-weight:700;text-decoration:underline wavy var(--link);text-underline-offset:3px;
+  word-break:break-all}
+.check{list-style:none;padding:0;margin:8px 0 0}
+.check li{margin:8px 0;padding-left:34px;position:relative}
+.check li::before{content:"";position:absolute;left:0;top:2px;width:22px;height:22px;
+  border:2.5px solid var(--accent);border-radius:6px;background:#fff}
+.orn{position:absolute;top:16px;display:flex;gap:2px;align-items:flex-start;pointer-events:none}
+.orn.tl{left:18px}.orn.tr{right:18px}
+.orn svg{display:block;overflow:visible}
+.orn .big{width:78px;height:88px}
+.orn .bulb{width:38px;height:46px;margin-top:6px}
+.orn .star{width:26px;height:26px}
+.orn .heart{width:28px;height:28px;margin-top:10px}
+@media (max-width:640px){body{padding:10px}.orn{display:none}.sheet{padding:22px 14px 40px;overflow-x:clip}h1{padding:0}}
+@media print{
+  @page{size:A4;margin:10mm}
+  body{background:#fff;padding:0}
+  .sheet{box-shadow:none;margin:0;min-height:auto;break-after:page;border-radius:0}
+  .sheet:last-of-type{break-after:auto}
+  .card,.note,.tip,.flow,pre,.gloss div,figure.shot,.termbar{break-inside:avoid}
+  pre.codeblock .copy-btn{display:none}
+}
+
+/* === a11y === */
+a{color:var(--link)}
+a:hover{color:var(--link);text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+a:focus:not(:focus-visible){outline:none}
+.skip-link{position:absolute;top:0;left:0;transform:translateY(-120%);
+  background:var(--paper);color:var(--link);padding:10px 16px;border:2px solid var(--link);
+  border-radius:8px;font-family:var(--font-title);font-weight:700;text-decoration:underline;z-index:100}
+.skip-link:focus,.skip-link:focus-visible{transform:translateY(0);outline:3px solid var(--link);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0,0,0,0);white-space:nowrap;border:0}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<!-- ============ SEITE 1 ============ -->
+<main id="main" class="sheet" tabindex="-1">
+  <div class="orn tl" aria-hidden="true"><svg class="big" viewBox="0 0 80 90" aria-hidden="true">
+  <g transform="rotate(-8 40 48)">
+    <rect x="16" y="10" width="52" height="68" rx="7" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.5"/>
+    <rect x="28" y="24" width="30" height="16" rx="3" style="fill:#fff;stroke:var(--ink);stroke-width:2"/>
+    <path d="M43 36c-4-3-6-5-6-7a3 3 0 0 1 6-.8 3 3 0 0 1 6 .8c0 2-2 4-6 7z" style="fill:var(--accent)"/>
+    <g style="fill:#fff;stroke:var(--ink);stroke-width:2.2">
+      <circle cx="16" cy="22" r="3.6"/><circle cx="16" cy="34" r="3.6"/><circle cx="16" cy="46" r="3.6"/>
+      <circle cx="16" cy="58" r="3.6"/><circle cx="16" cy="70" r="3.6"/>
+    </g>
+  </g>
+  <path d="M70 4l2.2 4.8 5.2.6-3.9 3.5 1.1 5.1L70 15.4l-4.6 2.6 1.1-5.1-3.9-3.5 5.2-.6z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round"/>
+</svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="big" viewBox="0 0 80 90" aria-hidden="true">
+  <g style="stroke:var(--ink);stroke-width:2;stroke-linejoin:round">
+    <g transform="rotate(-16 28 52)"><rect x="23" y="8" width="9" height="44" style="fill:var(--c3)"/><path d="M23 8L27.5-2 32 8z" style="fill:#f6dcc0"/></g>
+    <g transform="rotate(4 42 52)"><rect x="38" y="4" width="9" height="48" style="fill:var(--accent)"/><path d="M38 4L42.5-6 47 4z" style="fill:#f6dcc0"/></g>
+    <g transform="rotate(20 54 52)"><rect x="50" y="10" width="9" height="42" style="fill:var(--c4)"/><path d="M50 10L54.5 0 59 10z" style="fill:#f6dcc0"/></g>
+    <path d="M14 46h52l-5 36a5 5 0 0 1-5 4H24a5 5 0 0 1-5-4z" style="fill:var(--c5)"/>
+  </g>
+  <path d="M40 70c-3-2.4-4.6-4-4.6-5.6a2.3 2.3 0 0 1 4.6-.6 2.3 2.3 0 0 1 4.6.6c0 1.6-1.6 3.2-4.6 5.6z" style="fill:#fff"/>
+</svg></div>
+
+  <h1>Setup-Guide</h1>
+  <p style="text-align:center">
+    <span class="tag">Web-PM Project Week · Step 1 · Preparation</span>
+  </p>
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="../../">Home</a> <span aria-hidden="true">›</span>
+    <a href="../">English</a> <span aria-hidden="true">›</span>
+    <a href="index.html">Web-PM Project Week</a> <span aria-hidden="true">›</span>
+    <span aria-current="page">Setup-Guide</span>
+  </nav>
+
+  <p class="lead">Before we start the project week, please go through these <span class="hl">nine steps in order</span>:</p>
+
+  <div class="flow" aria-label="Overview of the 9 steps">
+    <span class="st" style="--c:var(--c4)">1 · Node.js</span><span class="arrow">→</span>
+    <span class="st" style="--c:var(--c3)">2 · Git</span><span class="arrow">→</span>
+    <span class="st" style="--c:var(--c1)">3 · VS Code</span><span class="arrow">→</span>
+    <span class="st" style="--c:var(--c2)">4 · GitHub account</span><span class="arrow">→</span>
+    <span class="st" style="--c:var(--c6)">5 · Template-Repo</span><span class="arrow">→</span>
+    <span class="st" style="--c:var(--c5)">6 · git clone</span><span class="arrow">→</span>
+    <span class="st" style="--c:var(--c1)">7 · Start locally</span><span class="arrow">→</span>
+    <span class="st" style="--c:var(--c4)">8 · Change &amp; commit</span><span class="arrow">→</span>
+    <span class="st" style="--c:var(--c3)">9 · git push</span>
+  </div>
+
+  <hr>
+  <h2>Step 1 · Install Node.js</h2>
+  <section class="grid one">
+    <article class="card" style="--c:var(--c4)">
+      <h3><span class="num">1</span>Node.js</h3>
+      <p class="sub">Runtime for modern web projects</p>
+      <ol>
+        <li>Go to
+          <a class="link" href="https://www.w3schools.com/nodejs/nodejs_get_started.asp" target="_blank" rel="noopener noreferrer">w3schools.com/nodejs/…<span class="sr-only"> (opens in a new tab)</span></a>
+          and do the step <span class="hl">“Verify Installation”</span>.
+        </li>
+        <li>If you do not have Node.js yet: go to
+          <a class="link" href="https://nodejs.org/en/download" target="_blank" rel="noopener noreferrer">nodejs.org/en/download<span class="sr-only"> (opens in a new tab)</span></a>
+          and scroll to <span class="hl">“Or get a prebuilt Node.js® for”</span> – choose your operating system and processor and download the installer.
+        </li>
+        <li>Install Node.js and then check in the terminal (on Windows e.g. in PowerShell) with <span class="code">node -v</span>.</li>
+      </ol>
+      <div class="demo">
+        <span class="cloud">Verify Installation</span><span class="arrow">→</span>
+        <span class="cloud">install if needed</span><span class="arrow">→</span>
+        <span class="cloud">Node.js ready</span>
+      </div>
+    </article>
+  </section>
+
+  <pre class="codeblock" data-lang="Terminal" style="--c:var(--c4)">node -v</pre>
+
+  <hr>
+  <h2>Step 2 · Install Git</h2>
+  <p class="cap">This is only about installation – the Git intro comes later. On Windows, Git also includes <span class="hl">Git Bash</span> – we need that soon in VS Code.</p>
+
+  <section class="grid">
+    <article class="card" style="--c:var(--c3)">
+      <h3><span class="num">2a</span>Windows</h3>
+      <p class="sub">Installer from the website</p>
+      <ol>
+        <li>Open <a class="link" href="https://git-scm.com" target="_blank" rel="noopener noreferrer">git-scm.com<span class="sr-only"> (opens in a new tab)</span></a>.</li>
+        <li>Download the Windows installer.</li>
+        <li>Always click <span class="hl">Next</span>. The default settings are fine.</li>
+        <li>Check: <span class="code">git --version</span></li>
+      </ol>
+    </article>
+    <article class="card" style="--c:var(--c5)">
+      <h3><span class="num">2b</span>macOS</h3>
+      <p class="sub">Two ways</p>
+      <ol>
+        <li>With Homebrew: <span class="code">brew install git</span></li>
+        <li>Without extra software: type <span class="code">git --version</span> in Terminal.</li>
+        <li>macOS asks for the Xcode Command Line Tools. Click <span class="hl">Install</span>.</li>
+        <li>Then check again with <span class="code">git --version</span>.</li>
+      </ol>
+    </article>
+  </section>
+
+  <pre class="codeblock" data-lang="Terminal" style="--c:var(--c3)"><span class="k">git</span> --version</pre>
+
+  <div class="tip">
+    <strong>Tip:</strong> If you see a version number, Git is installed.
+  </div>
+
+  <div class="pageno">Page 1 / 6</div>
+</main>
+
+<!-- ============ SEITE 2 ============ -->
+<section class="sheet" aria-label="Page 2">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <h2>Step 3 · Install Visual Studio Code</h2>
+  <section class="grid one">
+    <article class="card" style="--c:var(--c1)">
+      <h3><span class="num">3</span>Visual Studio Code (VS Code)</h3>
+      <p class="sub">Free code editor + Astro extension + terminal</p>
+      <ol>
+        <li>Open the download page:
+          <a class="link" href="https://code.visualstudio.com/download" target="_blank" rel="noopener noreferrer">code.visualstudio.com/download<span class="sr-only"> (opens in a new tab)</span></a>
+        </li>
+        <li>Download the matching installer for your operating system (Windows or macOS).</li>
+        <li>Run the install with the default settings and open VS Code once to test.</li>
+      </ol>
+    </article>
+  </section>
+
+  <h3 style="margin-top:18px">Install the Astro extension</h3>
+  <p class="cap">Left in the activity bar: <span class="hl">Extensions</span> icon (four squares)</p>
+  <section class="grid one">
+    <article class="card" style="--c:var(--c6)">
+      <h3><span class="num">3b</span>Astro plugin</h3>
+      <p class="sub">Syntax highlighting &amp; help for <span class="code">.astro</span> files</p>
+      <ol>
+        <li>Click the <span class="hl">Extensions</span> icon on the left (see screenshot).</li>
+        <li>Type <span class="code">astro</span> in the search box.</li>
+        <li>Choose the official <span class="hl">Astro</span> extension and click <span class="hl">Install</span>.</li>
+      </ol>
+    </article>
+  </section>
+
+  <figure class="shot icon" style="--c:var(--c6)">
+    <img src="../../deutsch/Web-PM_Projekt_Woche/assets/setup/vscode-extensions-icon.png" alt="VS Code activity bar: Extensions icon (four squares, one rotated)" width="64" height="66" loading="lazy">
+    <figcaption>Click here → Extensions · then search <span class="code">astro</span> · Install</figcaption>
+  </figure>
+
+  <h3 style="margin-top:18px">Open the terminal in VS Code</h3>
+  <p class="cap">Menu at the top: <span class="code">Terminal → New Terminal</span> (or keyboard shortcut)</p>
+
+  <figure class="shot" style="--c:var(--c2)">
+    <img src="../../deutsch/Web-PM_Projekt_Woche/assets/setup/vscode-new-terminal.png" alt="VS Code Terminal menu with New Terminal entry and shortcut" width="588" height="126" loading="lazy">
+    <figcaption>Terminal → New Terminal</figcaption>
+  </figure>
+
+  <div class="note">
+    <strong>Remember — Windows: Git Bash instead of PowerShell</strong>
+    <ul>
+      <li>Our commands use <span class="hl">Linux/Unix syntax</span> (like on the Mac).</li>
+      <li>In PowerShell some commands work differently and often cause Windows issues.</li>
+      <li>In the terminal panel: click the small <span class="hl">arrow (chevron) ▼</span> next to <span class="code">+</span> and choose <span class="hl">Git Bash</span> (not PowerShell).</li>
+      <li>Optional: Select Default Profile → Git Bash, then it stays that way.</li>
+    </ul>
+  </div>
+
+  <div class="termbar" role="img" aria-label="Terminal bar: plus button and highlighted chevron to choose a profile">
+    <span class="lbl">Terminal bar:</span>
+    <span class="plus" aria-hidden="true">+</span>
+    <span class="chev" aria-hidden="true">▼</span>
+    <span class="lbl">← Chevron · choose Git Bash here</span>
+  </div>
+
+  <div class="tip">
+    <strong>Tip:</strong> On a Mac, the normal Terminal (zsh) is enough – the syntax is already Linux-like.
+  </div>
+
+  <div class="pageno">Page 2 / 6</div>
+</section>
+
+<!-- ============ SEITE 3 ============ -->
+<section class="sheet" aria-label="Page 3">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <h2>Step 4 · Create a GitHub account</h2>
+  <section class="grid one">
+    <article class="card" style="--c:var(--c2)">
+      <h3><span class="num">4</span>Create a free GitHub account</h3>
+      <p class="sub">For your project repository &amp; the Kanban board</p>
+      <ol>
+        <li>Open <a class="link" href="https://github.com" target="_blank" rel="noopener noreferrer">github.com<span class="sr-only"> (opens in a new tab)</span></a> and click <span class="hl">Sign up</span>.</li>
+        <li>You can sign up the classic way with <span class="hl">email</span>, password and <span class="hl">username</span> – or directly with <span class="hl">Social Sign-up</span> (e.g. Continue with Google or Apple).</li>
+        <li>Choose a clear, professional username (e.g. first and last name) and confirm your email / security check if asked.</li>
+        <li>Choose the free <span class="hl">Free</span> plan (no payment data needed) and sign in.</li>
+      </ol>
+    </article>
+  </section>
+
+  <div class="tip">
+    <strong>Tip:</strong> Remember your GitHub login and username – we need both at the start of the project week.
+  </div>
+
+  <hr>
+  <h2>Step 5 · Create your own repository from a template</h2>
+  <p class="cap">Your personal copy of the Astro CV template on GitHub</p>
+
+  <section class="grid one">
+    <article class="card" style="--c:var(--c6)">
+      <h3><span class="num">5</span>Create a new repository from the template</h3>
+      <p class="sub">Vorlage: <span class="code">kremstaler-digitalhilfe/astro-beginner-cv</span></p>
+      <ol>
+        <li>Sign in to GitHub and open the public template repository:
+          <a class="link" href="https://github.com/kremstaler-digitalhilfe/astro-beginner-cv" target="_blank" rel="noopener noreferrer">github.com/kremstaler-digitalhilfe/astro-beginner-cv<span class="sr-only"> (opens in a new tab)</span></a>
+        </li>
+        <li>Click top right on <span class="hl">Use this template</span> → <span class="hl">Create a new repository</span>.</li>
+        <li>Enable <span class="hl">Include all branches</span> (take all branches from the template).</li>
+        <li>Give your own repository a name (e.g. <span class="code">mein-cv-portfolio</span>) and set visibility to <span class="hl">Public</span>.</li>
+        <li>Click <span class="hl">Create repository</span> – your own project repository is now in your GitHub account!</li>
+      </ol>
+    </article>
+  </section>
+
+  <figure class="shot" style="--c:var(--c6)">
+    <img src="../../deutsch/Web-PM_Projekt_Woche/assets/setup/create-from-template.png" alt="GitHub: create a new repository from template astro-beginner-cv, name my-cv, visibility Public" width="1100" height="900" loading="lazy">
+    <figcaption>Include all branches · Name + Public · Create repository</figcaption>
+  </figure>
+
+  <div class="tip">
+    <strong>Tip:</strong> With “Use this template” you get a clean copy of the template under your own username. Choose Public so cloning works without login in the next step and later website publishing works smoothly.
+  </div>
+
+  <div class="pageno">Page 3 / 6</div>
+</section>
+
+<!-- ============ SEITE 4 ============ -->
+<section class="sheet" aria-label="Page 4">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <h2>Step 6 · Clone your repository (<span class="code">git clone</span>)</h2>
+  <section class="grid one">
+    <article class="card" style="--c:var(--c5)">
+      <h3><span class="num">6</span>Download the project to your computer</h3>
+      <p class="sub">From GitHub into a local folder</p>
+      <ol>
+        <li>Open <strong>your newly created repository</strong> on GitHub (under your username).</li>
+        <li>Click the green <span class="hl">Code</span> button and copy the <span class="hl">HTTPS URL</span> (ends with <span class="code">.git</span>).</li>
+        <li>In VS Code open a terminal (<span class="code">Terminal → New Terminal</span>; on Windows: <span class="hl">Git Bash</span>) and go to your chosen folder (e.g. <span class="code">cd Desktop</span> or <span class="code">cd Documents</span>).</li>
+        <li>Run <span class="code">git clone</span> with your copied URL and enter the folder Git created:</li>
+      </ol>
+    </article>
+  </section>
+
+  <pre class="codeblock" data-lang="Terminal" style="--c:var(--c5)"><span class="k">git</span> <span class="fn">clone</span> https://github.com/&lt;your-username&gt;/mein-cv-portfolio.git
+<span class="k">cd</span> mein-cv-portfolio</pre>
+
+  <figure class="shot" style="--c:var(--c5)">
+    <img src="../../deutsch/Web-PM_Projekt_Woche/assets/setup/git-clone.png" alt="Terminal: change folder and run git clone with the HTTPS URL" width="1100" height="420" loading="lazy">
+    <figcaption>In the terminal: choose a folder, then <span class="code">git clone</span></figcaption>
+  </figure>
+
+  <div class="tip">
+    <strong>Tip:</strong> Then open the downloaded folder in VS Code (<span class="code">File → Open Folder…</span> or <span class="code">code .</span> in the terminal).
+  </div>
+
+  <hr>
+  <h2>Step 7 · Start the project locally</h2>
+  <section class="grid one">
+    <article class="card" style="--c:var(--c1)">
+      <h3><span class="num">7</span>Install dependencies &amp; start the dev server</h3>
+      <p class="sub">View the Astro project in the browser</p>
+      <ol>
+        <li>In the VS Code terminal, make sure you are in the project folder. The current path is shown in the terminal.</li>
+        <li>Install all needed packages once with <span class="code">npm install</span>.</li>
+        <li>Then start the local development server with <span class="code">npm run dev</span>.</li>
+        <li>Open the shown address in the browser (usually <span class="code">http://localhost:4321</span>).</li>
+      </ol>
+    </article>
+  </section>
+
+  <pre class="codeblock" data-lang="Terminal" style="--c:var(--c1)"><span class="k">npm</span> <span class="fn">install</span>
+<span class="k">npm</span> <span class="fn">run</span> dev</pre>
+
+  <div class="pageno">Page 4 / 6</div>
+</section>
+
+<!-- ============ SEITE 5 ============ -->
+<section class="sheet" aria-label="Page 5">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <h2>Step 8 · Make a first change &amp; commit</h2>
+  <section class="grid one">
+    <article class="card" style="--c:var(--c4)">
+      <h3><span class="num">8</span>Save a small test change &amp; <span class="code">git commit</span></h3>
+      <p class="sub">Create your first own save point</p>
+      <ol>
+        <li>In VS Code open a file (e.g. <span class="code">src/data/cv.json</span> or <span class="code">src/pages/index.astro</span>), change a small thing (e.g. your name) and save (<span class="code">Ctrl + S</span> / <span class="code">Cmd + S</span> – not needed if Auto Save is on).</li>
+        <li>In the browser on <span class="code">localhost:4321</span>, check that the change is visible right away.</li>
+        <li>Open a second terminal in VS Code (or stop the server with <span class="code">Ctrl + C</span>), check the status, stage the change and commit it:</li>
+      </ol>
+    </article>
+  </section>
+
+  <pre class="codeblock" data-lang="Git" style="--c:var(--c4)"><span class="k">git</span> <span class="fn">status</span>
+<span class="k">git</span> <span class="fn">add</span> .
+<span class="k">git</span> <span class="fn">commit</span> -m <span class="st">"First change: updated name"</span></pre>
+
+  <div class="tip">
+    <strong>Tip:</strong> If Git asks for name and email on the first commit, run once
+    <span class="code">git config --global user.name "Your Name"</span> and
+    <span class="code">git config --global user.email "you@email.com"</span> and then repeat <span class="code">git commit</span>.
+  </div>
+
+  <hr>
+  <h2>Step 9 · Upload changes to GitHub (<span class="code">git push</span>)</h2>
+  <section class="grid one">
+    <article class="card" style="--c:var(--c3)">
+      <h3><span class="num">9</span>Push from VS Code &amp; sign in once in the browser</h3>
+      <p class="sub">No extra password token or SSH key needed</p>
+      <ol>
+        <li>In the VS Code terminal run <span class="code">git push</span> (or in VS Code click left under Source Control on <span class="hl">Sync Changes</span> / Push).</li>
+        <li>On the very first <span class="code">push</span> VS Code asks for GitHub sign-in: click <span class="hl">Allow</span> / <span class="hl">Sign in with your browser</span>.</li>
+        <li>In the opened browser window sign in to GitHub and confirm with <span class="hl">Authorize Visual-Studio-Code</span>.</li>
+        <li>Reload your GitHub repository in the browser – your first commit is now visible on GitHub!</li>
+      </ol>
+    </article>
+  </section>
+
+  <pre class="codeblock" data-lang="Git" style="--c:var(--c3)"><span class="k">git</span> <span class="fn">push</span></pre>
+
+  <div class="tip">
+    <strong>Tip:</strong> VS Code remembers your sign-in – for the next <span class="code">git push</span> commands you do not need to log in again in the browser.
+  </div>
+
+  <div class="pageno">Page 5 / 6</div>
+</section>
+
+<!-- ============ SEITE 6 ============ -->
+<section class="sheet" aria-label="Page 6">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <h2>Summary</h2>
+  <p class="cap">The nine steps at a glance</p>
+
+  <span class="cloud">Node.js + Git + VS Code</span>
+  <span class="cloud">Astro-Extension &amp; Git Bash (Windows)</span>
+  <span class="cloud">GitHub-Account &amp; Template</span>
+  <span class="cloud">git clone → lokal starten</span>
+  <span class="cloud">Change → Commit → Push</span>
+
+  <div class="note">
+    <strong>Checklist before you start:</strong>
+    <ul class="check">
+      <li>Node.js (<span class="code">node -v</span>), Git (<span class="code">git --version</span>) and VS Code work</li>
+      <li>Astro extension installed; on Windows: terminal = Git Bash</li>
+      <li>GitHub account created &amp; own repository from <span class="code">astro-beginner-cv</span> created</li>
+      <li>Repository cloned locally (<span class="code">git clone</span>) and started on <span class="code">localhost:4321</span></li>
+      <li>First small change made, saved with <span class="code">git commit</span> and uploaded with <span class="code">git push</span></li>
+    </ul>
+  </div>
+
+  <hr>
+  <h2>Glossary</h2>
+  <div class="gloss">
+    <div style="--c:var(--c4)"><b>Node.js:</b> Runtime that lets you use JavaScript tools like npm.</div>
+    <div style="--c:var(--c3)"><b>Git:</b> Tool that saves file changes and compares versions.</div>
+    <div style="--c:var(--c1)"><b>VS Code:</b> Free editor for writing and editing code.</div>
+    <div style="--c:var(--c6)"><b>Extension:</b> Extra plugin for VS Code (e.g. Astro).</div>
+    <div style="--c:var(--c5)"><b>Git Bash:</b> Terminal with Linux syntax on Windows – avoids PowerShell problems.</div>
+    <div style="--c:var(--c2)"><b>GitHub:</b> Online platform where Git projects live and are shared.</div>
+    <div style="--c:var(--c6)"><b>Repository:</b> Project folder with code and Git history (short: repo).</div>
+    <div style="--c:var(--c5)"><b>Template:</b> Ready template from which you create your own repository.</div>
+    <div style="--c:var(--c1)"><b>git clone:</b> Downloads a repository from GitHub to your computer.</div>
+    <div style="--c:var(--c4)"><b>Commit:</b> Saved snapshot of your changes with a short message.</div>
+    <div style="--c:var(--c3)"><b>git push:</b> Uploads your local commits to GitHub.</div>
+    <div style="--c:var(--c2)"><b>npm:</b> Package manager from Node.js – installs e.g. project dependencies.</div>
+  </div>
+
+  <div class="banner">Install · Clone · Start · Commit · Push</div>
+  <div class="pageno">Page 6 / 6</div>
+</section>
+
+<script>
+(function () {
+  var ICON_COPY = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V6a2 2 0 0 1 2-2h10"/></svg>';
+  var ICON_OK = '<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="4 12 10 18 20 6"/></svg>';
+  function setBtn(btn, ok) {
+    btn.classList.toggle("copied", !!ok);
+    btn.innerHTML = (ok ? ICON_OK : ICON_COPY) + "<span>" + (ok ? "Copied!" : "Copy") + "</span>";
+    btn.setAttribute("aria-label", ok ? "Code copied" : "Copy code");
+  }
+  function codeText(pre) {
+    var clone = pre.cloneNode(true);
+    clone.querySelectorAll(".copy-btn").forEach(function (b) { b.remove(); });
+    return clone.textContent.replace(/^\n+|\n+$/g, "");
+  }
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        if (document.execCommand("copy")) resolve();
+        else reject();
+      } catch (e) { reject(e); }
+      document.body.removeChild(ta);
+    });
+  }
+  document.querySelectorAll("pre.codeblock").forEach(function (pre) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "copy-btn";
+    setBtn(btn, false);
+    btn.addEventListener("click", function () {
+      copyText(codeText(pre)).then(function () {
+        setBtn(btn, true);
+        setTimeout(function () { setBtn(btn, false); }, 1500);
+      }).catch(function () {
+        btn.classList.remove("copied");
+        btn.innerHTML = ICON_COPY + "<span>Error</span>";
+        btn.setAttribute("aria-label", "Copy failed");
+        setTimeout(function () { setBtn(btn, false); }, 1500);
+      });
+    });
+    pre.appendChild(btn);
+  });
+})();
+</script>
+</body>
+</html>

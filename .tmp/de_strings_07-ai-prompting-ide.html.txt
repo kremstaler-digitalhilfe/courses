@@ -1,0 +1,354 @@
+AI &amp; Prompting in der IDE
+---
+KI im Editor hilft — wenn Modus, Freigabe und
+---
+gilt für alle
+---
+Was ist wo · Pfade
+---
+— Cloud-IDE, wenn du lokal noch kein Tool hast.
+---
+Zuerst: wo arbeitet der Agent? Dann: drei Kernregeln
+---
+Du kannst die KI im
+---
+neben dem Editor nutzen
+    (ChatGPT, Claude.ai …) oder
+---
+in der IDE
+---
+Agent im Browser
+---
+neben der IDE · Tab / Fenster
+---
+schnell starten, kein Setup, gut für Ideen &amp; Erklären
+---
+getrennt vom Code — weniger „versehentlich ändern“
+---
+kein Projekt-Kontext — keine Dateien, keine Rules
+---
+Projekt-Details fehlen, außer du fügst sie ein
+---
+umständlich für große Umbauten / viele Dateien
+---
+Agent in der IDE
+---
+im Projekt · Diff &amp; Dateien
+---
+Projekt-Kontext — Dateien, oft auch Rules
+---
+schneller vom Prompt zum Commit
+---
+kann sich im Kontext verlieren (zu viele Dateien)
+---
+Token werden schneller aufgebraucht als im Browser
+---
+automatischer Modus — ohne Review → Risiko für Bugs
+---
+nur Nötiges, neuer Chat pro Aufgabe.
+---
+Ideen / Formulieren → oft Browser.
+    Code im Repo → IDE + Änderungen prüfen.
+---
+Relevante Dateien: oft mit
+---
+Oder öffnen / markieren / einfügen
+---
+Grenze setzen: z.&nbsp;B. nur den Hover ändern — nichts anderes
+---
+Änderungen zeigen und erklären
+---
+neue Aufgabe
+---
+Ein Thema pro Chat
+---
+# In Cursor / vielen IDEs: Datei oder Ordner anhängen
+---
+@Pill.astro Mach den Hover gelb — nur den Hover ändern, nichts anderes. Kurzes Diff.
+---
+, wähle Datei / Ordner / Docs.
+    So hängt die KI den echten Code an — ohne Copy-Paste.
+---
+entscheidest und testest.
+---
+Kurz erinnern — Details zu Vor- / Nachteilen → Kapitel 1
+---
+Browser-Chat = Gespräch
+---
+Projekt (Dateien lesen / ändern).
+---
+Gleiche Prompt-Regeln — in der IDE zählt der echte Code-Kontext (offene Dateien, Markierung, Diff).
+---
+-Dateien
+---
+Feste Regeln — Ort hängt von der IDE / dem Agent ab
+---
+Was reinpacken? · gilt für alle
+---
+Tipp · Lernblätter als Vorlage:
+---
+Grün = gut prompten · Rot = besser lassen
+---
+Kontext / „schau im Projekt“
+---
+Eine Aufgabe pro Prompt
+---
+Klar und konkret — Grenze setzen
+---
+Ergebnis prüfen &amp; testen
+---
+Passenden Modus wählen
+---
+Zu vage („mach das besser“)
+---
+Agent für reine Fragen nutzen (dafür: Ask)
+---
+automatischer Modus ohne Review der Änderungen
+---
+Mach eine neue Komponente für Hobbies.
+---
+Ich brauche eine Hobby-Liste als eigene Komponente.
+Schau bitte im Projekt, wie andere Komponenten
+gebaut und eingebunden sind, und mach es genauso.
+Nur das Nötige ändern. Kurzes Diff, bitte erklären.
+---
+Mach den Hover der Pills gelb.
+---
+Die Nav-Pills sollen beim Hover gelb werden.
+Schau bitte im Projekt, ob es schon eine gelbe
+Farbe / CSS-Variable gibt, und nutze die.
+Text muss lesbar bleiben. Nur den Hover ändern.
+Kurzes Diff, bitte erklären.
+---
+Im Prompt steckt Ziel + „schau im Projekt“ + Grenze — nicht fertige Dateipfade.
+---
+Chat-Modi — was die KI darf und wie sie arbeitet
+---
+Erklären · verstehen
+---
+Fragen zum Code beantworten — ohne Änderungen zu machen.
+---
+Gut zum Lernen und Nachschlagen.
+---
+Implementierung / Änderung konkret planen.
+---
+Ansätze für die konkrete Umsetzung vergleichen.
+---
+Dateien lesen &amp; ändern
+---
+Klare Aufgabe → Code schreiben / anpassen.
+---
+Du prüfst die Änderungen Zeile für Zeile.
+---
+Wenn etwas kaputt ist: Ursache suchen.
+---
+Mehrere Aufgaben parallel angehen.
+---
+Funktioniert gut, wenn die Aufgaben gut getrennt sind.
+---
+Namen anders — Idee gleich: wie viel darf die KI ohne dich?
+---
+Du bestätigst
+---
+Änderungen im Code / Befehle im Terminal oft mit Nachfrage.
+---
+Datei-Änderungen schneller
+---
+Datei-Änderungen meist automatisch; bei Befehlen im Terminal wird hier noch öfter nachgefragt.
+---
+Schnell — riskant ohne Review der Änderungen.
+---
+Lesen / planen — Schreiben braucht Freigabe.
+---
+Im Projekt freizügiger
+---
+Änderungen im Code + lokale Befehle im Projekt ok.
+---
+Außerhalb des Projekts / Netzwerk → oft Nachfrage.
+---
+Nur mit bewusstem Review — sonst besser anderen Modus verwenden.
+---
+Codex: Freigabe ändern mit
+---
+Mehr Automatik = mehr Risiko — egal ob Claude, Codex oder Cursor.
+---
+— die Liste hängt vom Tool / Modell ab
+---
+Wichtig:
+---
+Nicht jeder Befehl existiert überall.
+    Immer
+---
+tippen — Liste hängt von Claude / Codex / Cursor ab.
+---
+Cursor · eigene Commands
+---
+Meist selbst anlegen — kaum feste Slash-Befehle wie bei Claude / Codex
+---
+tippen → deine Commands (+ Skills) erscheinen
+---
+Projekt:
+---
+· persönlich:
+---
+Inhalt der Datei = der Prompt. Ohne Datei: normal prompten.
+---
+— nur wenn du sie speicherst
+---
+# Cursor — selbst anlegen (.cursor/commands/compact.md → /compact):
+---
+# Compact
+Fasse den Chat kurz zusammen: Ziel, offen, nächste Schritte.
+Vergiss Neben-Themen. Dann mit wenig Kontext weiter.
+---
+# Clear
+Starte mental neu: ignoriere den langen Verlauf.
+Frage kurz nach dem aktuellen Ziel und warte.
+---
+Slash = Abkürzung.
+    Kennst du den Befehl nicht →
+---
+, nicht raten.
+---
+Fünf Senior-Blickwinkel auf dieselben Änderungen: mit Subagents alle fünf parallel arbeiten lassen — oder ohne Subagents: ein Prompt für alle Rollen, oder fünf separate Chats
+---
+Grenzfälle, Timing-Probleme
+---
+Komplexität ↓, Lesbarkeit ↑
+---
+Domain Architect
+---
+Übliche Patterns / Best Practices
+---
+Konkrete Umbauten mit großem Nutzen
+---
+Fehlende Tests vor dem Release
+---
+Zusätzlich eigene Rules —
+---
+— als 6. Fokus oder in die Rollen 2–3 einbauen.
+---
+Diff / Code anhängen · Antwort: Blocker vs Nice-to-have je Rolle (Muss / Kann)
+---
+Mit Cursor / Claude / Codex (
+---
+, wenn vorhanden):
+    fünf Subagents mit je
+---
+Rolle (gleiche Änderungen).
+    Ohne Subagents: diesen Prompt einmal — oder fünf kurze Chats.
+---
+Schau dir den Code an und sag ob er gut ist.
+---
+Eine Brille = ein Fokus.
+    Mit Subagents: Auswertung der 5 Ergebnisse läuft automatisch.
+    Ohne Subagents: die 5 Ergebnisse in einem
+---
+priorisierst — nicht alles blind umsetzen.
+---
+Was ist wichtig, was verbraucht viele Token, was spart Token?
+---
+Was ist ein Token?
+---
+Stück Text für die KI
+---
+Prompt + Antwort + Dateien + Chat-Verlauf = Menge an Token.
+---
+Wenn das Fenster voll ist: Fehler, Vergessen, oder automatisches Zusammenfassen (
+---
+Langer Chat mit gemischten Themen
+---
+Ganze Dateien / Repo „einfach komplett durchschauen“
+---
+Viele irrelevante Tabs / großer Diff
+---
+Viele Subagents mit demselben Riesenkontext
+---
+Immer wieder denselben Code einfügen
+---
+günstiger
+---
+Neuer Chat / neue Aufgabe (
+---
+Nur nötige Dateien / markierten Code
+---
+„Schau im Projekt“ — nicht alles reinwerfen
+---
+Ein Fokus pro Durchlauf / Subagent
+---
+.
+    Sonst: neuer Chat + kurzer Status („Wir machen Pill-Hover gelb“).
+---
+Weniger Kontext-Müll = bessere Antworten
+---
+weniger Token.
+    Zu volles Kontextfenster = höhere Fehlerquote, schlechtere Ergebnisse.
+---
+Ablauf auf Abruf
+---
++ Name — oder Agent wählt bei Bedarf
+---
+Spart Token: wird nur geladen, wenn gebraucht
+---
+Oft pro Projekt / Person — nicht als Team-Playbook
+---
+Chat-Verlauf ≠ dauerhaftes Gedächtnis
+---
+Kurzer persönlicher Fakt
+---
+Langen Workflow nicht in Memory — kurze Facts nicht als Skill aufblasen
+---
+Skill anlegen mit
+---
+oder Ordner
+---
+.
+    Team teilen = Dateien committen.
+---
+etwas tun.
+    Memory =
+---
+merken.
+    Dauerhaft für alle → Rules.
+---
+11 · Was ist wo · Pfade
+---
+Gleiche Prinzipien — andere Ordner je Tool. Nicht alles liegt am selben Ort.
+---
+Projekt · oft
+---
+Memory: Settings (kein Repo-Ordner) → Team: Rules
+---
+Persönlich:
+---
+(Root oder Unterordner)
+---
+Dateiname zählt: Skill = Ordner +
+---
+Persönlich (
+---
+) ≠ Team — fürs Team Dateien
+---
+Kurz erklärt
+---
+Editor mit Tools (z.&nbsp;B. Cursor, VS Code).
+---
+Deine Anfrage an die KI.
+---
+IDE mit Modi Ask / Plan / Agent / Debug …
+---
+Du bestätigst Aktionen — sicherer Einstieg.
+---
+Technische Grenze (was die KI schreiben oder im Netz machen darf).
+---
+Kurzbefehl mit
+---
+Stück Text für die KI (Prompt, Antwort, Dateien, Verlauf).
+---
+Gespräch zusammenfassen (Claude) — Token sparen.
+---
+Feste Anweisung in Textform — Pfad und Format je nach Tool.
+---
+Kurze Fakten behalten — dauerhaft fürs Team lieber Rules.
+---
+Extra-KI mit einer Rolle; Funktion hängt vom Agent ab.

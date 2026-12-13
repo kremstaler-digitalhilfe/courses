@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTML Basics</title>
+<link rel="icon" href="../../favicon.png" type="image/png" sizes="32x32">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Patrick+Hand&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* === THEME : seul bloc à modifier === */
+  --paper:#fffdfa; --grid:#ebe6ee; --ink:#2b2b3a; --page:#f3eef2;
+  --accent:#d44d86; --link:#0B3D91; --accent-soft:#fce4ef; --highlight:#ffe566;
+  --c1:#5faf64; --c2:#5a96d4; --c3:#e0923f;
+  --c4:#9b6fd0; --c5:#3aa89e; --c6:#e06f90;
+  --font-title:'Fredoka',sans-serif;
+  --font-body:'Patrick Hand',sans-serif;
+  --font-hand:'Caveat',cursive;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:var(--page);color:var(--ink);
+  font-family:var(--font-body);font-size:18px;line-height:1.4;max-width:100%;overflow-x:clip}
+.sheet{position:relative;width:100%;max-width:min(794px,100%);min-height:1050px;margin:0 auto 24px;padding:32px 28px 52px;border-radius:6px;box-sizing:border-box;
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),
+                   linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;box-shadow:0 6px 24px #0002}
+h1{font-family:var(--font-title);font-size:2.2rem;text-align:center;margin:0 0 6px}
+h1::after{content:"";display:block;height:6px;width:60%;margin:8px auto 0;
+  background:var(--accent);border-radius:6px;opacity:.7}
+h3{font-family:var(--font-title);font-size:1.25rem;margin:22px 0 4px;display:inline-block;
+  background:var(--accent-soft);padding:3px 14px;border-radius:8px}
+.tag{display:inline-block;background:var(--accent-soft);padding:4px 14px;
+  border-radius:8px;font-family:var(--font-title);font-size:.95rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));
+  gap:18px;margin-top:20px}
+.grid.one{grid-template-columns:1fr}
+.card{--c:var(--c1);position:relative;border:2px solid var(--c);
+  border-radius:var(--radius);padding:14px 16px;
+  background:color-mix(in srgb,var(--c) 5%,white);overflow-wrap:anywhere;max-width:100%;min-width:0}
+.card::before{content:"";position:absolute;top:-9px;right:18px;width:54px;height:16px;
+  background:color-mix(in srgb,var(--c) 45%,white);opacity:.8;transform:rotate(4deg);border-radius:2px}
+.card h2{margin:0 0 4px;font-family:var(--font-title);font-size:1.05rem}
+.card .sub{font-family:var(--font-hand);font-size:1.15rem;color:color-mix(in srgb,var(--c) 38%,#14141f);margin:0 0 8px;overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}
+.num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;padding:0;border-radius:50%;box-sizing:border-box;font-family:var(--font-title);font-size:.82rem;font-weight:700;line-height:1;letter-spacing:0;text-align:center;background:color-mix(in srgb,var(--c) 18%,white);color:var(--ink);border:2px solid var(--c);margin-right:6px}
+.card ul{list-style:none;padding:0;margin:0}
+.card li{margin:6px 0;padding-left:2px}
+.card li::before{content:"✓ ";color:color-mix(in srgb,var(--c) 38%,#14141f);font-weight:700}
+.card li.lab::before{content:""}
+.card li b{font-family:var(--font-title);font-size:.78rem;text-transform:uppercase;
+  background:color-mix(in srgb,var(--c) 22%,white);color:var(--ink);border:1px solid var(--c);padding:1px 8px;border-radius:6px;margin-right:6px}
+.hl{background:linear-gradient(transparent 55%,var(--highlight) 55%)}
+.code{display:inline-block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem;
+  background:#fff;border:1.5px dashed var(--c,var(--accent));border-radius:8px;padding:1px 8px;
+  margin:1px 0;word-break:break-word;max-width:100%;overflow-wrap:anywhere}
+pre.codeblock{--c:var(--c2);display:block;width:100%;max-width:100%;box-sizing:border-box;position:relative;
+  margin:36px 0 8px;padding:32px 28px 24px;background:#fff;min-height:6.5rem;
+  border:2px dashed var(--c);border-radius:var(--radius);overflow:visible;
+  font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem;line-height:1.6;
+  white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere}
+pre.codeblock[data-lang]::after{content:attr(data-lang);position:absolute;top:-14px;left:18px;
+  background:color-mix(in srgb,var(--c) 22%,white);color:var(--ink);border:1.5px solid var(--c);
+  font-family:var(--font-title);font-size:.78rem;letter-spacing:.05em;
+  padding:3px 14px;border-radius:6px;line-height:1.2;white-space:nowrap}
+.cloud{display:inline-block;padding:8px 16px;border:2px dashed var(--accent);
+  border-radius:40px;background:#fff;font-family:var(--font-hand);font-size:1.15rem;margin:4px 4px 0 0}
+.note{border:2px solid var(--accent);border-radius:var(--radius);
+  background:#fff;padding:12px 16px;margin-top:18px;max-width:100%;box-sizing:border-box}
+.note ul{list-style:none;padding:0;margin:6px 0 0}
+.note li::before{content:"♥ ";color:color-mix(in srgb,var(--accent) 45%,#14141f)}
+.tip{--c:var(--c3);border:2px dashed var(--c);border-radius:var(--radius);
+  background:color-mix(in srgb,var(--c) 6%,white);padding:10px 16px;margin-top:18px;max-width:100%;box-sizing:border-box}
+.tip strong{font-family:var(--font-title);color:color-mix(in srgb,var(--c) 38%,#14141f)}
+hr{border:0;border-top:2px dashed var(--accent);opacity:.5;margin:20px 0 4px}
+.banner{margin-top:20px;padding:10px;text-align:center;background:var(--accent-soft);
+  border:2px solid var(--accent);font-family:var(--font-title);
+  text-transform:uppercase;letter-spacing:.04em}
+.pageno{position:absolute;bottom:16px;left:0;right:0;text-align:center;
+  font-family:var(--font-hand);font-size:1.1rem;color:color-mix(in srgb,var(--ink) 72%,white)}
+/* Anatomie eines Elements */
+.anat{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:12px}
+.anat div{text-align:center}
+.anat code{display:block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem;
+  background:#fff;padding:6px 10px;border-radius:8px;border:2px solid var(--k)}
+.anat span{display:block;margin-top:4px;padding-top:2px;border-top:4px solid var(--k);
+  font-family:var(--font-hand);font-size:1.15rem}
+
+/* === Ornements SVG (carnet, crayons, étoiles...) === */
+.sheet{position:relative}
+nav.crumb{font-family:var(--font-hand);font-size:1.15rem;margin:10px 0 0}
+nav.crumb a{color:var(--link);text-decoration:underline;text-decoration-color:var(--link);text-underline-offset:3px}
+nav.crumb a:hover{text-decoration-thickness:2px}
+.orn{position:absolute;top:16px;display:flex;gap:2px;align-items:flex-start;pointer-events:none}
+.orn.tl{left:18px}
+.orn.tr{right:18px}
+.orn svg{display:block;overflow:visible}
+.orn .big{width:78px;height:88px}
+.orn .bulb{width:38px;height:46px;margin-top:6px}
+.orn .star{width:26px;height:26px}
+.orn .heart{width:28px;height:28px;margin-top:10px}
+.sheet > h1,
+.sheet:not(:has(> h1)) > h2:first-of-type{padding:0 92px;text-align:center;box-sizing:border-box}
+@media (max-width:640px){body{padding:10px}.orn{display:none}.sheet{padding:22px 14px 40px;overflow-x:clip}.sheet > h1,.sheet:not(:has(> h1)) > h2:first-of-type{padding:0}}
+@media print{
+  @page{size:A4;margin:10mm}
+  body{background:#fff;padding:0}
+  .sheet{box-shadow:none;margin:0;min-height:auto;break-after:page;border-radius:0}
+  .sheet:last-of-type{break-after:auto}
+  .card,.note,.tip,pre{break-inside:avoid}
+}
+
+/* === a11y === */
+a{color:var(--link)}
+a:hover{color:var(--link);text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+a:focus:not(:focus-visible){outline:none}
+.skip-link{position:absolute;top:0;left:0;transform:translateY(-120%);
+  background:var(--paper);color:var(--link);padding:10px 16px;border:2px solid var(--link);
+  border-radius:8px;font-family:var(--font-title);font-weight:700;text-decoration:underline;z-index:100}
+.skip-link:focus,.skip-link:focus-visible{transform:translateY(0);outline:3px solid var(--link);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+
+
+
+
+
+
+
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+
+<!-- ============ PAGE 1 ============ -->
+<main id="main" class="sheet" tabindex="-1">
+  <div class="orn tl" aria-hidden="true"><svg class="big" viewBox="0 0 80 90" aria-hidden="true">
+  <g transform="rotate(-8 40 48)">
+    <rect x="16" y="10" width="52" height="68" rx="7" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.5"/>
+    <rect x="28" y="24" width="30" height="16" rx="3" style="fill:#fff;stroke:var(--ink);stroke-width:2"/>
+    <path d="M43 36c-4-3-6-5-6-7a3 3 0 0 1 6-.8 3 3 0 0 1 6 .8c0 2-2 4-6 7z" style="fill:var(--accent)"/>
+    <g style="fill:#fff;stroke:var(--ink);stroke-width:2.2">
+      <circle cx="16" cy="22" r="3.6"/><circle cx="16" cy="34" r="3.6"/><circle cx="16" cy="46" r="3.6"/>
+      <circle cx="16" cy="58" r="3.6"/><circle cx="16" cy="70" r="3.6"/>
+    </g>
+  </g>
+  <path d="M70 4l2.2 4.8 5.2.6-3.9 3.5 1.1 5.1L70 15.4l-4.6 2.6 1.1-5.1-3.9-3.5 5.2-.6z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round"/>
+</svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="big" viewBox="0 0 80 90" aria-hidden="true">
+  <g style="stroke:var(--ink);stroke-width:2;stroke-linejoin:round">
+    <g transform="rotate(-16 28 52)"><rect x="23" y="8" width="9" height="44" style="fill:var(--c3)"/><path d="M23 8L27.5-2 32 8z" style="fill:#f6dcc0"/></g>
+    <g transform="rotate(4 42 52)"><rect x="38" y="4" width="9" height="48" style="fill:var(--accent)"/><path d="M38 4L42.5-6 47 4z" style="fill:#f6dcc0"/></g>
+    <g transform="rotate(20 54 52)"><rect x="50" y="10" width="9" height="42" style="fill:var(--c4)"/><path d="M50 10L54.5 0 59 10z" style="fill:#f6dcc0"/></g>
+    <path d="M14 46h52l-5 36a5 5 0 0 1-5 4H24a5 5 0 0 1-5-4z" style="fill:var(--c5)"/>
+  </g>
+  <path d="M40 70c-3-2.4-4.6-4-4.6-5.6a2.3 2.3 0 0 1 4.6-.6 2.3 2.3 0 0 1 4.6.6c0 1.6-1.6 3.2-4.6 5.6z" style="fill:#fff"/>
+</svg></div>
+
+  <h1>HTML</h1>
+  <p style="text-align:center"><span class="tag">Web development · Basics</span></p>
+
+  <nav class="crumb" aria-label="Breadcrumb"><a href="../../">Home</a> <span aria-hidden="true">›</span> <a href="../">English</a> <span aria-hidden="true">›</span> <a href="index.html">WEB</a> <span aria-hidden="true">›</span> <span aria-current="page">HTML</span></nav>
+
+<h2>What is HTML?</h2>
+  <section class="grid">
+    <article class="card" style="--c:var(--c1)">
+      <h2><span class="num">1</span>The abbreviation</h2>
+      <p class="sub">HyperText Markup Language</p>
+      <ul>
+        <li>In English: <span class="hl">hypertext markup language</span></li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--c2)">
+      <h2><span class="num">2</span>Not a programming language!</h2>
+      <p class="sub">It is a markup language</p>
+      <ul>
+        <li>HTML <span class="hl">describes content</span>; it does not calculate.</li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--c3)">
+      <h2><span class="num">3</span>The foundation</h2>
+      <p class="sub">The skeleton of every website</p>
+      <ul>
+        <li>Every website <span class="hl">is built on HTML</span>.</li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--c4)">
+      <h2><span class="num">4</span>Its job</h2>
+      <p class="sub">Describe the page to the browser</p>
+      <ul>
+        <li>What <span class="hl">content</span> is on the page?</li>
+        <li>What <span class="hl">meaning</span> does each piece have? (heading, text, image, link)</li>
+      </ul>
+    </article>
+  </section>
+
+  <hr>
+  <h2>1. HTML vocabulary</h2>
+  <section class="grid">
+    <article class="card" style="--c:var(--c5)">
+      <h2><span class="num">1</span>Tag</h2>
+      <p class="sub">A command in angle brackets</p>
+      <ul>
+        <li>It tells the browser <span class="hl">what to show</span>.</li>
+        <li>Usually opening tag <span class="code">&lt;p&gt;</span> and closing tag with a slash <span class="code">&lt;/p&gt;</span></li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--c6)">
+      <h2><span class="num">2</span>Element</h2>
+      <p class="sub">One complete building block</p>
+      <ul>
+        <li>Opening tag + <span class="hl">content</span> + closing tag</li>
+        <li><span class="code">&lt;p&gt;This is text.&lt;/p&gt;</span></li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--c1)">
+      <h2><span class="num">3</span>Attribute</h2>
+      <p class="sub">Extra info in the opening tag</p>
+      <ul>
+        <li>Gives <span class="hl">details</span>, e.g. a link URL or a text description of an image.</li>
+        <li><span class="code">&lt;img src="dog.jpg" alt="Brown dog in the park"&gt;</span></li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--c2)">
+      <h2><span class="num">4</span>Semantics</h2>
+      <p class="sub">The meaning of a tag</p>
+      <ul>
+        <li><span class="code">&lt;button&gt;</span> = “Here is a <span class="hl">clickable button</span>”</li>
+        <li><span class="code">&lt;div&gt;</span> = neutral container, <span class="hl">no fixed meaning</span></li>
+      </ul>
+    </article>
+  </section>
+  <div class="pageno">Page 1 / 5</div>
+</main>
+
+<!-- ============ PAGE 2 ============ -->
+<section class="sheet" aria-label="Page 2">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <h2>Standard tags</h2>
+  <p style="text-align:center"><span class="tag">Show content</span></p>
+
+  <p style="text-align:center;margin:14px 0 0">This is what an element looks like:</p>
+  <div class="anat">
+    <div style="--k:var(--c1)"><code>&lt;a href="https://example.com"&gt;</code><span>Opening tag + attribute</span></div>
+    <div style="--k:var(--c3)"><code>Click here</code><span>Content</span></div>
+    <div style="--k:var(--c4)"><code>&lt;/a&gt;</code><span>Closing tag</span></div>
+  </div>
+
+  <section class="grid">
+    <article class="card" style="--c:var(--c1)">
+      <h2><span class="num">1</span>Headings</h2>
+      <p class="sub"><span class="code">&lt;h1&gt;</span> to <span class="code">&lt;h6&gt;</span></p>
+      <ul>
+        <li>Structure text <span class="hl">in a hierarchy</span>.</li>
+        <li><span class="code">&lt;h1&gt;</span> = main heading (top level)</li>
+        <li><span class="code">&lt;h6&gt;</span> = smallest subheading</li>
+        <li><span class="code">&lt;h1&gt;Welcome to my page&lt;/h1&gt;</span></li>
+      </ul>
+    </article>
+
+    <article class="card" style="--c:var(--c2)">
+      <h2><span class="num">2</span>Paragraphs</h2>
+      <p class="sub"><span class="code">&lt;p&gt;</span></p>
+      <ul>
+        <li>Mark <span class="hl">normal blocks of text</span>.</li>
+        <li>The browser adds <span class="hl">space</span> before and after each paragraph.</li>
+        <li><span class="code">&lt;p&gt;This is a simple paragraph.&lt;/p&gt;</span></li>
+      </ul>
+    </article>
+
+    <article class="card" style="--c:var(--c3)">
+      <h2><span class="num">3</span>Links</h2>
+      <p class="sub"><span class="code">&lt;a&gt;</span></p>
+      <ul>
+        <li>Link to other web pages.</li>
+        <li>The <span class="code">href</span> sets the <span class="hl">target</span>.</li>
+        <li><span class="code">&lt;a href="https://example.com"&gt;Click here&lt;/a&gt;</span></li>
+      </ul>
+    </article>
+
+    <article class="card" style="--c:var(--c4)">
+      <h2><span class="num">4</span>Images</h2>
+      <p class="sub"><span class="code">&lt;img&gt;</span></p>
+      <ul>
+        <li>Embeds images – <span class="hl">no closing tag</span>!</li>
+        <li><span class="code">src</span> = file name / path</li>
+        <li><span class="code">alt</span> = description of the image</li>
+        <li><span class="code">&lt;img src="logo.png" alt="Company logo"&gt;</span></li>
+      </ul>
+    </article>
+
+    <article class="card" style="--c:var(--c5)">
+      <h2><span class="num">5</span>Lists</h2>
+      <p class="sub"><span class="code">&lt;ul&gt;</span> <span class="code">&lt;ol&gt;</span> <span class="code">&lt;li&gt;</span></p>
+      <ul>
+        <li><span class="code">&lt;ul&gt;</span> = unordered list (bullet points)</li>
+        <li><span class="code">&lt;ol&gt;</span> = ordered list (numbers)</li>
+        <li><span class="code">&lt;li&gt;</span> = one list item, always <span class="hl">inside ul or ol</span></li>
+      </ul>
+    </article>
+
+    <article class="card" style="--c:var(--c6)">
+      <h2><span class="num">6</span>Emphasis</h2>
+      <p class="sub"><span class="code">&lt;strong&gt;</span> <span class="code">&lt;em&gt;</span></p>
+      <ul>
+        <li><span class="code">&lt;strong&gt;</span> = <b style="all:unset;font-weight:700">bold</b> + marked as <span class="hl">important</span> (important for screen readers)</li>
+        <li><span class="code">&lt;em&gt;</span> = <i>italic</i> + <span class="hl">emphasized</span> in speech</li>
+      </ul>
+    </article>
+  </section>
+
+  <pre class="codeblock">&lt;ul&gt;
+  &lt;li&gt;Apples&lt;/li&gt;
+  &lt;li&gt;Pears&lt;/li&gt;
+&lt;/ul&gt;</pre>
+  <p style="margin:4px 0 0;font-family:var(--font-hand);font-size:1.15rem">↑ Example of an unordered list</p>
+  <div class="pageno">Page 2 / 5</div>
+</section>
+
+<!-- ============ PAGE 3 ============ -->
+<section class="sheet" aria-label="Page 3">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <h2>Basic structure</h2>
+  <p style="text-align:center"><span class="tag">2. HTML basic structure</span></p>
+
+  <p style="margin:16px 0 0">Every HTML page needs a <span class="hl">fixed skeleton</span> so the browser reads the content correctly:</p>
+
+  <pre class="codeblock">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;My page title&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;header&gt;…&lt;/header&gt;
+    &lt;main&gt;
+      &lt;h1&gt;Main heading&lt;/h1&gt;
+      &lt;p&gt;Page content&lt;/p&gt;
+    &lt;/main&gt;
+    &lt;footer&gt;…&lt;/footer&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</pre>
+
+  <h3>Important parts</h3>
+  <section class="grid">
+    <article class="card" style="--c:var(--c1)">
+      <h2><span class="num">1</span>&lt;!DOCTYPE html&gt;</h2>
+      <ul><li>Declares a <span class="hl">modern HTML document</span>.</li></ul>
+    </article>
+    <article class="card" style="--c:var(--c2)">
+      <h2><span class="num">2</span>&lt;head&gt;</h2>
+      <ul><li>Contains <span class="hl">hidden metadata</span> and the browser title.</li></ul>
+    </article>
+    <article class="card" style="--c:var(--c3)">
+      <h2><span class="num">3</span>&lt;body&gt;</h2>
+      <ul><li>Wraps <span class="hl">all visible content</span>.</li></ul>
+    </article>
+    <article class="card" style="--c:var(--c4)">
+      <h2><span class="num">4</span>Regions</h2>
+      <p class="sub"><span class="code">&lt;header&gt;</span> <span class="code">&lt;main&gt;</span> <span class="code">&lt;footer&gt;</span></p>
+      <ul><li>Split the page <span class="hl">logically</span>.</li></ul>
+    </article>
+  </section>
+
+  <div class="tip">
+    <strong>Tip:</strong> The regions <span class="code">&lt;header&gt;</span>, <span class="code">&lt;main&gt;</span> and
+    <span class="code">&lt;footer&gt;</span> matter for accessibility – more on the next page.
+  </div>
+  <div class="pageno">Page 3 / 5</div>
+</section>
+
+<!-- ============ PAGE 4 ============ -->
+<section class="sheet" aria-label="Page 4">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <h2>Accessibility</h2>
+  <p style="text-align:center"><span class="tag">3. Bad structure &amp; screen readers</span></p>
+
+  <p style="margin:16px 0 0">Blind or visually impaired people use <span class="hl">screen readers</span> that read web pages aloud.
+  Messy HTML structure causes these problems:</p>
+
+  <section class="grid one">
+    <article class="card" style="--c:var(--c1)">
+      <h2><span class="num">1</span>Heading chaos</h2>
+      <p class="sub">Levels get mixed up or skipped</p>
+      <ul>
+        <li>Example: jump from <span class="code">&lt;h1&gt;</span> straight to <span class="code">&lt;h4&gt;</span></li>
+        <li>Users <span class="hl">lose their place</span>.</li>
+        <li>Screen reader users jump <span class="hl">from heading to heading</span>.</li>
+      </ul>
+    </article>
+
+    <article class="card" style="--c:var(--c2)">
+      <h2><span class="num">2</span>Missing regions</h2>
+      <p class="sub">The “&lt;div&gt; soup”</p>
+      <ul>
+        <li>Page is only neutral <span class="code">&lt;div&gt;</span> instead of <span class="code">&lt;header&gt;</span>, <span class="code">&lt;main&gt;</span> …</li>
+        <li>The screen reader does not know <span class="hl">where navigation ends</span> and main text begins.</li>
+      </ul>
+    </article>
+
+    <article class="card" style="--c:var(--c3)">
+      <h2><span class="num">3</span>Missing image descriptions</h2>
+      <p class="sub">The <span class="code">alt</span> attribute is missing</p>
+      <ul>
+        <li>The screen reader often reads only the <span class="hl">cryptic file name</span>.</li>
+        <li>Instead of saying <span class="hl">what is in the image</span>.</li>
+      </ul>
+    </article>
+
+    <article class="card" style="--c:var(--c4)">
+      <h2><span class="num">4</span>Wrong order</h2>
+      <p class="sub">CSS moves content around</p>
+      <ul>
+        <li>Content is in a different place in the code than on the screen.</li>
+        <li>The reading focus jumps <span class="hl">around illogically</span>.</li>
+      </ul>
+    </article>
+  </section>
+
+  <div class="note">
+    <strong>Remember:</strong> Good structure = good accessibility
+    <ul>
+      <li>Use headings in order</li>
+      <li>Real regions, not only &lt;div&gt;</li>
+      <li>Every image gets an alt attribute</li>
+      <li>Code order matches order on the page</li>
+    </ul>
+  </div>
+  <div class="pageno">Page 4 / 5</div>
+</section>
+
+<!-- ============ PAGE 5 ============ -->
+<section class="sheet" aria-label="Page 5">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <h2>Manual testing</h2>
+  <p style="text-align:center"><span class="tag">4. Check accessibility</span></p>
+
+  <p style="margin:16px 0 0">Automatic checkers <span class="hl">do not find every mistake</span>. That is why we test by hand:</p>
+
+  <section class="grid one">
+    <article class="card" style="--c:var(--c1)">
+      <h2><span class="num">1</span>Keyboard test</h2>
+      <p class="sub">Put the mouse away!</p>
+      <ul>
+        <li>Use only <span class="code">Tab</span> (forward) and <span class="code">Shift + Tab</span> (backward).</li>
+        <li><b>Goal</b>All links and buttons are <span class="hl">reachable</span>.</li>
+        <li><b>Goal</b>A clear <span class="hl">focus outline</span> is always visible.</li>
+      </ul>
+    </article>
+
+    <article class="card" style="--c:var(--c2)">
+      <h2><span class="num">2</span>Turn on a screen reader</h2>
+      <p class="sub">Free programs</p>
+      <ul>
+        <li><span class="hl">NVDA</span> (Windows) or <span class="hl">VoiceOver</span> (Mac).</li>
+        <li>Close your eyes: Can I find my way <span class="hl">using only speech</span>?</li>
+      </ul>
+    </article>
+
+    <article class="card" style="--c:var(--c3)">
+      <h2><span class="num">3</span>Use browser extensions</h2>
+      <p class="sub">Browser tools</p>
+      <ul>
+        <li>For example <span class="hl">WAVE</span>, <span class="hl">Axe</span> or an <span class="hl">IBM extension</span>.</li>
+        <li>Show on the site whether <span class="hl">contrast is OK</span> or <span class="hl">labels are missing</span>.</li>
+      </ul>
+    </article>
+  </section>
+
+  <hr>
+  <p style="margin:12px 0 4px"><span class="tag">Summary</span></p>
+  <span class="cloud">HTML = markup language, not a programming language</span>
+  <span class="cloud">Tag → Element → Attribute</span>
+  <span class="cloud">Structure = Meaning</span>
+  <span class="cloud">Always test manually</span>
+
+  <div class="note">
+    <strong>Remember:</strong> Good HTML …
+    <ul>
+      <li>gives each piece of content the right meaning (semantics)</li>
+      <li>has a clean skeleton (DOCTYPE, head, body)</li>
+      <li>works with keyboard and screen reader</li>
+    </ul>
+  </div>
+
+  <div class="banner">Structure · Meaning · Accessibility</div>
+  <div class="pageno">Page 5 / 5</div>
+</section>
+
+</body>
+</html>

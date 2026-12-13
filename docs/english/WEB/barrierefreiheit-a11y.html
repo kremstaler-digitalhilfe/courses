@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessibility (A11y)</title>
+<link rel="icon" href="../../favicon.png" type="image/png" sizes="32x32">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Patrick+Hand&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* === THEME : seul bloc à modifier === */
+  --paper:#fffdfa; --grid:#ebe6ee; --ink:#2b2b3a; --page:#f3eef2;
+  --accent:#d44d86; --link:#0B3D91; --accent-soft:#fce4ef; --highlight:#ffe566;
+  --c1:#5faf64; --c2:#5a96d4; --c3:#e0923f;
+  --c4:#9b6fd0; --c5:#3aa89e; --c6:#e06f90;
+  --font-title:'Fredoka',sans-serif;
+  --font-body:'Patrick Hand',sans-serif;
+  --font-hand:'Caveat',cursive;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:var(--page);color:var(--ink);
+  font-family:var(--font-body);font-size:18px;line-height:1.4;max-width:100%;overflow-x:clip}
+.sheet{position:relative;width:100%;max-width:min(794px,100%);min-height:1050px;margin:0 auto 24px;padding:32px 28px 52px;border-radius:6px;box-sizing:border-box;overflow-x:clip;min-width:0;
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),
+                   linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;box-shadow:0 6px 24px #0002}
+h1{font-family:var(--font-title);font-size:2.2rem;text-align:center;margin:0 0 6px}
+h1::after{content:"";display:block;height:6px;width:60%;margin:8px auto 0;
+  background:var(--accent);border-radius:6px;opacity:.7}
+h3{font-family:var(--font-title);font-size:1.25rem;margin:22px 0 4px;display:inline-block;
+  background:var(--accent-soft);padding:3px 14px;border-radius:8px}
+.tag{display:inline-block;background:var(--accent-soft);padding:4px 14px;
+  border-radius:8px;font-family:var(--font-title);font-size:.95rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));
+  gap:18px;margin-top:20px;width:100%;min-width:0}
+.grid.one{grid-template-columns:1fr}
+.grid.three{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.card{--c:var(--c1);position:relative;border:2px solid var(--c);
+  border-radius:var(--radius);padding:14px 16px;
+  background:color-mix(in srgb,var(--c) 5%,white);overflow-wrap:anywhere;max-width:100%;min-width:0;box-sizing:border-box}
+.card::before{content:"";position:absolute;top:-9px;right:18px;width:54px;height:16px;
+  background:color-mix(in srgb,var(--c) 45%,white);opacity:.8;transform:rotate(4deg);border-radius:2px}
+.card h2{margin:0 0 4px;font-family:var(--font-title);font-size:1.05rem}
+.card .sub{font-family:var(--font-hand);font-size:1.15rem;color:color-mix(in srgb,var(--c) 38%,#14141f);margin:0 0 8px;overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}
+.num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;padding:0;border-radius:50%;box-sizing:border-box;font-family:var(--font-title);font-size:.82rem;font-weight:700;line-height:1;letter-spacing:0;text-align:center;background:color-mix(in srgb,var(--c) 18%,white);color:var(--ink);border:2px solid var(--c);margin-right:6px}
+.card ul{list-style:none;padding:0;margin:0}
+.card li{margin:6px 0;padding-left:2px}
+.card li::before{content:"✓ ";color:color-mix(in srgb,var(--c) 38%,#14141f);font-weight:700}
+.card li b{font-family:var(--font-title);font-size:.78rem;text-transform:uppercase;
+  background:color-mix(in srgb,var(--c) 22%,white);color:var(--ink);border:1px solid var(--c);padding:1px 8px;border-radius:6px;margin-right:6px}
+.card ul.plain li::before{content:""}
+.hl{background:linear-gradient(transparent 55%,var(--highlight) 55%)}
+.code{display:inline-block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem;
+  background:#fff;border:1.5px dashed var(--c,var(--accent));border-radius:8px;padding:1px 8px;
+  margin:1px 0;word-break:break-word;max-width:100%;overflow-wrap:anywhere}
+pre.codeblock{--c:var(--c2);display:block;width:100%;max-width:100%;box-sizing:border-box;position:relative;
+  margin:36px 0 8px;padding:32px 28px 24px;background:#fff;min-height:6.5rem;
+  border:2px dashed var(--c);border-radius:var(--radius);overflow:visible;
+  font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem;line-height:1.6;
+  white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere}
+pre.codeblock[data-lang]::after{content:attr(data-lang);position:absolute;top:-14px;left:18px;
+  background:color-mix(in srgb,var(--c) 22%,white);color:var(--ink);border:1.5px solid var(--c);
+  font-family:var(--font-title);font-size:.78rem;letter-spacing:.05em;
+  padding:3px 14px;border-radius:6px;line-height:1.2;white-space:nowrap}
+pre.codeblock.good{--c:var(--c1)}
+pre.codeblock.bad{--c:var(--c6)}
+.k{color:color-mix(in srgb,var(--c4) 42%,#14141f);font-weight:700}
+.st{color:color-mix(in srgb,var(--c) 42%,#14141f)}
+.cm{color:#4a4a58;font-style:italic}
+.cloud{display:inline-block;padding:8px 16px;border:2px dashed var(--accent);
+  border-radius:40px;background:#fff;font-family:var(--font-hand);font-size:1.15rem;margin:4px 4px 0 0}
+.note{border:2px solid var(--accent);border-radius:var(--radius);
+  background:#fff;padding:12px 16px;margin-top:18px;max-width:100%;box-sizing:border-box}
+.note ul{list-style:none;padding:0;margin:6px 0 0}
+.note li::before{content:"♥ ";color:color-mix(in srgb,var(--accent) 45%,#14141f)}
+.tip{--c:var(--c3);border:2px dashed var(--c);border-radius:var(--radius);
+  background:color-mix(in srgb,var(--c) 6%,white);padding:10px 16px;margin-top:18px;max-width:100%;box-sizing:border-box}
+.tip strong{font-family:var(--font-title);color:color-mix(in srgb,var(--c) 38%,#14141f)}
+.rule{--c:var(--c4);border:2px solid var(--c);border-radius:var(--radius);
+  background:color-mix(in srgb,var(--c) 6%,white);padding:10px 16px;margin-top:18px;max-width:100%;box-sizing:border-box}
+.rule strong{font-family:var(--font-title);color:color-mix(in srgb,var(--c) 38%,#14141f)}
+hr{border:0;border-top:2px dashed var(--accent);opacity:.5;margin:20px 0 4px}
+.banner{margin-top:20px;padding:10px;text-align:center;background:var(--accent-soft);
+  border:2px solid var(--accent);font-family:var(--font-title);
+  text-transform:uppercase;letter-spacing:.04em}
+.pageno{position:absolute;bottom:16px;left:0;right:0;text-align:center;
+  font-family:var(--font-hand);font-size:1.1rem;color:color-mix(in srgb,var(--ink) 72%,white)}
+a.link{color:var(--link);font-weight:700;text-decoration:underline wavy var(--link);
+  text-underline-offset:3px;word-break:break-all}
+.lead{margin:16px 0 0}
+.cap{font-family:var(--font-hand);font-size:1.15rem;margin:4px 0 0}
+.ico{font-size:1.2rem;margin-right:4px}
+
+/* ---- A11y abbreviation ---- */
+.abbr{display:flex;justify-content:center;align-items:flex-start;gap:4px;margin:16px 0 0;
+  font-family:ui-monospace,Menlo,Consolas,monospace;flex-wrap:wrap}
+.abbr div{text-align:center}
+.abbr b{display:grid;place-items:center;width:34px;height:40px;border:2px solid var(--ink);background:#fff;font-size:1.1rem}
+.abbr i{display:block;margin-top:2px;font-style:normal;font-family:var(--font-hand);font-size:1.1rem;opacity:.75}
+.abbr .edge b{background:var(--accent-soft);border-color:var(--accent);font-size:1.3rem;font-weight:700}
+.abbr .mid b{background:color-mix(in srgb,var(--c2) 18%,white)}
+.brace{text-align:center;font-family:var(--font-hand);font-size:1.25rem;margin:4px 0 0}
+.brace::before{content:"⏟";display:block;font-size:2rem;line-height:.6;color:var(--accent)}
+
+/* ---- Law matrix ---- */
+.matrix{display:grid;grid-template-columns:minmax(0,110px) minmax(0,1fr) minmax(0,1fr);gap:6px;margin-top:18px;text-align:center}
+.matrix > div{min-width:0;padding:10px 8px;border-radius:12px;border:2px solid var(--ink);background:#fff;
+  overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}
+.matrix .h{background:var(--accent-soft);border-color:var(--accent);font-family:var(--font-title);font-size:.85rem;line-height:1.2}
+.matrix .r{font-family:var(--font-title);font-size:.9rem;background:color-mix(in srgb,var(--c2) 15%,white);border-color:var(--c2)}
+.matrix .pub{background:color-mix(in srgb,var(--c1) 18%,white);border-color:var(--c1)}
+.matrix .priv{background:color-mix(in srgb,var(--c3) 18%,white);border-color:var(--c3)}
+.matrix strong{display:block;font-family:var(--font-title);font-size:1.05rem}
+.matrix small{display:block;font-family:var(--font-hand);font-size:1rem;line-height:1.2;color:color-mix(in srgb,var(--ink) 88%,white)}
+
+/* ---- Diagramm ---- */
+.diagram{width:100%;height:auto;margin-top:10px}
+.diagram text{font-family:var(--font-hand);font-size:20px;fill:var(--ink)}
+.diagram .t{font-family:var(--font-title);font-size:17px}
+
+/* ---- WCAG-Treppe ---- */
+.steps{display:flex;align-items:stretch;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:18px}
+.steps div{flex:1 1 140px;max-width:210px;min-width:0;text-align:center;padding:10px 8px;border:2px solid var(--ink);border-radius:12px 12px 0 0;
+  display:flex;flex-direction:column;justify-content:flex-end;overflow-wrap:anywhere}
+.steps strong{display:block;font-family:var(--font-title);font-size:1.6rem}
+.steps span{font-family:var(--font-hand);font-size:1.1rem;line-height:1.25}
+.steps .a{min-height:100px;background:color-mix(in srgb,var(--c1) 30%,white)}
+.steps .aa{min-height:140px;background:color-mix(in srgb,var(--c3) 35%,white);border-width:3px}
+.steps .aaa{min-height:180px;background:color-mix(in srgb,var(--c4) 30%,white)}
+.stepsnote{text-align:center;font-family:var(--font-hand);font-size:1.15rem;margin-top:14px}
+
+/* ---- Keyboard / Focus / Contrast ---- */
+.demo{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin-top:10px;
+  font-family:var(--font-hand);font-size:1.15rem}
+.btn{position:relative;font-family:var(--font-body);font-size:1rem;padding:6px 16px;border:2px solid var(--ink);
+  border-radius:10px;background:#fff;color:var(--ink);display:inline-block}
+.btn .n{position:absolute;top:-12px;left:-10px;width:22px;height:22px;display:grid;place-items:center;
+  border-radius:50%;background:var(--accent);color:#fff;font-size:.8rem;font-family:var(--font-title)}
+.btn.ring{outline:3px solid var(--accent);outline-offset:3px}
+.demo .focus-ex{text-align:center;padding:8px 4px 0}
+.demo .focus-ex .btn{margin-bottom:10px}
+.keys{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem;border:2px solid var(--ink);
+  border-bottom-width:4px;border-radius:6px;padding:1px 8px;background:#fff}
+.arrow{font-size:1.3rem;color:color-mix(in srgb,var(--accent) 45%,#14141f);font-weight:700}
+.swatch{padding:8px 14px;border-radius:10px;border:1.5px solid #00000022;font-family:var(--font-body);font-size:1rem;text-align:center}
+.swatch small{display:block;font-family:var(--font-hand);font-size:1.05rem;color:var(--ink)}
+.swatch.ok1{background:#fff;color:#2b2b3a}
+.swatch.ok2{background:#fff;color:#767676}
+.swatch.no{background:#fff;color:#aaaaaa}
+.verdict{display:block;font-family:var(--font-title);font-size:.8rem;margin-top:2px}
+
+/* ---- Heading trees ---- */
+.tree{margin-top:10px}
+.tree div{margin:4px 0;padding:2px 10px;border-radius:8px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8rem;border:1.5px solid var(--c)}
+.tree .l2{margin-left:22px}
+.tree .l3{margin-left:44px}
+.tree .l4{margin-left:66px}
+
+/* ---- Automatic bar ---- */
+.meter{margin-top:16px}
+.meter .bar{height:34px;border:2px solid var(--ink);border-radius:20px;background:#fff;overflow:hidden;display:flex}
+.meter .auto{width:35%;background:color-mix(in srgb,var(--c3) 50%,white);border-right:2px solid var(--ink);
+  display:grid;place-items:center;font-family:var(--font-title);font-size:.85rem}
+.meter .man{flex:1;background:color-mix(in srgb,var(--c1) 35%,white);display:grid;place-items:center;
+  font-family:var(--font-title);font-size:.85rem}
+.meter p{margin:4px 0 0;font-family:var(--font-hand);font-size:1.15rem;text-align:center}
+
+/* ---- Checkliste ---- */
+.check{list-style:none;padding:0;margin:0}
+.check li{margin:8px 0;padding-left:34px;position:relative}
+.check li::before{content:"";position:absolute;left:0;top:2px;width:22px;height:22px;
+  border:2.5px solid var(--accent);border-radius:6px;background:#fff}
+.check li b{font-family:var(--font-title)}
+/* === Ornements SVG (carnet, crayons, étoiles...) === */
+.sheet{position:relative}
+nav.crumb{font-family:var(--font-hand);font-size:1.15rem;margin:10px 0 0}
+nav.crumb a{color:var(--link);text-decoration:underline;text-decoration-color:var(--link);text-underline-offset:3px}
+nav.crumb a:hover{text-decoration-thickness:2px}
+.orn{position:absolute;top:16px;display:flex;gap:2px;align-items:flex-start;pointer-events:none}
+.orn.tl{left:18px}
+.orn.tr{right:18px}
+.orn svg{display:block;overflow:visible}
+.orn .big{width:78px;height:88px}
+.orn .bulb{width:38px;height:46px;margin-top:6px}
+.orn .star{width:26px;height:26px}
+.orn .heart{width:28px;height:28px;margin-top:10px}
+.sheet > h1,
+.sheet:not(:has(> h1)) > h2:first-of-type{padding:0 92px;text-align:center;box-sizing:border-box}
+@media (max-width:700px){
+  .grid:not(.one):not(.three){grid-template-columns:1fr}
+  .matrix{grid-template-columns:minmax(0,72px) minmax(0,1fr) minmax(0,1fr);font-size:.95rem}
+}
+@media (max-width:640px){body{padding:10px}.orn{display:none}.sheet{padding:22px 14px 40px;overflow-x:clip}.sheet > h1,.sheet:not(:has(> h1)) > h2:first-of-type{padding:0}}
+@media print{
+  @page{size:A4;margin:10mm}
+  body{background:#fff;padding:0}
+  .sheet{box-shadow:none;margin:0;min-height:auto;break-after:page;border-radius:0}
+  .sheet:last-of-type{break-after:auto}
+  .card,.note,.tip,.rule,pre,.matrix,.steps,.meter,.diagram{break-inside:avoid}
+}
+
+/* === a11y === */
+a{color:var(--link)}
+a:hover{color:var(--link);text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+a:focus:not(:focus-visible){outline:none}
+.skip-link{position:absolute;top:0;left:0;transform:translateY(-120%);
+  background:var(--paper);color:var(--link);padding:10px 16px;border:2px solid var(--link);
+  border-radius:8px;font-family:var(--font-title);font-weight:700;text-decoration:underline;z-index:100}
+.skip-link:focus,.skip-link:focus-visible{transform:translateY(0);outline:3px solid var(--link);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+
+
+
+
+
+
+
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+
+<!-- ============ PAGE 1 ============ -->
+<main id="main" class="sheet" tabindex="-1">
+  <div class="orn tl" aria-hidden="true"><svg class="big" viewBox="0 0 80 90" aria-hidden="true">
+  <g transform="rotate(-8 40 48)">
+    <rect x="16" y="10" width="52" height="68" rx="7" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.5"/>
+    <rect x="28" y="24" width="30" height="16" rx="3" style="fill:#fff;stroke:var(--ink);stroke-width:2"/>
+    <path d="M43 36c-4-3-6-5-6-7a3 3 0 0 1 6-.8 3 3 0 0 1 6 .8c0 2-2 4-6 7z" style="fill:var(--accent)"/>
+    <g style="fill:#fff;stroke:var(--ink);stroke-width:2.2">
+      <circle cx="16" cy="22" r="3.6"/><circle cx="16" cy="34" r="3.6"/><circle cx="16" cy="46" r="3.6"/>
+      <circle cx="16" cy="58" r="3.6"/><circle cx="16" cy="70" r="3.6"/>
+    </g>
+  </g>
+  <path d="M70 4l2.2 4.8 5.2.6-3.9 3.5 1.1 5.1L70 15.4l-4.6 2.6 1.1-5.1-3.9-3.5 5.2-.6z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round"/>
+</svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="big" viewBox="0 0 80 90" aria-hidden="true">
+  <g style="stroke:var(--ink);stroke-width:2;stroke-linejoin:round">
+    <g transform="rotate(-16 28 52)"><rect x="23" y="8" width="9" height="44" style="fill:var(--c3)"/><path d="M23 8L27.5-2 32 8z" style="fill:#f6dcc0"/></g>
+    <g transform="rotate(4 42 52)"><rect x="38" y="4" width="9" height="48" style="fill:var(--accent)"/><path d="M38 4L42.5-6 47 4z" style="fill:#f6dcc0"/></g>
+    <g transform="rotate(20 54 52)"><rect x="50" y="10" width="9" height="42" style="fill:var(--c4)"/><path d="M50 10L54.5 0 59 10z" style="fill:#f6dcc0"/></g>
+    <path d="M14 46h52l-5 36a5 5 0 0 1-5 4H24a5 5 0 0 1-5-4z" style="fill:var(--c5)"/>
+  </g>
+  <path d="M40 70c-3-2.4-4.6-4-4.6-5.6a2.3 2.3 0 0 1 4.6-.6 2.3 2.3 0 0 1 4.6.6c0 1.6-1.6 3.2-4.6 5.6z" style="fill:#fff"/>
+</svg></div>
+  <h1>Accessibility (A11y)</h1>
+  <p style="text-align:center"><span class="tag">What is it &amp; who is affected?</span></p>
+
+  <nav class="crumb" aria-label="Breadcrumb"><a href="../../">Home</a> <span aria-hidden="true">›</span> <a href="../">English</a> <span aria-hidden="true">›</span> <a href="index.html">WEB</a> <span aria-hidden="true">›</span> <span aria-current="page">Accessibility (A11y)</span></nav>
+
+<section class="grid one">
+    <article class="card" style="--c:var(--c1)">
+      <h2><span class="num">1</span>What is accessibility?</h2>
+      <ul>
+        <li>Websites, apps, and digital content can be used <span class="hl">by everyone equally</span>.</li>
+        <li>Regardless of <span class="hl">physical or technical limitations</span>.</li>
+      </ul>
+    </article>
+  </section>
+
+  <h2>Why “A11y”?</h2>
+  <div class="abbr" role="img" aria-label="Accessibility: A, then 11 letters, then y">
+    <div class="edge"><b>A</b><i>&nbsp;</i></div>
+    <div class="mid"><b>c</b><i>1</i></div><div class="mid"><b>c</b><i>2</i></div><div class="mid"><b>e</b><i>3</i></div>
+    <div class="mid"><b>s</b><i>4</i></div><div class="mid"><b>s</b><i>5</i></div><div class="mid"><b>i</b><i>6</i></div>
+    <div class="mid"><b>b</b><i>7</i></div><div class="mid"><b>i</b><i>8</i></div><div class="mid"><b>l</b><i>9</i></div>
+    <div class="mid"><b>i</b><i>10</i></div><div class="mid"><b>t</b><i>11</i></div>
+    <div class="edge"><b>y</b><i>&nbsp;</i></div>
+  </div>
+  <p class="brace">between the first “A” and the last “y” there are 11 letters</p>
+
+  <hr>
+  <h2>Who is affected?</h2>
+  <section class="grid">
+    <article class="card" style="--c:var(--c2)">
+      <h2><span class="ico">👁️</span>People with visual impairments &amp; blind people</h2>
+      <ul>
+        <li>Use a <span class="hl">screen reader</span></li>
+        <li>Use <span class="hl">braille displays</span></li>
+        <li>Zoom text a lot</li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--c3)">
+      <h2><span class="ico">⌨️</span>Motor limitations</h2>
+      <ul>
+        <li>Often <span class="hl">cannot use a mouse</span></li>
+        <li>Need <span class="hl">keyboard control</span> or <span class="hl">voice input</span></li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--c4)">
+      <h2><span class="ico">👂</span>Deaf &amp; hard-of-hearing people</h2>
+      <ul>
+        <li>Need <span class="hl">captions</span> or <span class="hl">transcripts</span> for audio and video</li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--c5)">
+      <h2><span class="ico">🧠</span>Cognitive limitations</h2>
+      <ul>
+        <li>Benefit from <span class="hl">plain language</span></li>
+        <li>Logical structure and clear menus help</li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="grid one">
+    <article class="card" style="--c:var(--c6)">
+      <h2><span class="ico">☀️</span>Temporary or situational limitations</h2>
+      <p class="sub">Anyone can be affected — even briefly</p>
+      <div class="demo">
+        <span class="cloud">Broken arm</span><span class="arrow">→</span><span>no mouse</span>
+        <span style="width:24px"></span>
+        <span class="cloud">Sunlight on the phone</span><span class="arrow">→</span><span>poor contrast</span>
+      </div>
+    </article>
+  </section>
+  <div class="pageno">Page 1 / 8</div>
+</main>
+
+<!-- ============ PAGE 2 ============ -->
+<section class="sheet" aria-label="Page 2">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <h2>Law: DE &amp; AT</h2>
+  <p style="text-align:center"><span class="tag">1. Germany and Austria overview</span></p>
+
+  <p class="lead">Each country has <span class="hl">a law for the public sector</span> and <span class="hl">a separate one for private business</span>:</p>
+
+  <div class="matrix" role="group" aria-label="Laws overview">
+    <div></div>
+    <div class="h">Public sector</div>
+    <div class="h">Private&shy; sector</div>
+    <div class="r">Deutsch&shy;land</div>
+    <div class="pub"><strong>BITV 2.0</strong><small>Accessible information technology regulation</small></div>
+    <div class="priv"><strong>BFSG</strong><small>Accessibility strengthening act</small></div>
+    <div class="r">Austria</div>
+    <div class="pub"><strong>WZG</strong><small>Web accessibility act</small></div>
+    <div class="priv"><strong>BaFG</strong><small>Accessibility act</small></div>
+  </div>
+  <p class="cap" style="text-align:center">In Austria, <span class="code">BGStG</span> also protects against discrimination in general.</p>
+
+  <section class="grid">
+    <article class="card" style="--c:var(--c1)">
+      <h2><span class="num">1</span>Germany: BITV 2.0</h2>
+      <p class="sub">The main rules</p>
+      <ul>
+        <li><b>Applies to</b> federal public bodies (e.g. federal ministries, agencies, federal universities). State bodies have their own nearly identical state BITV rules.</li>
+        <li><b>Content</b> Websites, apps, and e-government must be accessible. Technical standard: <span class="code">EN 301 549</span> (based on WCAG).</li>
+        <li><b>Not for</b> regular companies — private business (online shops, e-commerce, services) follows the <span class="hl">BFSG</span>.</li>
+      </ul>
+    </article>
+
+    <article class="card" style="--c:var(--c3)">
+      <h2><span class="num">2</span>Austria: WZG</h2>
+      <p class="sub">The public-sector counterpart</p>
+      <ul>
+        <li><b>Applies to</b> all public bodies of <span class="hl">federal, state, and local governments</span>: websites and mobile apps.</li>
+        <li><b>Background</b> Implements the EU web accessibility directive in Austrian law.</li>
+        <li><b>Not for</b> companies — the <span class="hl">BaFG</span> covers digital services, web shops, and e-commerce. <span class="hl">BGStG</span> also protects against discrimination.</li>
+      </ul>
+    </article>
+  </section>
+  <div class="pageno">Page 2 / 8</div>
+</section>
+
+<!-- ============ PAGE 3 ============ -->
+<section class="sheet" aria-label="Page 3">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <h2>The common ground</h2>
+  <p style="text-align:center"><span class="tag">3. EU &amp; WCAG</span></p>
+
+  <p class="lead">Germany and Austria have their own laws, but all build on the <span class="hl">same foundation</span>:</p>
+
+  <svg class="diagram" viewBox="0 0 700 270" role="img" aria-label="EU directive 2016/2102 leads to BITV and WZG; both require WCAG level AA">
+    <defs>
+      <marker id="arr2" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" fill="#e8639a"/>
+      </marker>
+    </defs>
+    <g stroke="#e8639a" stroke-width="2.5" fill="none" marker-end="url(#arr2)">
+      <line x1="290" y1="62" x2="200" y2="102"/>
+      <line x1="410" y1="62" x2="500" y2="102"/>
+      <line x1="200" y1="154" x2="290" y2="196"/>
+      <line x1="500" y1="154" x2="410" y2="196"/>
+    </g>
+    <rect x="190" y="10" width="320" height="52" rx="14" fill="#cfe2fb" stroke="#6fa8e8" stroke-width="2.5"/>
+    <text class="t" x="350" y="32" text-anchor="middle">EU directive 2016/2102</text>
+    <text x="350" y="53" text-anchor="middle">both countries implement it</text>
+    <rect x="40" y="102" width="320" height="52" rx="14" fill="#fff" stroke="#7bc47f" stroke-width="2.5"/>
+    <text class="t" x="200" y="125" text-anchor="middle">BITV 2.0</text>
+    <text x="200" y="145" text-anchor="middle">Germany</text>
+    <rect x="340" y="102" width="320" height="52" rx="14" fill="#fff" stroke="#f2a65a" stroke-width="2.5"/>
+    <text class="t" x="500" y="125" text-anchor="middle">WZG</text>
+    <text x="500" y="145" text-anchor="middle">Austria</text>
+    <rect x="190" y="196" width="320" height="58" rx="14" fill="#fbd3e4" stroke="#e8639a" stroke-width="2.5"/>
+    <text class="t" x="350" y="220" text-anchor="middle">WCAG — at least level AA</text>
+    <text x="350" y="242" text-anchor="middle">international guidelines</text>
+  </svg>
+
+  <section class="grid">
+    <article class="card" style="--c:var(--c2)">
+      <h2><span class="num">1</span>The EU directive</h2>
+      <ul><li>Both countries implement the <span class="hl">same European rules</span> (directive 2016/2102).</li></ul>
+    </article>
+    <article class="card" style="--c:var(--c4)">
+      <h2><span class="num">2</span>The standard</h2>
+      <ul><li>BITV and WZG require following the international <span class="hl">WCAG guidelines</span> (at least conformance level AA).</li></ul>
+    </article>
+  </section>
+
+  <hr>
+  <h3>2. Private sector: the European Accessibility Act</h3>
+  <p class="cap">EU rules for digital products and services</p>
+  <div class="rule">
+    <strong>Important:</strong> Digital accessibility is no longer <span class="hl">optional</span> — it is required by law.
+  </div>
+
+  <section class="grid">
+    <article class="card" style="--c:var(--c1)">
+      <h2>What is the EAA?</h2>
+      <p class="sub">European Accessibility Act</p>
+      <ul><li>EU directive: many digital products and services must be accessible. Member states implement it in <span class="hl">national law</span>.</li></ul>
+    </article>
+    <article class="card" style="--c:var(--c3)">
+      <h2>Who is affected?</h2>
+      <ul>
+        <li>Especially <span class="hl">private business</span></li>
+        <li>Online shops, e-commerce, e-books, banking apps, digital services</li>
+      </ul>
+    </article>
+  </section>
+  <div class="demo" style="margin-top:14px">
+    <span class="cloud">Non-compliance</span><span class="arrow">→</span>
+    <span class="cloud">Warnings from associations</span><span class="arrow">or</span>
+    <span class="cloud">Fines from market authorities</span>
+  </div>
+  <div class="pageno">Page 3 / 8</div>
+</section>
+
+<!-- ============ PAGE 4 ============ -->
+<section class="sheet" aria-label="Page 4">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <h2>WCAG</h2>
+  <p style="text-align:center"><span class="tag">3. The official standard</span></p>
+
+  <p class="lead">The internationally recognized guide for accessible web content comes from the <span class="hl">World Wide Web Consortium (W3C)</span>.</p>
+
+  <section class="grid one">
+    <article class="card" style="--c:var(--c2)">
+      <h2><span class="num">1</span>The WCAG</h2>
+      <p class="sub">Web Content Accessibility Guidelines</p>
+      <ul><li>A detailed <span class="hl">list of criteria</span> with technical and design requirements.</li></ul>
+    </article>
+  </section>
+
+  <h3>The three conformance levels</h3>
+  <div class="steps" role="img" aria-label="Steps with three levels: A minimum, AA standard, AAA highest level">
+    <div class="a"><strong>A</strong><span>Minimum</span></div>
+    <div class="aa"><strong>AA</strong><span>Standard for most laws</span></div>
+    <div class="aaa"><strong>AAA</strong><span>Highest level</span></div>
+  </div>
+  <p class="stepsnote">★ Goal in practice: at least <span class="hl">AA</span></p>
+
+  <section class="grid one">
+    <article class="card" style="--c:var(--c5)">
+      <h2><span class="num">2</span>Official resource</h2>
+      <ul>
+        <li>The full list of criteria is on the <span class="hl">W3C Web Accessibility Initiative</span> site.</li>
+        <li><a class="link" href="https://www.w3.org/WAI/" target="_blank" rel="noopener noreferrer">w3.org/WAI<span class="sr-only"> (opens in a new tab)</span></a></li>
+      </ul>
+    </article>
+  </section>
+
+  <div class="note">
+    <strong>Remember:</strong>
+    <ul>
+      <li>EU directive → national laws → WCAG as technical standard</li>
+      <li>Level AA is the usual minimum</li>
+      <li>Laws differ for public sector and private business</li>
+    </ul>
+  </div>
+  <div class="pageno">Page 4 / 8</div>
+</section>
+
+<!-- ============ PAGE 5 ============ -->
+<section class="sheet" aria-label="Page 5">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <h2>Checklist (1/2)</h2>
+  <p style="text-align:center"><span class="tag">4. What must be tested?</span></p>
+
+  <p class="lead">When you check a website, a <span class="hl">fixed checklist</span> of technical and content criteria is reviewed:</p>
+
+  <section class="grid one">
+    <article class="card" style="--c:var(--c1)">
+      <h2><span class="num">1</span>Keyboard navigation</h2>
+      <p class="sub">Can you use the whole site without the mouse?</p>
+      <div class="demo">
+        <span class="keys">Tab</span><span>= forward</span>
+        <span style="width:16px"></span>
+        <span class="keys">Shift + Tab</span><span>= backward</span>
+      </div>
+      <div class="demo" style="margin-top:18px">
+        <span class="btn"><span class="n">1</span>Start</span><span class="arrow">→</span>
+        <span class="btn"><span class="n">2</span>Products</span><span class="arrow">→</span>
+        <span class="btn"><span class="n">3</span>Contact</span>
+      </div>
+    </article>
+
+    <article class="card" style="--c:var(--c3)">
+      <h2><span class="num">2</span>Focus indicator</h2>
+      <p class="sub">Is there a clear outline on every interactive element?</p>
+      <div class="demo" style="gap:30px;margin-top:16px">
+        <div class="focus-ex"><span class="btn ring">Submit</span><br><span style="color:var(--c1)">✓ Focus visible</span></div>
+        <div class="focus-ex"><span class="btn">Submit</span><br><span style="color:var(--c6)">✗ Focus invisible</span></div>
+      </div>
+    </article>
+
+    <article class="card" style="--c:var(--c2)">
+      <h2><span class="num">3</span>Color contrast</h2>
+      <p class="sub">At least <span class="hl">4.5:1</span> for normal text</p>
+      <div class="demo" style="gap:14px">
+        <div class="swatch ok1">Easy to read<small>≈ 14:1 <span class="verdict" style="color:var(--c1)">✓</span></small></div>
+        <div class="swatch ok2 axe-exclude">Just enough<small>≈ 4.5:1 <span class="verdict" style="color:var(--c1)">✓</span></small></div>
+        <div class="swatch no axe-exclude">Too weak<small>≈ 2.3:1 <span class="verdict" style="color:var(--c6)">✗</span></small></div>
+      </div>
+      <p class="cap" style="text-align:center">Example values for illustration</p>
+    </article>
+  </section>
+  <div class="pageno">Page 5 / 8</div>
+</section>
+
+<!-- ============ PAGE 6 ============ -->
+<section class="sheet" aria-label="Page 6">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <h2>Checklist (2/2)</h2>
+  <p style="text-align:center"><span class="tag">4. What must be tested?</span></p>
+
+  <section class="grid one">
+    <article class="card" style="--c:var(--c4)">
+      <h2><span class="num">4</span>Alternative text (alt)</h2>
+      <p class="sub">Do all informative images have a meaningful description?</p>
+      <pre class="codeblock good" data-lang="✓ good">&lt;img src="team.jpg" alt=<span class="st">"Three colleagues planning at a whiteboard"</span>&gt;</pre>
+      <pre class="codeblock bad" data-lang="✗ bad">&lt;img src="IMG_4837.jpg"&gt;   <span class="cm">&lt;!-- alt missing --&gt;</span></pre>
+    </article>
+
+    <article class="card" style="--c:var(--c5)">
+      <h2><span class="num">5</span>Heading hierarchy</h2>
+      <p class="sub">Logical from h1 to h6 — no skipped levels</p>
+      <div class="grid" style="margin-top:6px;gap:14px">
+        <div class="tree" style="--c:var(--c1)">
+          <strong style="font-family:var(--font-title);color:var(--c1)">✓ good</strong>
+          <div>&lt;h1&gt; Title</div>
+          <div class="l2">&lt;h2&gt; Section</div>
+          <div class="l3">&lt;h3&gt; Subsection</div>
+          <div class="l2">&lt;h2&gt; Section</div>
+        </div>
+        <div class="tree" style="--c:var(--c6)">
+          <strong style="font-family:var(--font-title);color:var(--c6)">✗ bad</strong>
+          <div>&lt;h1&gt; Title</div>
+          <div class="l4">&lt;h4&gt; Skip!</div>
+          <div class="l2">&lt;h2&gt; Section</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" style="--c:var(--c6)">
+      <h2><span class="num">6</span>Form labels</h2>
+      <p class="sub">Each input is linked to a &lt;label&gt;</p>
+      <pre class="codeblock good" data-lang="✓ good">&lt;label for=<span class="st">"search"</span>&gt;Search&lt;/label&gt;
+&lt;input id=<span class="st">"search"</span> type=<span class="st">"search"</span>&gt;</pre>
+    </article>
+
+    <article class="card" style="--c:var(--c2)">
+      <h2><span class="num">7</span>Language</h2>
+      <p class="sub">Main language is in the &lt;html&gt; tag</p>
+      <pre class="codeblock good" data-lang="✓ good">&lt;html lang=<span class="st">"en"</span>&gt;   <span class="cm">&lt;!-- en = English --&gt;</span></pre>
+    </article>
+  </section>
+
+  <p class="cap" style="text-align:center">… and more.</p>
+  <div class="pageno">Page 6 / 8</div>
+</section>
+
+<!-- ============ PAGE 7 ============ -->
+<section class="sheet" aria-label="Page 7">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <h2>Testing tools</h2>
+  <p style="text-align:center"><span class="tag">5. Tool list</span></p>
+
+  <p class="lead">Automatic tools find about <span class="hl">30 to 40%</span> of barriers. They are a good start but <span class="hl">never replace manual testing</span>.</p>
+
+  <div class="meter" role="img" aria-label="Automatic tools find about 30 to 40 percent; the rest needs manual testing">
+    <div class="bar">
+      <div class="auto">≈ 30–40 %</div>
+      <div class="man">Rest: only found manually</div>
+    </div>
+    <p>↑ What automatic tools find</p>
+  </div>
+
+  <h3>Common tools</h3>
+  <section class="grid">
+    <article class="card" style="--c:var(--c1)">
+      <h2><span class="num">1</span>WAVE</h2>
+      <p class="sub">Web Accessibility Evaluation Tool</p>
+      <ul><li>Popular <span class="hl">browser extension</span>.</li><li>Marks errors, warnings, and contrast issues <span class="hl">color-coded on the page</span>.</li></ul>
+    </article>
+    <article class="card" style="--c:var(--c2)">
+      <h2><span class="num">2</span>Accessibility Insights</h2>
+      <p class="sub">by Microsoft</p>
+      <ul><li><span class="hl">Free</span>, with automated and guided manual checks.</li><li>Especially helpful for <span class="hl">keyboard and focus analysis</span>.</li></ul>
+    </article>
+    <article class="card" style="--c:var(--c3)">
+      <h2><span class="num">3</span>Lighthouse</h2>
+      <p class="sub">Built into Google Chrome</p>
+      <ul><li>Developer tool with a <span class="hl">quick accessibility check</span>.</li></ul>
+    </article>
+    <article class="card" style="--c:var(--c4)">
+      <h2><span class="num">4</span>Pa11y</h2>
+      <p class="sub">For the command line</p>
+      <ul><li>Builds accessibility <span class="hl">into the code workflow</span>.</li></ul>
+    </article>
+  </section>
+
+  <section class="grid one">
+    <article class="card" style="--c:var(--c6)">
+      <h2><span class="num">5</span>Screen reader</h2>
+      <p class="sub">NVDA (Windows) · VoiceOver (Mac)</p>
+      <ul><li>The <span class="hl">essential software</span>: test the site once <span class="hl">blind using only screen output</span>.</li></ul>
+    </article>
+  </section>
+  <div class="pageno">Page 7 / 8</div>
+</section>
+
+<!-- ============ PAGE 8 ============ -->
+<section class="sheet" aria-label="Page 8">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <h2>Checklist &amp; wrap-up</h2>
+  <p style="text-align:center"><span class="tag">To check off</span></p>
+
+  <section class="grid one">
+    <article class="card" style="--c:var(--c5)">
+      <h2>My accessibility check</h2>
+      <ul class="check">
+        <li><b>Keyboard</b> – everything reachable with Tab / Shift + Tab?</li>
+        <li><b>Focus</b> – clear outline on every element?</li>
+        <li><b>Contrast</b> – at least 4.5:1 for normal text?</li>
+        <li><b>alt text</b> – all informative images described?</li>
+        <li><b>Headings</b> – logical structure, no skipped levels?</li>
+        <li><b>Labels</b> – every input linked to &lt;label&gt;?</li>
+        <li><b>Language</b> – <span class="code">lang="en"</span> on the &lt;html&gt; tag?</li>
+        <li><b>Screen reader</b> – tested once without looking (NVDA / VoiceOver)?</li>
+      </ul>
+    </article>
+  </section>
+
+  <hr>
+  <p style="margin:12px 0 4px"><span class="tag">Summary</span></p>
+  <span class="cloud">A11y = access for all</span>
+  <span class="cloud">EU → DE / AT → WCAG</span>
+  <span class="cloud">Public: BITV · WZG</span>
+  <span class="cloud">Private: EAA → national laws</span>
+  <span class="cloud">Level AA</span>
+  <span class="cloud">Tools ≈ 30–40%, rest manual</span>
+
+  <div class="note">
+    <strong>Remember:</strong>
+    <ul>
+      <li>Accessibility affects many people — permanently, temporarily, or situationally</li>
+      <li>It is required by law, not voluntary</li>
+      <li>Automatic tools are never enough — test manually!</li>
+    </ul>
+  </div>
+
+  <div class="banner">For everyone · Follow WCAG · Always test</div>
+  <div class="pageno">Page 8 / 8</div>
+</section>
+
+</body>
+</html>
