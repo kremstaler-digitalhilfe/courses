@@ -117,7 +117,7 @@ hr{border:0;border-top:2px dashed var(--accent);opacity:.5;margin:18px 0 4px}
 /* ---- YAML Annotiert (Workflow / Event / Job / Steps) ---- */
 .yml-anno{--c:var(--c2);position:relative;margin:16px 0 8px;padding:18px 14px 14px;background:#fff;
   border:2.5px solid var(--c);border-radius:var(--radius);font-family:ui-monospace,Menlo,Consolas,monospace;
-  font-size:.78rem;line-height:1.45;color:var(--ink);max-width:100%;box-sizing:border-box;overflow-x:auto}
+  font-size:.78rem;line-height:1.45;color:var(--ink);max-width:100%;box-sizing:border-box;overflow:visible}
 .yml-anno .yml-lbl,.yml-box .yml-lbl{position:absolute;top:-11px;right:12px;z-index:1;
   font-family:var(--font-title);font-size:.72rem;font-weight:700;letter-spacing:.02em;
   padding:2px 10px;border-radius:6px;border:1.5px solid var(--c);background:#fff;
@@ -493,6 +493,7 @@ a:focus:not(:focus-visible){outline:none}
   <div class="tip">
     <strong>Tipp:</strong> Deine Website-URL sieht später so aus:
     <span class="code">https://&lt;benutzername&gt;.github.io/&lt;repo-name&gt;/</span>
+    Eine eigene Domain (eigene URL) geht auch – dafür brauchst du aber Extra-Schritte und ist <span class="hl">nicht kostenlos</span>.
   </div>
 
   <div class="pageno">Seite 5 / 11</div>
@@ -722,7 +723,7 @@ jobs:
       <ul>
         <li><span class="code">index.html</span> liegt direkt im Root</li>
         <li>Einfachste Variante für kleine Seiten</li>
-        <li>Achtung: Quellcode und Live-Dateien sind gemischt</li>
+        <li>Achtung: der ganze Repo-Inhalt geht online (auch <span class="code">README</span>, Notizen …)</li>
       </ul>
     </article>
     <article class="card" style="--c:var(--c5)">
@@ -731,7 +732,7 @@ jobs:
       <ul>
         <li>In <span lang="en">VS Code</span>: lege <span class="code">docs/index.html</span> an → commit &amp; push</li>
         <li>Auf <span lang="en">GitHub</span> unter <span lang="en">Pages</span>: Branch + Ordner <span class="code">/docs</span></li>
-        <li>Praxisnah: Code oben, Website im Unterordner</li>
+        <li>Praxisnah: Code im <span lang="en">Root</span>, Website im Unterordner <span class="code">docs/</span></li>
       </ul>
     </article>
   </section>
