@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tips · Wo ist was? · Web-PM Projektwoche</title>
+<link rel="icon" href="../../favicon.png" type="image/png" sizes="32x32">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Patrick+Hand&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* === THEME : seul bloc à modifier === */
+  --paper:#fffdfa; --grid:#ebe6ee; --ink:#2b2b3a; --page:#f3eef2;
+  --accent:#d44d86; --link:#0B3D91; --accent-soft:#fce4ef; --highlight:#ffe566;
+  --c1:#5faf64; --c2:#5a96d4; --c3:#e0923f;
+  --c4:#9b6fd0; --c5:#3aa89e; --c6:#e06f90;
+  --font-title:'Fredoka',sans-serif;
+  --font-body:'Patrick Hand',sans-serif;
+  --font-hand:'Caveat',cursive;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:var(--page);color:var(--ink);
+  font-family:var(--font-body);font-size:18px;line-height:1.4;max-width:100%;overflow-x:clip}
+.sheet{position:relative;width:100%;max-width:min(794px,100%);min-height:1050px;margin:0 auto 24px;padding:32px 28px 52px;border-radius:6px;box-sizing:border-box;
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),
+                   linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;box-shadow:0 6px 24px #0002}
+h1{font-family:var(--font-title);font-size:2.1rem;text-align:center;margin:0 0 6px;padding:0 92px}
+h1::after{content:"";display:block;height:6px;width:60%;margin:8px auto 0;
+  background:var(--accent);border-radius:6px;opacity:.7}
+h2{font-family:var(--font-title);font-size:1.25rem;margin:20px 0 4px}
+h3{font-family:var(--font-title);font-size:1.15rem;margin:18px 0 4px;display:inline-block;
+  background:var(--accent-soft);padding:3px 14px;border-radius:8px}
+.tag{display:inline-block;background:var(--accent-soft);padding:4px 14px;
+  border-radius:8px;font-family:var(--font-title);font-size:.95rem}
+nav.crumb{font-family:var(--font-hand);font-size:1.15rem;margin:10px 0 0;text-align:center}
+nav.crumb a{color:var(--link);text-decoration:underline;text-underline-offset:3px}
+nav.crumb a:hover{text-decoration-thickness:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:14px}
+.grid.one{grid-template-columns:1fr}
+.card{--c:var(--c1);position:relative;border:2px solid var(--c);border-radius:var(--radius);
+  padding:14px 16px;background:color-mix(in srgb,var(--c) 5%,white);overflow-wrap:anywhere;max-width:100%;min-width:0}
+.card::before{content:"";position:absolute;top:-9px;right:18px;width:54px;height:16px;
+  background:color-mix(in srgb,var(--c) 45%,white);opacity:.8;transform:rotate(4deg);border-radius:2px}
+.card h2,.card h3{margin:0 0 4px;font-family:var(--font-title);font-size:1.05rem;background:none;padding:0;display:block}
+.card .sub{font-family:var(--font-hand);font-size:1.15rem;color:color-mix(in srgb,var(--c) 38%,#14141f);margin:0 0 8px;overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}
+.num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;padding:0;border-radius:50%;box-sizing:border-box;font-family:var(--font-title);font-size:.82rem;font-weight:700;line-height:1;letter-spacing:0;text-align:center;background:color-mix(in srgb,var(--c) 18%,white);color:var(--ink);border:2px solid var(--c);margin-right:6px}
+.card ul{list-style:none;padding:0;margin:0}
+.card li{margin:6px 0}
+.card li::before{content:"✓ ";color:color-mix(in srgb,var(--c) 38%,#14141f);font-weight:700}
+.card ol{padding-left:22px;margin:0}
+.card ol li{margin:6px 0}
+.card ol li::before{content:none}
+.hl{background:linear-gradient(transparent 55%,var(--highlight) 55%)}
+.code{display:inline-block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem;
+  background:#fff;border:1.5px dashed var(--c,var(--accent));border-radius:8px;padding:1px 8px;max-width:100%;overflow-wrap:anywhere}
+pre.codeblock{--c:var(--c2);display:block;width:100%;max-width:100%;box-sizing:border-box;position:relative;
+  margin:36px 0 8px;padding:32px 28px 24px;background:#fff;min-height:6.5rem;
+  border:2px dashed var(--c);border-radius:var(--radius);overflow:visible;
+  font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem;line-height:1.6;
+  white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere}
+pre.codeblock[data-lang]::after{content:attr(data-lang);position:absolute;top:-14px;left:18px;
+  background:color-mix(in srgb,var(--c) 22%,white);color:var(--ink);border:1.5px solid var(--c);
+  font-family:var(--font-title);font-size:.78rem;letter-spacing:.05em;
+  padding:3px 14px;border-radius:6px;line-height:1.2;white-space:nowrap}
+pre.codeblock .copy-btn{position:absolute;top:8px;right:10px;z-index:1;
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:var(--font-title);font-size:.75rem;line-height:1.2;padding:5px 11px;
+  border:2px dashed color-mix(in srgb,var(--highlight) 55%,#14141f);border-radius:6px;cursor:pointer;
+  background:var(--highlight);color:var(--ink);
+  transition:background .2s ease,border-color .2s ease}
+pre.codeblock .copy-btn:hover{background:color-mix(in srgb,var(--highlight) 78%,#fff59a)}
+pre.codeblock .copy-btn:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+pre.codeblock .copy-btn.copied{background:color-mix(in srgb,var(--c1) 42%,white);
+  border:2px dashed color-mix(in srgb,var(--c1) 55%,#14141f);color:var(--ink)}
+pre.codeblock .copy-btn svg{width:14px;height:14px;flex-shrink:0;display:block}
+pre.codeblock .copy-btn svg path,pre.codeblock .copy-btn svg polyline,pre.codeblock .copy-btn svg rect{
+  fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+pre.codeblock .k{color:color-mix(in srgb,var(--c4) 42%,#14141f);font-weight:700}
+pre.codeblock .fn{color:color-mix(in srgb,var(--c2) 38%,#14141f)}
+pre.codeblock .st{color:color-mix(in srgb,var(--c) 42%,#14141f)}
+pre.codeblock .cm{color:var(--ink);font-style:italic}
+.cloud{display:inline-block;padding:8px 16px;border:2px dashed var(--accent);border-radius:40px;
+  background:#fff;font-family:var(--font-hand);font-size:1.15rem;margin:4px 4px 0 0}
+.note{border:2px solid var(--accent);border-radius:var(--radius);background:#fff;padding:12px 16px;margin-top:16px;max-width:100%;box-sizing:border-box}
+.note ul{list-style:none;padding:0;margin:6px 0 0}
+.note li{margin:4px 0}
+.note li::before{content:"♥ ";color:color-mix(in srgb,var(--accent) 45%,#14141f)}
+.tip{--c:var(--c3);border:2px dashed var(--c);border-radius:var(--radius);
+  background:color-mix(in srgb,var(--c) 6%,white);padding:10px 16px;margin-top:14px;max-width:100%;box-sizing:border-box}
+.tip strong{font-family:var(--font-title);color:color-mix(in srgb,var(--c) 38%,#14141f)}
+.rule{--c:var(--c4);border:3px solid var(--c);border-radius:var(--radius);
+  background:color-mix(in srgb,var(--c) 8%,white);padding:12px 16px;margin-top:14px;max-width:100%;box-sizing:border-box}
+.rule strong{font-family:var(--font-title);color:color-mix(in srgb,var(--c) 38%,#14141f)}
+hr{border:0;border-top:2px dashed var(--accent);opacity:.5;margin:18px 0 4px}
+.banner{margin-top:18px;padding:10px;text-align:center;background:var(--accent-soft);
+  border:2px solid var(--accent);font-family:var(--font-title);text-transform:uppercase;letter-spacing:.04em}
+.pageno{position:absolute;bottom:16px;left:0;right:0;text-align:center;
+  font-family:var(--font-hand);font-size:1.1rem;color:color-mix(in srgb,var(--ink) 72%,white)}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px 18px;margin-top:14px}
+.gloss div{padding:8px 12px;border-left:5px solid var(--c);border-radius:6px;background:color-mix(in srgb,var(--c) 5%,white);font-size:1rem}
+.gloss b{font-family:var(--font-title);font-size:.95rem}
+.table{display:grid;gap:6px;margin-top:16px}
+.table.t2{grid-template-columns:minmax(0,0.9fr) minmax(0,1.4fr)}
+.table > div{min-width:0;overflow-wrap:anywhere;padding:8px 10px;border-radius:10px;border:2px solid var(--ink);background:#fff;font-size:1rem}
+.table .h{background:var(--accent-soft);border-color:var(--accent);font-family:var(--font-title);font-size:.9rem;text-align:center}
+.table .r{font-family:var(--font-title);font-size:.95rem;background:color-mix(in srgb,var(--c2) 15%,white);border-color:var(--c2)}
+.lead{margin:14px 0 0}
+.cap{font-family:var(--font-hand);font-size:1.15rem;margin:4px 0 0}
+.flow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin-top:14px}
+.flow .st{padding:5px 14px;border-radius:20px;border:2px solid var(--c);
+  background:color-mix(in srgb,var(--c) 16%,white);font-family:var(--font-title);font-size:.9rem;color:color-mix(in srgb,var(--c) 38%,#14141f)}
+.arrow{font-size:1.3rem;color:color-mix(in srgb,var(--accent) 45%,#14141f);font-weight:700}
+a.link{color:var(--link);font-weight:700;text-decoration:underline wavy var(--link);text-underline-offset:3px;
+  word-break:break-all}
+.orn{position:absolute;top:16px;display:flex;gap:2px;align-items:flex-start;pointer-events:none}
+.orn.tl{left:18px}.orn.tr{right:18px}
+.orn svg{display:block;overflow:visible}
+.orn .big{width:78px;height:88px}
+.orn .bulb{width:38px;height:46px;margin-top:6px}
+.orn .star{width:26px;height:26px}
+.orn .heart{width:28px;height:28px;margin-top:10px}
+@media (max-width:640px){body{padding:10px}.orn{display:none}.sheet{padding:22px 14px 40px;overflow-x:clip}h1{padding:0}}
+@media print{
+  @page{size:A4;margin:10mm}
+  body{background:#fff;padding:0}
+  .sheet{box-shadow:none;margin:0;min-height:auto;break-after:page;border-radius:0}
+  .sheet:last-of-type{break-after:auto}
+  .card,.tip,.rule,.note,.flow,pre,.gloss div,.table{break-inside:avoid}
+  pre.codeblock .copy-btn{display:none}
+}
+
+/* === a11y === */
+a{color:var(--link)}
+a:hover{color:var(--link);text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+a:focus:not(:focus-visible){outline:none}
+.skip-link{position:absolute;top:0;left:0;transform:translateY(-120%);
+  background:var(--paper);color:var(--link);padding:10px 16px;border:2px solid var(--link);
+  border-radius:8px;font-family:var(--font-title);font-weight:700;text-decoration:underline;z-index:100}
+.skip-link:focus,.skip-link:focus-visible{transform:translateY(0);outline:3px solid var(--link);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0,0,0,0);white-space:nowrap;border:0}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Zum Hauptinhalt springen</a>
+
+<!-- ============ SEITE 1 ============ -->
+<main id="main" class="sheet" tabindex="-1">
+  <div class="orn tl" aria-hidden="true"><svg class="big" viewBox="0 0 80 90" aria-hidden="true">
+  <g transform="rotate(-8 40 48)">
+    <rect x="16" y="10" width="52" height="68" rx="7" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.5"/>
+    <rect x="28" y="24" width="30" height="16" rx="3" style="fill:#fff;stroke:var(--ink);stroke-width:2"/>
+    <path d="M43 36c-4-3-6-5-6-7a3 3 0 0 1 6-.8 3 3 0 0 1 6 .8c0 2-2 4-6 7z" style="fill:var(--accent)"/>
+    <g style="fill:#fff;stroke:var(--ink);stroke-width:2.2">
+      <circle cx="16" cy="22" r="3.6"/><circle cx="16" cy="34" r="3.6"/><circle cx="16" cy="46" r="3.6"/>
+      <circle cx="16" cy="58" r="3.6"/><circle cx="16" cy="70" r="3.6"/>
+    </g>
+  </g>
+  <path d="M70 4l2.2 4.8 5.2.6-3.9 3.5 1.1 5.1L70 15.4l-4.6 2.6 1.1-5.1-3.9-3.5 5.2-.6z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round"/>
+</svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="big" viewBox="0 0 80 90" aria-hidden="true">
+  <g style="stroke:var(--ink);stroke-width:2;stroke-linejoin:round">
+    <g transform="rotate(-16 28 52)"><rect x="23" y="8" width="9" height="44" style="fill:var(--c3)"/><path d="M23 8L27.5-2 32 8z" style="fill:#f6dcc0"/></g>
+    <g transform="rotate(4 42 52)"><rect x="38" y="4" width="9" height="48" style="fill:var(--accent)"/><path d="M38 4L42.5-6 47 4z" style="fill:#f6dcc0"/></g>
+    <g transform="rotate(20 54 52)"><rect x="50" y="10" width="9" height="42" style="fill:var(--c4)"/><path d="M50 10L54.5 0 59 10z" style="fill:#f6dcc0"/></g>
+    <path d="M14 46h52l-5 36a5 5 0 0 1-5 4H24a5 5 0 0 1-5-4z" style="fill:var(--c5)"/>
+  </g>
+  <path d="M40 70c-3-2.4-4.6-4-4.6-5.6a2.3 2.3 0 0 1 4.6-.6 2.3 2.3 0 0 1 4.6.6c0 1.6-1.6 3.2-4.6 5.6z" style="fill:#fff"/>
+</svg></div>
+
+  <h1>Tips · Wo ist was?</h1>
+  <p style="text-align:center">
+    <span class="tag">Web-PM Projektwoche · Links · Befehle · Struktur</span>
+  </p>
+  <nav class="crumb" aria-label="Brotkrumen">
+    <a href="../../">Home</a> <span aria-hidden="true">›</span>
+    <a href="../">Deutsch</a> <span aria-hidden="true">›</span>
+    <a href="index.html">Web-PM Projekt-Woche</a> <span aria-hidden="true">›</span>
+    <span aria-current="page">Tips · Wo ist was?</span>
+  </nav>
+
+  <p class="lead">Schnelle Orientierung für den Kurs <span class="hl" lang="en">Interactive CV — Beginner Course</span>: wo liegen Board, Repo, Live-Seiten und Guides?</p>
+
+  <hr>
+  <h2>Wichtige Links</h2>
+  <p class="cap">Alles anklickbar — speichern oder Lesezeichen setzen</p>
+
+  <section class="grid">
+    <article class="card" style="--c:var(--c6)">
+      <h3><span class="num">1</span><span lang="en">GitHub Board</span></h3>
+      <p class="sub">Org-Projekte der Digitalhilfe</p>
+      <ul>
+        <li><a class="link" href="https://github.com/orgs/kremstaler-digitalhilfe/projects" target="_blank" rel="noopener noreferrer">github.com/orgs/…/projects<span class="sr-only"> (öffnet in neuem Tab)</span></a></li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--c1)">
+      <h3><span class="num">2</span>Beispiel fertig</h3>
+      <p class="sub">Wie das CV am Ende aussehen kann</p>
+      <ul>
+        <li><a class="link" href="https://kremstaler-digitalhilfe.github.io/finished-cv-example/" target="_blank" rel="noopener noreferrer">finished-cv-example<span class="sr-only"> (öffnet in neuem Tab)</span></a></li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--c2)">
+      <h3><span class="num">3</span><span lang="en">Repository</span></h3>
+      <p class="sub">Starter-Code · Template</p>
+      <ul>
+        <li><a class="link" href="https://github.com/kremstaler-digitalhilfe/astro-beginner-cv" target="_blank" rel="noopener noreferrer">astro-beginner-cv<span class="sr-only"> (öffnet in neuem Tab)</span></a></li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--c5)">
+      <h3><span class="num">4</span>Live-Start</h3>
+      <p class="sub">Initialer Stand des Kurs-CVs</p>
+      <ul>
+        <li><a class="link" href="https://kremstaler-digitalhilfe.github.io/astro-beginner-cv/" target="_blank" rel="noopener noreferrer">astro-beginner-cv (Pages)<span class="sr-only"> (öffnet in neuem Tab)</span></a></li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--c4)">
+      <h3><span class="num">5</span><span lang="en">Astro</span>-Erklärung</h3>
+      <p class="sub">Was ist <span lang="en">Astro</span>? · Was kommt wohin?</p>
+      <ul>
+        <li><a class="link" href="https://kremstaler-digitalhilfe.github.io/astro-beginner-cv/structure-explanation" target="_blank" rel="noopener noreferrer">structure-explanation<span class="sr-only"> (öffnet in neuem Tab)</span></a></li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--c3)">
+      <h3><span class="num">6</span>Lösungsvorschlag</h3>
+      <p class="sub">Branch im Repo (nur nachschauen)</p>
+      <ul>
+        <li><a class="link" href="https://github.com/kremstaler-digitalhilfe/astro-beginner-cv/tree/loesungsvorschlag" target="_blank" rel="noopener noreferrer">Branch <span lang="en">loesungsvorschlag</span><span class="sr-only"> (öffnet in neuem Tab)</span></a></li>
+      </ul>
+    </article>
+  </section>
+
+  <div class="tip">
+    <strong>Tipp:</strong> Guides hier im Kursordner —
+    <a href="setup-guide.html">Setup</a> ·
+    <a href="deploy-guide.html">Deploy (<span lang="en">GitHub Pages</span>)</a>
+    (auch auf <span lang="en">courses.kremstaler-digitalhilfe.at</span>).
+  </div>
+
+  <div class="pageno">Seite 1 / 6</div>
+</main>
+
+<!-- ============ SEITE 2 ============ -->
+<section class="sheet" aria-label="Seite 2">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <h2>Lokal starten</h2>
+  <p class="cap">Projektordner im Terminal öffnen · <span lang="en">Node.js</span> nötig</p>
+
+  <section class="grid one">
+    <article class="card" style="--c:var(--c2)">
+      <h3><span class="num">1</span>Zwei Befehle</h3>
+      <ol>
+        <li>Abhängigkeiten: <span class="code">npm install</span></li>
+        <li>Dev-Server: <span class="code">npm run dev</span></li>
+        <li>URL aus dem Terminal öffnen (meist
+          <span class="code">http://localhost:4321/astro-beginner-cv</span>)</li>
+      </ol>
+    </article>
+  </section>
+
+  <pre class="codeblock" data-lang="Terminal" style="--c:var(--c2)">npm install
+npm run dev</pre>
+
+  <p class="cap">CV = Startseite · Erklärung =
+    <span class="code">…/structure-explanation</span>
+    (nur solange <span lang="en">dev</span> läuft)</p>
+
+  <h3 style="margin-top:18px">Weitere Befehle</h3>
+  <div class="table t2" role="table" aria-label="npm-Befehle">
+    <div class="h" role="columnheader">Befehl</div>
+    <div class="h" role="columnheader">Aktion</div>
+    <div class="r" role="cell"><span class="code">npm run build</span></div>
+    <div role="cell">Site nach <span class="code">./dist/</span> bauen</div>
+    <div class="r" role="cell"><span class="code">npm run preview</span></div>
+    <div role="cell">Produktions-Build lokal ansehen</div>
+  </div>
+
+  <hr>
+  <h2>Commit &amp; Push</h2>
+  <p class="cap">Wenn <span class="code">npm run dev</span> im selben Fenster läuft: zuerst stoppen</p>
+
+  <section class="grid">
+    <article class="card" style="--c:var(--c3)">
+      <h3><span class="num">A</span>Stoppen</h3>
+      <p class="sub">macOS · Windows · <span lang="en">Git Bash</span></p>
+      <ul>
+        <li>Terminal fokussieren → <span class="hl">Ctrl + C</span></li>
+        <li>Prompt (<span class="code">$</span> / <span class="code">&gt;</span>) ist wieder da</li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--c1)">
+      <h3><span class="num">B</span>Drei Schritte</h3>
+      <p class="sub">Kurz und klar</p>
+      <ol>
+        <li><span class="code">git add .</span></li>
+        <li><span class="code">git commit -m "…"</span></li>
+        <li><span class="code">git push</span></li>
+      </ol>
+    </article>
+  </section>
+
+  <pre class="codeblock" data-lang="Git" style="--c:var(--c1)">git add .
+git commit -m "Add PDF download button and place cv.pdf"
+git push</pre>
+
+  <p class="cap">Beispiel-Nachricht: kurz sagen, <span class="hl">was</span> du gemacht hast (nicht nur „user story 2“).</p>
+
+  <div class="tip">
+    <strong>Tipp:</strong> Zweites Terminal nur für <span lang="en">Git</span> →
+    <span class="code">npm run dev</span> muss nicht stoppen.
+  </div>
+
+  <div class="pageno">Seite 2 / 6</div>
+</section>
+
+<!-- ============ SEITE 3 ============ -->
+<section class="sheet" aria-label="Seite 3">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <h2>Was ist <span lang="en">Astro</span>?</h2>
+  <p class="cap">Kurz · Details live unter <span lang="en">structure-explanation</span></p>
+
+  <section class="grid one">
+    <article class="card" style="--c:var(--c4)">
+      <h3><span class="num">★</span>Rahmen für die Seite</h3>
+      <ul>
+        <li>Baut HTML (schnell, wenig JS standardmäßig)</li>
+        <li>Komponenten = Dateien <span class="code">.astro</span></li>
+        <li>Optional: UI-Inseln mit <span lang="en">React</span> / <span lang="en">Vue</span> / …</li>
+        <li>Im Kurs: Erklärung =
+          <span class="code">src/components/Explanation.astro</span>
+          · Seite =
+          <span class="code">src/pages/structure-explanation.astro</span></li>
+      </ul>
+    </article>
+  </section>
+
+  <hr>
+  <h2>Ein <span lang="en">Astro</span>-Bauteil · 4 Zonen</h2>
+  <p class="cap">Von oben nach unten in einer <span class="code">.astro</span>-Datei</p>
+
+  <div class="flow" aria-label="Vier Zonen">
+    <span class="st" style="--c:var(--c4)">1 · JS <span lang="en">---</span></span><span class="arrow" aria-hidden="true">→</span>
+    <span class="st" style="--c:var(--c2)">2 · HTML</span><span class="arrow" aria-hidden="true">→</span>
+    <span class="st" style="--c:var(--c3)">3 · CSS</span><span class="arrow" aria-hidden="true">→</span>
+    <span class="st" style="--c:var(--c5)">4 · Script</span>
+  </div>
+
+  <section class="grid">
+    <article class="card" style="--c:var(--c4)">
+      <h3><span class="num">1</span>JS zwischen <span class="code">---</span></h3>
+      <p class="sub">Nur beim Erzeugen der Seite</p>
+      <ul>
+        <li><span lang="en">Imports</span>, <span lang="en">Props</span>, Variablen</li>
+        <li>Geht <span class="hl">nicht</span> so ins Browser-JS</li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--c2)">
+      <h3><span class="num">2</span>HTML</h3>
+      <p class="sub">Sichtbare Struktur</p>
+      <ul>
+        <li><span class="code">{ }</span> fügt Werte von oben ein</li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--c3)">
+      <h3><span class="num">3</span>CSS in <span class="code">&lt;style&gt;</span></h3>
+      <p class="sub">Nur dieses Bauteil</p>
+      <ul>
+        <li>Global anders: <span class="code">cv-global-styles.css</span></li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--c5)">
+      <h3><span class="num">4</span>JS in <span class="code">&lt;script&gt;</span></h3>
+      <p class="sub">Läuft im Browser</p>
+      <ul>
+        <li>Landet im fertigen HTML</li>
+        <li>Global z.&nbsp;B. <span class="code">cv-global-actions.js</span></li>
+      </ul>
+    </article>
+  </section>
+
+  <div class="note">
+    <strong>Merke dir:</strong>
+    <ul>
+      <li>Lern-Beispiel: <span class="code">ExampleComponent.astro</span> (nicht auf der Site)</li>
+      <li>Live nachlesen:
+        <a class="link" href="https://kremstaler-digitalhilfe.github.io/astro-beginner-cv/structure-explanation" target="_blank" rel="noopener noreferrer">structure-explanation<span class="sr-only"> (öffnet in neuem Tab)</span></a>
+      </li>
+    </ul>
+  </div>
+
+  <div class="pageno">Seite 3 / 6</div>
+</section>
+
+<!-- ============ SEITE 4 ============ -->
+<section class="sheet" aria-label="Seite 4">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <h2>Projektstruktur</h2>
+  <p class="cap">Ordnerbaum · ← sagt, wofür die Datei ist</p>
+
+  <pre class="codeblock" data-lang="Ordner" data-nocopy style="--c:var(--c5);font-size:.72rem;line-height:1.4;min-height:auto;padding-top:36px;white-space:pre">/
+├── public/                               <span class="cm">← öffentliche Dateien</span>
+│   ├── images/me.png                     <span class="cm">← Profilfoto</span>
+│   ├── images/goal.png                   <span class="cm">← Bild Erklär-Seite</span>
+│   └── cv-pdf/                           <span class="cm">← PDF hier ablegen</span>
+├── src/                                  <span class="cm">← Quellcode</span>
+│   ├── data/cv-raw-data.json             <span class="cm">← CV-Texte &amp; Listen</span>
+│   ├── types/cv.ts                       <span class="cm">← Datenformen (meist lassen)</span>
+│   ├── components/                       <span class="cm">← Bauteile</span>
+│   │   ├── Explanation.astro             <span class="cm">← Überblick-Komponente</span>
+│   │   ├── ExampleComponent.astro        <span class="cm">← Lernbeispiel (nicht live)</span>
+│   │   ├── sections/                     <span class="cm">← CV-Abschnitt</span>
+│   │   │   ├── SectionProfile.astro      <span class="cm">← Profil</span>
+│   │   │   ├── SectionExperience.astro   <span class="cm">← Berufserfahrung</span>
+│   │   │   ├── SectionEducation.astro    <span class="cm">← Ausbildung</span>
+│   │   │   ├── SectionKeyFacts.astro     <span class="cm">← Kurzinfos</span>
+│   │   │   ├── SectionCvDownload.astro   <span class="cm">← Download-Bereich</span>
+│   │   │   └── SectionFooter.astro       <span class="cm">← Fußzeile</span>
+│   │   └── shared/                       <span class="cm">← wiederverwendbare Komponenten</span>
+│   │       ├── Navbar.astro              <span class="cm">← Navigation</span>
+│   │       ├── Pill.astro                <span class="cm">← Navigationselement</span>
+│   │       ├── Card.astro                <span class="cm">← Karte</span>
+│   │       ├── ProfileContact.astro      <span class="cm">← Kontakt</span>
+│   │       ├── ProfileQuote.astro        <span class="cm">← Zitat</span>
+│   │       ├── Skills.astro              <span class="cm">← <span lang="en">Hard Skills</span></span>
+│   │       ├── SoftSkills.astro          <span class="cm">← <span lang="en">Soft Skills</span></span>
+│   │       ├── Languages.astro           <span class="cm">← Sprachen</span>
+│   │       ├── GeneralInformation.astro  <span class="cm">← Infos</span>
+│   │       └── DownloadButton.astro      <span class="cm">← PDF-Button (Übung)</span>
+│   ├── layouts/Layout.astro              <span class="cm">← Seiten-Rahmen</span>
+│   ├── pages/index.astro                 <span class="cm">← CV aus JSON</span>
+│   ├── pages/structure-explanation.astro <span class="cm">← Lernseite</span>
+│   ├── styles/cv-global-styles.css       <span class="cm">← globale Farben + Layout</span>
+│   └── scripts/cv-global-actions.js      <span class="cm">← globales JS</span>
+└── package.json                          <span class="cm">← npm-Skripte &amp; Library-Versionen</span></pre>
+
+  <div class="pageno">Seite 4 / 6</div>
+</section>
+
+<!-- ============ SEITE 5 ============ -->
+<section class="sheet" aria-label="Seite 5">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <h2>Inhalt &amp; Optik</h2>
+  <section class="grid one">
+    <article class="card" style="--c:var(--c1)">
+      <h3><span class="num">✓</span>Hier arbeitest du</h3>
+      <ul>
+        <li><span class="code">cv-raw-data.json</span> — Texte &amp; Listen (Demo-Person durch dich ersetzen)</li>
+        <li><span class="code">public/images/me.png</span> — Foto + klares <span class="code">photo.alt</span> im JSON</li>
+        <li><span class="code">public/cv-pdf/</span> — deine PDF-Datei hineinlegen</li>
+        <li><span class="code">DownloadButton.astro</span> — echten PDF-Link bauen (Platzhalter absichtlich)</li>
+        <li><span class="hl">CSS nur für ein Bauteil</span> → <span class="code">&lt;style&gt;</span> in dieser <span class="code">.astro</span>-Datei (z.&nbsp;B. Rahmen einer Card)</li>
+        <li><span class="hl">CSS global / allgemein</span> → <span class="code">cv-global-styles.css</span> (Farben, Schriften, Seiten-Layout; Zone <span lang="en">CUSTOMIZE</span>)</li>
+      </ul>
+    </article>
+  </section>
+
+  <div class="rule">
+    <strong>Goldene Regel:</strong> Texte → JSON.
+    Stil <span class="hl">nur eines</span> Bauteils → dessen <span class="code">&lt;style&gt;</span>.
+    Regeln für <span class="hl">viele</span> Stellen / die ganze Seite → globales CSS.
+  </div>
+
+  <div class="tip">
+    <strong>Tipp:</strong> Zeilenumbruch im JSON-Text: im String <span class="code">\n</span> schreiben.
+    Damit es im Browser sichtbar wird, braucht das HTML-Element die Klasse
+    <span class="code">pre-line</span> (CSS: <span class="code">white-space: pre-line</span>) —
+    dort, wo der Text gerendert wird.
+  </div>
+
+  <div class="pageno">Seite 5 / 6</div>
+</section>
+
+<!-- ============ SEITE 6 ============ -->
+<section class="sheet" aria-label="Seite 6">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <h2>Extras · Confetti &amp; Icons</h2>
+
+  <section class="grid">
+    <article class="card" style="--c:var(--c3)">
+      <h3><span class="num">🎉</span>Confetti an Nav-Pills</h3>
+      <p class="sub"><span class="code">fireConfetti</span> · global geladen</p>
+      <ul>
+        <li>Option in <span class="code">cv-raw-data.json</span> am Link</li>
+        <li>Kein <span class="code">confetti</span>-Feld → kein Effekt</li>
+        <li>Bibliothek: <span lang="en">js-confetti</span></li>
+      </ul>
+    </article>
+    <article class="card" style="--c:var(--c2)">
+      <h3><span class="num">◆</span>Icons (<span lang="en">Lucide</span>)</h3>
+      <p class="sub">via <span lang="en">astro-icon</span> · SVG beim Build</p>
+      <ul>
+        <li>Katalog:
+          <a class="link" href="https://lucide.dev/icons/" target="_blank" rel="noopener noreferrer">lucide.dev/icons<span class="sr-only"> (öffnet in neuem Tab)</span></a>
+        </li>
+        <li>Neues Icon → auch in <span class="code">astro.config.mjs</span> listen</li>
+      </ul>
+    </article>
+  </section>
+
+  <pre class="codeblock" data-lang="JSON" style="--c:var(--c3)">{
+  "label": "About",
+  "href": "#about",
+  "confetti": { "emojis": ["🎉", "✨", "💥"], "confettiNumber": 80 }
+}</pre>
+
+  <hr>
+  <h2>Glossar</h2>
+  <div class="gloss">
+    <div style="--c:var(--c4)"><b><span lang="en">Astro</span>:</b> Framework für schnelle Websites aus Komponenten (<span class="code">.astro</span>).</div>
+    <div style="--c:var(--c2)"><b><span lang="en">Dev-Server</span>:</b> Lokale Vorschau mit <span class="code">npm run dev</span> (meist Port 4321).</div>
+    <div style="--c:var(--c1)"><b><span lang="en">base</span>:</b> Pfad-Präfix der Site (hier oft <span class="code">/astro-beginner-cv</span>).</div>
+    <div style="--c:var(--c6)"><b><span lang="en">Frontmatter</span>:</b> JS-Block zwischen <span class="code">---</span> oben in der Datei.</div>
+    <div style="--c:var(--c3)"><b><span lang="en">Props</span>:</b> Werte, die du an ein Bauteil übergibst.</div>
+    <div style="--c:var(--c5)"><b>JSON-Daten:</b> <span class="code">cv-raw-data.json</span> — Inhalt des CVs ohne Markup zu ändern.</div>
+    <div style="--c:var(--c2)"><b><span lang="en">Commit</span>:</b> Snapshot deiner Änderungen in <span lang="en">Git</span>.</div>
+    <div style="--c:var(--c4)"><b><span lang="en">Push</span>:</b> Lokale Commits zum Remote-<span lang="en">Repo</span> schicken.</div>
+  </div>
+
+  <div class="banner">Links · Lokal · Struktur · Bauen</div>
+  <div class="pageno">Seite 6 / 6</div>
+</section>
+
+<script>
+(function () {
+  var ICON_COPY = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V6a2 2 0 0 1 2-2h10"/></svg>';
+  var ICON_OK = '<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="4 12 10 18 20 6"/></svg>';
+  function setBtn(btn, ok) {
+    btn.classList.toggle("copied", !!ok);
+    btn.innerHTML = (ok ? ICON_OK : ICON_COPY) + "<span>" + (ok ? "Kopiert!" : "Kopieren") + "</span>";
+    btn.setAttribute("aria-label", ok ? "Code kopiert" : "Code kopieren");
+  }
+  function codeText(pre) {
+    var clone = pre.cloneNode(true);
+    clone.querySelectorAll(".copy-btn").forEach(function (b) { b.remove(); });
+    return clone.textContent.replace(/^\n+|\n+$/g, "");
+  }
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        if (document.execCommand("copy")) resolve();
+        else reject();
+      } catch (e) { reject(e); }
+      document.body.removeChild(ta);
+    });
+  }
+  document.querySelectorAll("pre.codeblock:not([data-nocopy])").forEach(function (pre) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "copy-btn";
+    setBtn(btn, false);
+    btn.addEventListener("click", function () {
+      copyText(codeText(pre)).then(function () {
+        setBtn(btn, true);
+        setTimeout(function () { setBtn(btn, false); }, 1500);
+      }).catch(function () {
+        btn.classList.remove("copied");
+        btn.innerHTML = ICON_COPY + "<span>Fehler</span>";
+        btn.setAttribute("aria-label", "Kopieren fehlgeschlagen");
+        setTimeout(function () { setBtn(btn, false); }, 1500);
+      });
+    });
+    pre.appendChild(btn);
+  });
+})();
+</script>
+</body>
+</html>
