@@ -128,10 +128,10 @@ hr{border:0;border-top:2px dashed var(--accent);opacity:.5;margin:18px 0 4px}
 .yml-k{color:color-mix(in srgb,var(--c4) 42%,#14141f);font-weight:700}
 .yml-v{color:color-mix(in srgb,var(--c2) 38%,#14141f)}
 .yml-cm{color:color-mix(in srgb,var(--ink) 55%,white);font-style:italic}
-figure.shot{--c:var(--accent);margin:14px 0 8px;padding:0;max-width:100%;box-sizing:border-box}
+figure.shot{--c:var(--accent);margin:14px 0 22px;padding:0;max-width:100%;box-sizing:border-box}
 figure.shot img{display:block;width:100%;height:auto;border:2px solid color-mix(in srgb,var(--c) 40%,white);
   border-radius:var(--radius);background:#fff}
-figure.shot figcaption{font-family:var(--font-hand);font-size:1.4rem;margin-top:8px;text-align:center;
+figure.shot figcaption{font-family:var(--font-hand);font-size:1.4rem;margin:10px 0 28px;text-align:center;
   color:color-mix(in srgb,var(--ink) 78%,white)}
 .demo{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-top:12px;
   font-family:var(--font-hand);font-size:1.15rem}
@@ -227,11 +227,12 @@ a:focus:not(:focus-visible){outline:none}
       <li class="sub" style="--c:var(--c2)"><a href="#actions-pages"><span class="toc-n" aria-hidden="true">2.3</span><span lang="en">Pages</span>-Quelle</a></li>
       <li class="sub" style="--c:var(--c2)"><a href="#branch"><span class="toc-n" aria-hidden="true">2.4</span>Klassisch · vom <span lang="en">Branch</span></a></li>
       <li style="--c:var(--c3)"><a href="#link-finden"><span class="toc-n" aria-hidden="true">3</span>Wo finde ich meinen Link später?</a></li>
-      <li style="--c:var(--c5)"><a href="#glossar"><span class="toc-n" aria-hidden="true">4</span>Glossar</a></li>
+      <li style="--c:var(--c6)"><a href="#unpublish"><span class="toc-n" aria-hidden="true">4</span>Website wieder offline nehmen</a></li>
+      <li style="--c:var(--c5)"><a href="#glossar"><span class="toc-n" aria-hidden="true">5</span>Glossar</a></li>
     </ol>
   </nav>
 
-  <div class="pageno">Seite 1 / 11</div>
+  <div class="pageno">Seite 1 / 12</div>
 </main>
 
 <!-- ============ SEITE 2 · Kap 1 Begriffe ============ -->
@@ -309,7 +310,7 @@ a:focus:not(:focus-visible){outline:none}
     </ul>
   </div>
 
-  <div class="pageno">Seite 2 / 11</div>
+  <div class="pageno">Seite 2 / 12</div>
 </section>
 
 <!-- ============ SEITE 3 · Kap 1 Aufbau ============ -->
@@ -370,7 +371,7 @@ a:focus:not(:focus-visible){outline:none}
     <strong>Tipp:</strong> Gleich darunter: dasselbe in einer echten <span class="code">deploy.yml</span> – mit den Farben der Karten.
   </div>
 
-  <div class="pageno">Seite 3 / 11</div>
+  <div class="pageno">Seite 3 / 12</div>
 </section>
 
 <!-- ============ SEITE 4 · YAML Annotiert ============ -->
@@ -444,7 +445,7 @@ a:focus:not(:focus-visible){outline:none}
     </div>
   </div>
 
-  <div class="pageno">Seite 4 / 11</div>
+  <div class="pageno">Seite 4 / 12</div>
 </section>
 
 <!-- ============ SEITE 5 · Kap 2 Deployment ============ -->
@@ -496,7 +497,7 @@ a:focus:not(:focus-visible){outline:none}
     Eine eigene Domain (eigene URL) geht auch – dafür brauchst du aber Extra-Schritte und ist <span class="hl">nicht kostenlos</span>.
   </div>
 
-  <div class="pageno">Seite 5 / 11</div>
+  <div class="pageno">Seite 5 / 12</div>
 </section>
 
 <!-- ============ SEITE 6 · Actions Workflow ============ -->
@@ -560,7 +561,7 @@ jobs:
     <strong>Tipp:</strong> Committe deine <span class="code">package-lock.json</span> mit – die <span lang="en">Astro Action</span> erkennt daran den Paketmanager (<span lang="en">npm</span>).
   </div>
 
-  <div class="pageno">Seite 6 / 11</div>
+  <div class="pageno">Seite 6 / 12</div>
 </section>
 
 <!-- ============ SEITE 7 · site & base ============ -->
@@ -618,7 +619,7 @@ jobs:
     <a class="link" href="https://docs.astro.build/en/guides/deploy/github/" target="_blank" rel="noopener noreferrer">docs.astro.build/…/deploy/github<span class="sr-only"> (öffnet in neuem Tab)</span></a>
   </div>
 
-  <div class="pageno">Seite 7 / 11</div>
+  <div class="pageno">Seite 7 / 12</div>
 </section>
 
 <!-- ============ SEITE 8 · Pages-Quelle ============ -->
@@ -683,7 +684,7 @@ jobs:
     </ul>
   </div>
 
-  <div class="pageno">Seite 8 / 11</div>
+  <div class="pageno">Seite 8 / 12</div>
 </section>
 
 <!-- ============ SEITE 9 · Branch ============ -->
@@ -741,7 +742,7 @@ jobs:
     <strong>Goldene Regel:</strong> <span lang="en">Astro</span> → immer <span class="hl" lang="en">Actions</span>. Reines HTML → Branch + <span class="code">/</span> oder <span class="code">/docs</span>. Nicht mischen: Wenn <span lang="en">Actions</span> aktiv ist, gilt der Branch-Ordner nicht.
   </div>
 
-  <div class="pageno">Seite 9 / 11</div>
+  <div class="pageno">Seite 9 / 12</div>
 </section>
 
 <!-- ============ SEITE 10 · Kap 3 Link finden ============ -->
@@ -784,11 +785,11 @@ jobs:
     </ul>
   </div>
 
-  <div class="pageno">Seite 10 / 11</div>
+  <div class="pageno">Seite 10 / 12</div>
 </section>
 
-<!-- ============ SEITE 11 · Zusammenfassung & Glossar ============ -->
-<section class="sheet" aria-label="Seite 11" id="zusammenfassung">
+<!-- ============ SEITE 11 · Kap 4 Unpublish ============ -->
+<section class="sheet" aria-label="Seite 11" id="unpublish">
   <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
   <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
   <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
@@ -796,17 +797,56 @@ jobs:
 </svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
   <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
 
-  <div class="note" id="zusammenfassung">
-    <strong>Merke dir:</strong>
-    <ul>
-      <li><span lang="en">Astro</span>-Projektwoche → <span lang="en">Actions</span></li>
-      <li>Statisches HTML → Branch, danach Ordner wählen (<span lang="en">root</span> oder <span lang="en">docs</span>)</li>
-      <li>URL-Muster: <span class="code">https://user.github.io/repo/</span></li>
-    </ul>
-  </div>
+  <h2>4 · Website wieder offline nehmen</h2>
+  <p class="cap">Ort: <span lang="en">Settings</span> → <span lang="en">Pages</span> · mach <span class="hl">beide</span> Schritte</p>
 
-  <hr>
-  <h2 id="glossar">Glossar</h2>
+  <section class="grid one">
+    <article class="card" style="--c:var(--c6)">
+      <h3><span class="num" aria-hidden="true">1</span> <span lang="en">Unpublish site</span></h3>
+      <p class="sub">Zuerst die Live-Seite offline nehmen</p>
+      <ol>
+        <li>Öffne <span class="hl" lang="en">Settings</span> → <span class="hl" lang="en">Pages</span>.</li>
+        <li>Oben siehst du den Button <span class="hl" lang="en">Unpublish site</span> (rot).</li>
+        <li>Klicke darauf und bestätige.</li>
+      </ol>
+    </article>
+  </section>
+
+  <figure class="shot" style="--c:var(--c6)">
+    <img src="assets/deploy/pages-unpublish-actions.png" alt="GitHub Pages: Live-Site mit rotem Button Unpublish site und Quelle GitHub Actions" width="1024" height="426" loading="lazy">
+    <figcaption>1 · Button <span lang="en">Unpublish site</span></figcaption>
+  </figure>
+
+  <section class="grid one">
+    <article class="card" style="--c:var(--c2)">
+      <h3><span class="num" aria-hidden="true">2</span> <span lang="en">Branch</span> auf <span lang="en">None</span></h3>
+      <p class="sub">Dann die Quelle abschalten</p>
+      <ol>
+        <li>Unter <span class="hl" lang="en">Source</span> wähle <span class="hl" lang="en">Deploy from a branch</span>.</li>
+        <li>Unter <span class="hl" lang="en">Branch</span> wähle <span class="hl" lang="en">None</span>.</li>
+        <li>Klicke auf <span class="hl" lang="en">Save</span>.</li>
+      </ol>
+    </article>
+  </section>
+
+  <figure class="shot" style="--c:var(--c2)">
+    <img src="assets/deploy/pages-unpublish-branch-none.png" alt="GitHub Pages: Branch-Menü auf None gestellt, rosa Kreis um None, daneben Save" width="1024" height="401" loading="lazy">
+    <figcaption>2 · <span lang="en">Branch</span> auf <span lang="en">None</span>, dann <span lang="en">Save</span></figcaption>
+  </figure>
+
+  <div class="pageno">Seite 11 / 12</div>
+</section>
+
+<!-- ============ SEITE 12 · Glossar ============ -->
+<section class="sheet" aria-label="Seite 12" id="glossar">
+  <div class="orn tl" aria-hidden="true"><svg class="bulb" viewBox="0 0 40 48" aria-hidden="true">
+  <path d="M20 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>
+  <path d="M14 38h12M16 42h8" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+  <path d="M3 10l4 3M37 10l-4 3M1 22h5M34 22h5" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+</svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+  <div class="orn tr" aria-hidden="true"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 7 7.5.8-5.6 5.1 1.6 7.4L12 18l-6.7 3.8 1.6-7.4L1.3 9.3l7.5-.8z" style="fill:var(--highlight);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg></div>
+
+  <h2>Glossar</h2>
   <div class="gloss">
     <div style="--c:var(--c4)"><b><span lang="en">Pipeline</span> / <span lang="en">CI/CD</span>:</b> Abfolge automatisierter Schritte. <span lang="en">CI</span> = <span lang="en">Continuous Integration</span>, <span lang="en">CD</span> = <span lang="en">Continuous Delivery</span> / <span lang="en">Deployment</span>.</div>
     <div style="--c:var(--c2)"><b><span lang="en">GitHub Pages</span>:</b> Kostenloses Hosting für statische Websites direkt aus einem <span lang="en">Repository</span>.</div>
@@ -817,6 +857,7 @@ jobs:
     <div style="--c:var(--c5)"><b><span lang="en">Step</span>:</b> Einzelner Schritt innerhalb eines <span lang="en">Jobs</span>.</div>
     <div style="--c:var(--c1)"><b><span lang="en">Action</span>:</b> Fertiger Baustein in einem <span lang="en">Workflow</span> (z.&nbsp;B. <span class="code">withastro/action</span>).</div>
     <div style="--c:var(--c3)"><b><span lang="en">Deploy</span>:</b> Die Website öffentlich online stellen.</div>
+    <div style="--c:var(--c6)"><b><span lang="en">Unpublish</span>:</b> Die öffentliche <span lang="en">Pages</span>-Website wieder offline nehmen – Button <span lang="en">Unpublish site</span> und danach <span lang="en">Branch</span> = <span lang="en">None</span>.</div>
     <div style="--c:var(--c5)"><b><span lang="en">site</span>:</b> Die Basis-URL deiner Live-Seite in der <span lang="en">Astro</span>-Config.</div>
     <div style="--c:var(--c2)"><b><span lang="en">base</span>:</b> Pfad-Präfix (meist der Repo-Name), damit Links unter <span class="code">/repo/</span> stimmen.</div>
     <div style="--c:var(--c4)"><b><span lang="en">root</span>:</b> Wurzelordner des Repos – Option „<span class="code">/ (root)</span>“ bei Branch-Deploy.</div>
@@ -825,7 +866,7 @@ jobs:
   </div>
 
   <div class="banner">Push · Build · Live</div>
-  <div class="pageno">Seite 11 / 11</div>
+  <div class="pageno">Seite 12 / 12</div>
 </section>
 
 <script>
